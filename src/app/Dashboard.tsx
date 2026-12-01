@@ -1,20 +1,22 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { Bookmark, BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FlaskConical, Gamepad2, Layers3, LockKeyhole, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { chapterKey, liveUnits, modules, unitPath, units } from '../data/syllabus-registry'
 import type { Unit } from '../data/types'
-import { Badge, unitIcons } from '../components/ui/StudyUI'
+import { unitIcons } from '../components/ui/StudyUI'
 import { useProgress } from './progress'
-import { trainingPlan } from '../data/training-plan'
+import { TrainingBuddy } from './TrainingBuddy'
+
+const trainingDays = Array.from({ length: 15 }, (_, index) => index + 1)
 
 function DayGrid() {
   const { progress, toggleDay } = useProgress()
-  const current = Array.from({ length: 15 }, (_, index) => index + 1).find(day => !progress.days.includes(day))
+  const current = trainingDays.find(day => !progress.days.includes(day))
   return <>
     <div className="day-grid" aria-label="Training days">
-      {Array.from({ length: 15 }, (_, index) => {
-        const day = index + 1
+      {trainingDays.map(day => {
         const done = progress.days.includes(day)
         return <button type="button" key={day} className={done ? 'is-done' : day === current ? 'is-current' : ''} aria-label={`Day ${day}${day === current ? ', next training day' : ''}`} aria-pressed={done} onClick={() => toggleDay(day)}>{done && <Check size={12} aria-hidden="true" />}{String(day).padStart(2, '0')}</button>
       })}
@@ -65,15 +67,15 @@ export function Dashboard() {
     <div className="stat-strip" aria-label="Study progress">
       <div><span className="stat-icon"><BookOpen size={18} aria-hidden="true" /></span><span><strong>{reviewed}<small> / {totalChapters}</small></strong><span>Chapters reviewed</span></span></div>
       <div><span className="stat-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>{progress.attempts.length}</strong><span>MCQ attempts</span></span></div>
-      <div><span className="stat-icon"><Bookmark size={18} aria-hidden="true" /></span><span><strong>{progress.bookmarks.length}</strong><span>Saved exam traps</span></span></div>
+      <div><span className="stat-icon"><Bookmark size={18} aria-hidden="true" /></span><span><strong>{progress.bookmarks.length + progress.savedItems.length}</strong><span>Saved notes and links</span></span></div>
     </div>
     <div className="dashboard-grid"><ModuleList /><aside className="dashboard-side" aria-label="Study tools">
       <section className="panel days-panel"><div className="panel-heading"><div><p className="eyebrow"><CalendarDays size={14} aria-hidden="true" /> Training tracker</p><h2>15-day journey</h2></div></div><p className="muted panel-copy">Select a day to mark it complete.</p><DayGrid /></section>
       <section className="panel shortcuts"><div className="panel-heading"><div><h2>Practice tools</h2></div></div>
-        {unit && <><Link to={`${path}/rapid-revision`}><span className="shortcut-icon"><Zap size={18} aria-hidden="true" /></span><span><strong>Rapid revision</strong><small>Memory hooks and flashcards</small></span><ChevronRight size={15} aria-hidden="true" /></Link><Link to={`${path}/mcq-arena`}><span className="shortcut-icon quiz-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>MCQ practice</strong><small>Textbook questions and timed drills</small></span><ChevronRight size={15} aria-hidden="true" /></Link></>}
+        {unit && <Link to={`${path}/rapid-revision`}><span className="shortcut-icon"><Zap size={18} aria-hidden="true" /></span><span><strong>Rapid revision</strong><small>Memory hooks and flashcards</small></span><ChevronRight size={15} aria-hidden="true" /></Link>}
+        <Link to="/mcq-arena"><span className="shortcut-icon quiz-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>MCQ Arena</strong><small>Browse questions from every unit</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
         <Link to="/python-lab"><span className="shortcut-icon quiz-icon"><CodeXml size={18} aria-hidden="true" /></span><span><strong>Python playground</strong><small>Run code and solve audit challenges</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
         <Link to="/duel"><span className="shortcut-icon"><Gamepad2 size={18} aria-hidden="true" /></span><span><strong>Study Duel</strong><small>Play a classmate in five questions</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
-        <Link to="/mock-exam"><span className="shortcut-icon quiz-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>Full-syllabus mock exam</strong><small>100 questions across both modules</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
       </section>
     </aside></div>
   </>
@@ -84,26 +86,67 @@ export function Syllabus() {
 }
 
 export function TrainingTracker() {
-  const { progress } = useProgress()
-  return <><header className="page-heading"><p className="eyebrow">Training tracker</p><h1>Your 15-day journey</h1><p className="muted">Select a day to mark it complete. Select it again to undo.</p></header><section className="panel standalone tracker-page"><DayGrid /></section>
-    <section className="panel standalone training-plan"><h2>Suggested study plan</h2><ol>{trainingPlan.map(([title, unitId, chapter, description], index) => {
-      const unit = units.find(item => item.id === unitId)
-      return <li key={title}><span className="plan-day">{progress.days.includes(index + 1) && <Check size={13} aria-label="Complete" />}{String(index + 1).padStart(2, '0')}</span><div><Link to={unit ? `${unitPath(unit)}?chapter=${chapter}` : '/mock-exam'}>{title}</Link><p className="muted">{description}</p></div></li>
-    })}</ol></section>
+  return <>
+    <header className="page-heading"><p className="eyebrow">Training tracker</p><h1>Your 15-day journey</h1><p className="muted">Mark completed days and record what you worked on.</p></header>
+    <section className="panel standalone tracker-page"><DayGrid /></section>
+    <DayBook />
+    <TrainingBuddy days={trainingDays} />
   </>
 }
+type DayBookStatus = 'saving' | 'saved' | 'removed' | 'failed'
 
-export function Bookmarks() {
-  const { progress, toggleBookmark } = useProgress()
-  const bookmarks = liveUnits.flatMap(unit => (unit.content?.questions ?? []).filter(question => question.trap && progress.bookmarks.includes(`${unit.id}/${question.id}`)).map(question => ({ unit, question })))
-  return <><header className="page-heading"><p className="eyebrow">Exam prep</p><h1>Saved exam traps</h1></header>
-    {bookmarks.length ? <div className="card-grid">{bookmarks.map(({ unit, question }) => <article className="panel standalone" key={`${unit.id}/${question.id}`}><Badge kind="trap" /><h2>{question.prompt}</h2><p>{question.trap}</p><p className="source-note">{unit.title} · p. {question.page}</p><button type="button" className="button secondary" onClick={() => toggleBookmark(`${unit.id}/${question.id}`)}>Remove bookmark</button></article>)}</div> : <section className="panel standalone"><Bookmark size={24} aria-hidden="true" /><h2>No saved traps yet</h2><p className="muted">Bookmark an exam trap after answering a question to revisit it here.</p>{liveUnits[0] && <Link className="button primary" to={`${unitPath(liveUnits[0])}/mcq-arena`}>Open MCQ arena</Link>}</section>}
-  </>
-}
+function DayBook() {
+  const { progress, saveDayBook } = useProgress()
+  const [selectedDay, setSelectedDay] = useState<number>()
+  const [drafts, setDrafts] = useState<Partial<Record<number, string>>>({})
+  const [statuses, setStatuses] = useState<Partial<Record<number, DayBookStatus>>>({})
+  const day = selectedDay ?? trainingDays.find(number => !progress.days.includes(number)) ?? trainingDays.length
+  const entry = progress.dayBook[day] ?? ''
+  const text = drafts[day] ?? entry
+  const status = statuses[day]
+  const saving = status === 'saving'
+  const changed = text.trim() !== entry || status === 'failed'
 
-export function ScoreHistory() {
-  const { progress } = useProgress()
-  return <><header className="page-heading"><p className="eyebrow">Exam prep</p><h1>MCQ history</h1></header><section className="panel standalone">
-    {progress.attempts.length ? <div className="table-scroll"><table><caption className="sr-only">Completed MCQ attempts</caption><thead><tr><th scope="col">Date</th><th scope="col">Unit</th><th scope="col">Mode</th><th scope="col">Score</th></tr></thead><tbody>{progress.attempts.map(attempt => <tr key={attempt.id}><td>{new Date(attempt.date).toLocaleDateString('en-IN')}</td><td>{attempt.unitId === 'full-syllabus' ? 'Full syllabus' : units.find(unit => unit.id === attempt.unitId)?.title ?? attempt.unitId}</td><td className="capitalize">{attempt.mode}</td><td className="mono">{attempt.correct} / {attempt.total}</td></tr>)}</tbody></table></div> : <><ClipboardList size={24} aria-hidden="true" /><h2>No completed attempts</h2><p className="muted">Finish a quiz to record your score here.</p>{liveUnits[0] && <Link to={`${unitPath(liveUnits[0])}/mcq-arena`} className="button primary">Open MCQ arena</Link>}</>}
-  </section></>
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!changed || saving) return
+    const content = text.trim()
+    setStatuses(current => ({ ...current, [day]: 'saving' }))
+    try {
+      await saveDayBook(day, content)
+      setDrafts(current => ({ ...current, [day]: undefined }))
+      setStatuses(current => ({ ...current, [day]: content ? 'saved' : 'removed' }))
+    } catch {
+      setStatuses(current => ({ ...current, [day]: 'failed' }))
+    }
+  }
+
+  return <section className="panel standalone day-book" aria-labelledby="day-book-heading">
+    <h2 id="day-book-heading">Day book</h2>
+    <p className="muted">Keep a private record of what you did each day.</p>
+    <form className="study-entry-form" onSubmit={submit}>
+      <label className="day-book-select">Training day
+        <select value={day} onChange={event => setSelectedDay(Number(event.target.value))}>
+          {trainingDays.map(number => <option key={number} value={number}>Day {number}{progress.dayBook[number] ? ' · Entry saved' : ''}</option>)}
+        </select>
+      </label>
+      <label>What did you do on Day {day}?
+        <textarea rows={5} value={text} maxLength={4000} disabled={saving} placeholder="Topics covered, labs practised, and questions to revisit"
+          onChange={event => {
+            const value = event.target.value
+            setSelectedDay(day)
+            setDrafts(current => ({ ...current, [day]: value }))
+            setStatuses(current => ({ ...current, [day]: undefined }))
+          }} />
+      </label>
+      <div className="entry-actions">
+        <button className="button primary" type="submit" disabled={!changed || saving}>
+          {saving ? 'Saving…' : !text.trim() && entry ? 'Remove entry' : 'Save entry'}
+        </button>
+        {status === 'saved' && <span role="status">Entry saved to your account.</span>}
+        {status === 'removed' && <span role="status">Entry removed.</span>}
+        {status === 'failed' && <span className="account-error" role="alert">Couldn’t save this change. Try again.</span>}
+      </div>
+    </form>
+  </section>
 }

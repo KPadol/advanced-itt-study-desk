@@ -12,21 +12,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ user: null, status: firebase ? 'loading' : 'unavailable' })
 
   useEffect(() => {
-    const client = firebase
-    if (!client) return
-    let active = true
-    let unsubscribe: (() => void) | undefined
-    void client.authReady.then(ready => {
-      if (!active) return
-      if (ready) {
-        unsubscribe = onAuthStateChanged(client.auth, user => setState({ user, status: 'ready' }), () => {
-          setState({ user: null, status: 'unavailable' })
-        })
-      } else {
-        setState({ user: null, status: 'unavailable' })
-      }
+    if (!firebase) return
+    return onAuthStateChanged(firebase.auth, user => setState({ user, status: 'ready' }), () => {
+      setState({ user: null, status: 'unavailable' })
     })
-    return () => { active = false; unsubscribe?.() }
   }, [])
 
   return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>

@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { Bookmark, CalendarDays, ChartNoAxesColumnIncreasing, ClipboardList, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Link2, Menu, Search as SearchIcon, UserRound, X } from 'lucide-react'
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { Dashboard, Syllabus, TrainingTracker, Bookmarks, ScoreHistory } from './Dashboard'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
+import { Bookmark, CalendarDays, ClipboardList, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Link2, Menu, Moon, Search as SearchIcon, Sun, UserRound, X } from 'lucide-react'
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Dashboard, Syllabus, TrainingTracker } from './Dashboard'
+import { SavedNotes } from './SavedNotes'
 import { Search } from '../components/shell/Search'
 import { ProgressProvider, useProgress } from './progress'
 import { useAuth } from './auth'
@@ -12,18 +13,16 @@ import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
 const UnitWorkspace = lazy(() => import('./UnitWorkspace').then(module => ({ default: module.UnitWorkspace })))
 const PythonLab = lazy(() => import('../components/interactive/PythonLab'))
 const StudyDuel = lazy(() => import('../components/interactive/StudyDuel').then(module => ({ default: module.StudyDuel })))
-const MockExam = lazy(() => import('../components/interactive/Quiz').then(module => ({ default: module.MockExam })))
+const MCQArena = lazy(() => import('../components/interactive/Quiz').then(module => ({ default: module.MCQArena })))
 
 const navigation = [
   { label: 'Study overview', to: '/', icon: LayoutDashboard },
   { label: 'Syllabus', to: '/syllabus', icon: LibraryBig },
   { label: 'Training tracker', to: '/training', icon: CalendarDays },
-  { label: 'Saved traps', to: '/bookmarks', icon: Bookmark },
-  { label: 'MCQ history', to: '/history', icon: ChartNoAxesColumnIncreasing },
-  { label: 'Mock exam', to: '/mock-exam', icon: ClipboardList },
+  { label: 'Saved Notes/Links', to: '/bookmarks', icon: Bookmark },
+  { label: 'MCQ Arena', to: '/mcq-arena', icon: ClipboardList },
   { label: 'Python playground', to: '/python-lab', icon: CodeXml },
   { label: 'Study Duel', to: '/duel', icon: Gamepad2 },
-  { label: 'Student account', to: '/account', icon: UserRound },
 ]
 
 export function App() {
@@ -39,8 +38,14 @@ function StudyWorkspace({ username }: { username: string }) {
   const { pathname, search: routeQuery } = useLocation()
   const [search, setSearch] = useState(false)
   const [menu, setMenu] = useState(false)
-  const { syncStatus } = useProgress()
-  const current = navigation.find(item => item.to === pathname)?.label ?? 'Unit workspace'
+  const { progress, syncStatus, setTheme } = useProgress()
+  const dark = progress.theme === 'dark'
+  const current = navigation.find(item => item.to === pathname)?.label ?? (pathname === '/account' ? 'Student account' : 'Unit workspace')
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    return () => { delete document.documentElement.dataset.theme }
+  }, [dark])
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
@@ -64,7 +69,16 @@ function StudyWorkspace({ username }: { username: string }) {
         <p className="eyebrow nav-label">Workspace</p>
         {navigation.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}><Icon size={18} strokeWidth={1.7} aria-hidden="true" />{label}</NavLink>)}
       </nav>
-      <div className="sidebar-footer" role="status"><span>{syncStatus}</span></div>
+      <div className="sidebar-footer">
+        <p role="status">{syncStatus}</p>
+        <NavLink className="sidebar-control" to="/account" onClick={() => setMenu(false)}>
+          <UserRound size={18} aria-hidden="true" /> Student account
+        </NavLink>
+        <button className="sidebar-control" type="button" role="switch" aria-checked={dark} onClick={() => setTheme(dark ? 'light' : 'dark')}>
+          {dark ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />} Dark mode
+          <span className="theme-switch" aria-hidden="true" />
+        </button>
+      </div>
     </aside>
     {menu && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <div className="main-shell">
@@ -74,12 +88,13 @@ function StudyWorkspace({ username }: { username: string }) {
           <Route path="/" element={<Dashboard />} />
           <Route path="/syllabus" element={<Syllabus />} />
           <Route path="/training" element={<TrainingTracker />} />
-          <Route path="/bookmarks" element={<Bookmarks />} />
-          <Route path="/history" element={<ScoreHistory />} />
+          <Route path="/bookmarks" element={<SavedNotes />} />
+          <Route path="/mcq-arena" element={<MCQArena />} />
+          <Route path="/history" element={<Navigate to="/mcq-arena?view=scores" replace />} />
           <Route path="/account" element={<Account username={username} />} />
           <Route path="/python-lab" element={<PythonLab />} />
           <Route path="/duel" element={<StudyDuel />} />
-          <Route path="/mock-exam" element={<MockExam />} />
+          <Route path="/mock-exam" element={<Navigate to="/mcq-arena?view=mock" replace />} />
           <Route path="/modules/:moduleId/:unitId/:mode?" element={<UnitWorkspace />} />
           <Route path="*" element={<section className="panel standalone"><h1>Page unavailable</h1><Link to="/" className="button primary">Study overview</Link></section>} />
         </Routes></Suspense>

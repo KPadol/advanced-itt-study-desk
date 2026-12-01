@@ -15,11 +15,15 @@ export const mockPool: Question[] = [
   ...applied,
 ]
 
-export function mockQuestions(count: number) {
-  const questions = [...mockPool]
+export function sampleQuestions<T>(pool: readonly T[], count: number) {
+  const questions = [...pool]
   for (let i = questions.length - 1; i > 0; i--) {
     const selected = Math.floor(Math.random() * (i + 1))
     ;[questions[i], questions[selected]] = [questions[selected], questions[i]]
   }
   return questions.slice(0, count)
+}
+
+export function mockQuestions(count: number) {
+  return sampleQuestions(mockPool, count)
 }

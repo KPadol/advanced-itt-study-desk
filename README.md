@@ -4,12 +4,13 @@ An interactive study platform for the ICAI AICITSS Advanced Information Technolo
 
 ## Features
 
-- **All 40 chapters** across the eight units, with chapter search, revision flashcards and a suggested 15-day plan.
+- **All 40 chapters** across the eight units, with chapter search, revision flashcards, and a 15-day training tracker with a private day book.
+- **Training Buddy** rooms for two students to share daily check-ins across devices.
 - **Interactive labs** for Net Worth Theory, evidence integrity, automation ROI, ERP matching and audit policies, Power Query transforms, and KNIME node execution.
-- **MCQ practice** with 592 source-linked textbook questions, original practice, keyed discrepancy notes and a 100-question, 120-minute mock with flexible question navigation.
+- **MCQ Arena** with a searchable question bank across all units, 592 source-linked textbook questions, original practice, score history, and a 100-question, 120-minute mock.
 - **Python playground** with bundled Python, runnable audit challenges, optional NumPy, Pandas and Matplotlib packages, and inline chart output.
 - **Study Duel** with pass-and-play on one device and private, two-player Firebase rooms covering either or both modules.
-- **Student accounts** with email or Google sign-in, unique usernames, and Firestore rules that isolate each student's progress.
+- **Student accounts** with email or Google sign-in, unique usernames, and private synced progress, notes, links, and theme preferences.
 
 This independent study project follows the January 2025 ICAI materials. Lessons link to the [official Module 1 PDF](https://www.icaionlineregistration.org/usermanuals/aicitss_module_1.pdf) and [official Module 2 PDF](https://www.icaionlineregistration.org/usermanuals/aicitss_module_2.pdf). The textbook drills link to the original printed questions and use the supplied answer keys where available. Study notes, simulations and original practice are provided for revision and use synthetic lab data.
 
@@ -25,7 +26,7 @@ npm run dev
 npm run build
 ```
 
-The workspace requires a signed-in student account and a unique username. Firestore stores progress for that account. Browser sessions end when the page reloads. The Python playground runs standard-library Python in a Web Worker using the packaged Pyodide runtime. Scientific wheels are loaded on first use from Pyodide’s package CDN. Study Duel supports two players on one device and room-code play across devices.
+The workspace requires a signed-in student account and a unique username. Firestore stores progress for that account. Firebase remembers the student’s sign-in across page reloads and browser restarts until sign-out. The Python playground runs standard-library Python in a Web Worker using the packaged Pyodide runtime. Scientific wheels are loaded on first use from Pyodide’s package CDN. Study Duel supports two players on one device and room-code play across devices.
 
 To test sign-in and Firestore rules locally, start the Firebase CLI emulators in one terminal and Vite in another. Use Java 21 or later for the Firestore emulator. The `demo-` project ID keeps the emulator tests separate from live Firebase projects.
 

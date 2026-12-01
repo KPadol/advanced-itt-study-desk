@@ -40,10 +40,42 @@ service cloud.firestore {
         && value.mode in ['practice', 'timed', 'trap'];
     }
 
+    function validSavedItem(id, value) {
+      return value is map && value.keys().hasOnly(['id', 'title', 'note', 'url', 'updatedAt'])
+        && value.id is string && value.id.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+        && id == 'saved-item-' + value.id
+        && hasText(value.title, 120)
+        && value.note is string && value.note.size() <= 4000
+        && value.url is string && value.url.size() <= 2048
+        && (value.url == '' || value.url.matches('^https?://[^ /?#]+.*$'))
+        && (value.note != '' || value.url != '')
+        && value.updatedAt is int && value.updatedAt > 0;
+    }
+
+    function validBuddyCode(code) {
+      return code is string && code.matches('^[A-HJ-NP-Z2-9]{8}$');
+    }
+
+    function buddyParticipant(room, uid) {
+      return room.hostUid == uid || room.partnerUid == uid;
+    }
+
+    function canPinBuddyRoom(code) {
+      let room = /databases/$(database)/documents/trainingBuddies/$(code);
+      return validBuddyCode(code) && existsAfter(room)
+        && buddyParticipant(getAfter(room).data, request.auth.uid);
+    }
+
     function validProgress(id) {
       let data = request.resource.data;
       return data.keys().hasOnly(['kind', 'value']) && (
         (data.kind == 'day' && id.matches('day-([1-9]|1[0-5])') && data.value is int && data.value >= 1 && data.value <= 15)
+        || (data.kind == 'day-book' && data.value is map && data.value.keys().hasOnly(['day', 'text'])
+          && data.value.day is int && data.value.day >= 1 && data.value.day <= 15
+          && id == 'day-book-' + string(data.value.day) && hasText(data.value.text, 4000))
+        || (data.kind == 'saved-item' && validSavedItem(id, data.value))
+        || (data.kind == 'appearance' && id == 'appearance' && data.value in ['light', 'dark'])
+        || (data.kind == 'training-buddy' && id == 'training-buddy' && canPinBuddyRoom(data.value))
         || (data.kind == 'chapter' && id.matches('chapter-.+') && hasText(data.value, 160))
         || (data.kind == 'bookmark' && id.matches('bookmark-.+') && hasText(data.value, 160))
         || (data.kind == 'recent' && id == 'recent' && data.value is map
@@ -56,6 +88,39 @@ service cloud.firestore {
     match /users/{uid}/progress/{id} {
       allow read, delete: if ownsProgress(uid);
       allow create, update: if ownsProgress(uid) && validProgress(id);
+    }
+
+    match /trainingBuddies/{code} {
+      function openInvite(room) {
+        return room.partnerUid == '' && request.time < room.createdAt + duration.value(7, 'd');
+      }
+
+      allow get: if request.auth != null && validBuddyCode(code)
+        && (resource == null || buddyParticipant(resource.data, request.auth.uid) || openInvite(resource.data));
+      allow create: if request.auth != null && validBuddyCode(code)
+        && request.resource.data.keys().hasOnly(['hostUid', 'partnerUid', 'createdAt'])
+        && request.resource.data.hostUid == request.auth.uid && request.resource.data.partnerUid == ''
+        && request.resource.data.createdAt == request.time;
+      allow update: if request.auth != null && validBuddyCode(code) && openInvite(resource.data)
+        && request.auth.uid != resource.data.hostUid && request.resource.data.partnerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['partnerUid']);
+
+      match /checkins/{uid} {
+        function roomMember() {
+          let room = get(/databases/$(database)/documents/trainingBuddies/$(code)).data;
+          return request.auth != null && buddyParticipant(room, request.auth.uid) && buddyParticipant(room, uid);
+        }
+
+        function validCheckins() {
+          let days = request.resource.data.days;
+          return request.resource.data.keys().hasOnly(['days']) && days is list
+            && days.size() == days.toSet().size()
+            && days.toSet().hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+        }
+
+        allow get: if roomMember();
+        allow create, update: if ownsProgress(uid) && roomMember() && validCheckins();
+      }
     }
 
     match /duels/{code} {

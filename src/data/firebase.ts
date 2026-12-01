@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { connectAuthEmulator, getAuth, inMemoryPersistence, setPersistence } from 'firebase/auth'
+import { connectAuthEmulator, getAuth } from 'firebase/auth'
 import { connectFirestoreEmulator, initializeFirestore, memoryLocalCache } from 'firebase/firestore'
 
 const config = {
@@ -19,6 +19,5 @@ function configureFirebase(options: typeof config) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
     connectFirestoreEmulator(db, '127.0.0.1', 8080)
   }
-  const authReady = setPersistence(auth, inMemoryPersistence).then(() => true, () => false)
-  return { auth, authReady, db }
+  return { auth, db }
 }

@@ -12,21 +12,42 @@ export interface Attempt {
   mode: 'practice' | 'timed' | 'trap'
 }
 
+export interface SavedItemFields {
+  title: string
+  note: string
+  url: string
+}
+
+export interface SavedItem extends SavedItemFields {
+  id: string
+  updatedAt: number
+}
+
+type Theme = 'light' | 'dark'
+
 interface Progress {
   chapters: string[]
   days: number[]
+  dayBook: Partial<Record<number, string>>
   bookmarks: string[]
+  savedItems: SavedItem[]
   attempts: Attempt[]
+  theme?: Theme
+  trainingBuddy?: string
   recent?: { unitId: string; chapterId: string }
 }
 
 type RecordValue =
   | { kind: 'chapter' | 'bookmark'; value: string }
   | { kind: 'day'; value: number }
+  | { kind: 'day-book'; value: { day: number; text: string } }
+  | { kind: 'saved-item'; value: SavedItem }
+  | { kind: 'appearance'; value: Theme }
+  | { kind: 'training-buddy'; value: string }
   | { kind: 'attempt'; value: Attempt }
   | { kind: 'recent'; value: NonNullable<Progress['recent']> }
 
-const empty: Progress = { chapters: [], days: [], bookmarks: [], attempts: [] }
+const empty: Progress = { chapters: [], days: [], dayBook: {}, bookmarks: [], savedItems: [], attempts: [] }
 
 interface ProgressContext {
   progress: Progress
@@ -34,6 +55,10 @@ interface ProgressContext {
   toggleChapter: (id: string) => void
   toggleDay: (day: number) => void
   toggleBookmark: (id: string) => void
+  saveDayBook: (day: number, text: string) => Promise<void>
+  saveItem: (id: string, item: SavedItemFields) => Promise<void>
+  removeItem: (id: string) => Promise<void>
+  setTheme: (theme: Theme) => void
   saveAttempt: (attempt: Attempt) => void
   setRecent: (unitId: string, chapterId: string) => void
 }
@@ -54,10 +79,10 @@ export function ProgressProvider({ children, uid }: { children: ReactNode; uid: 
   }, [uid])
 
   const writeRemote = useCallback((id: string, record?: RecordValue) => {
-    if (!firebase) return
-    const ref = doc(firebase.db, 'users', uid, 'progress', id)
-    const write = record ? setDoc(ref, record) : deleteDoc(ref)
+    const ref = firebase && doc(firebase.db, 'users', uid, 'progress', id)
+    const write = !ref ? Promise.reject(new Error('Firebase is unavailable')) : record ? setDoc(ref, record) : deleteDoc(ref)
     void write.then(() => setWriteError(false), () => setWriteError(true))
+    return write
   }, [uid])
 
   const saveAttempt = useCallback((attempt: Attempt) => {
@@ -74,23 +99,32 @@ export function ProgressProvider({ children, uid }: { children: ReactNode; uid: 
     toggleChapter: id => writeRemote(`chapter-${encodeURIComponent(id)}`, progress.chapters.includes(id) ? undefined : { kind: 'chapter', value: id }),
     toggleDay: day => writeRemote(`day-${day}`, progress.days.includes(day) ? undefined : { kind: 'day', value: day }),
     toggleBookmark: id => writeRemote(`bookmark-${encodeURIComponent(id)}`, progress.bookmarks.includes(id) ? undefined : { kind: 'bookmark', value: id }),
+    saveDayBook: (day, text) => writeRemote(`day-book-${day}`, text ? { kind: 'day-book', value: { day, text } } : undefined),
+    saveItem: (id, item) => writeRemote(`saved-item-${id}`, { kind: 'saved-item', value: { ...item, id, updatedAt: Date.now() } }),
+    removeItem: id => writeRemote(`saved-item-${id}`),
+    setTheme: theme => writeRemote('appearance', { kind: 'appearance', value: theme }),
     saveAttempt, setRecent,
   }
   return <Context.Provider value={context}>{children}</Context.Provider>
 }
 
 function readCloudProgress(records: RecordValue[]): Progress {
-  const current: Progress = { chapters: [], days: [], bookmarks: [], attempts: [] }
+  const current: Progress = { chapters: [], days: [], dayBook: {}, bookmarks: [], savedItems: [], attempts: [] }
   for (const record of records) {
     switch (record.kind) {
       case 'chapter': current.chapters.push(record.value); break
       case 'day': current.days.push(record.value); break
+      case 'day-book': current.dayBook[record.value.day] = record.value.text; break
+      case 'saved-item': current.savedItems.push(record.value); break
+      case 'appearance': current.theme = record.value; break
+      case 'training-buddy': current.trainingBuddy = record.value; break
       case 'bookmark': current.bookmarks.push(record.value); break
       case 'attempt': current.attempts.push(record.value); break
       case 'recent': current.recent = record.value; break
     }
   }
   current.attempts.sort((a, b) => b.date.localeCompare(a.date))
+  current.savedItems.sort((a, b) => b.updatedAt - a.updatedAt || a.title.localeCompare(b.title))
   return current
 }
 
