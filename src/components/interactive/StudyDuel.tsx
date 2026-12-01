@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { doc, onSnapshot, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore'
 import { ClipboardList, Copy, Gamepad2, UsersRound } from 'lucide-react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../app/auth'
 import { firebase } from '../../data/firebase'
 import { duelDecks, duelQuestions, newRoomCode, roomPattern } from '../../data/duel'
@@ -36,7 +36,7 @@ function Leaderboard({ first, second, questions }: { first: Result; second: Resu
 export function StudyDuel() {
   const [params, setParams] = useSearchParams()
   const roomCode = params.get('room')?.toUpperCase() ?? ''
-  const { user, loading } = useAuth()
+  const { user } = useAuth()
   const [game, setGame] = useState<LocalGame>()
   const [passing, setPassing] = useState(false)
   const [codeInput, setCodeInput] = useState('')
@@ -86,7 +86,7 @@ export function StudyDuel() {
     {!roomCode && <div className="workpaper-controls"><label>Question deck<select value={selectedDeck} onChange={event => setSelectedDeck(event.target.value)}>{duelDecks.map(deck => <option value={deck.id} key={deck.id}>{deck.label}</option>)}</select></label></div>}
     {roomCode && roomPattern.test(roomCode) && firebase && user ? <OnlineRound key={`${roomCode}/${user.uid}`} code={roomCode} uid={user.uid} busy={busy} error={error} onJoin={() => void enter(false, roomCode)} onLeave={() => { setParams({}); setError('') }} /> : <div className="card-grid duel-lobby">
       <section className="panel standalone"><Gamepad2 size={23} aria-hidden="true" /><h2>Pass and play</h2><p className="muted">Take turns on one device. Your scores stay hidden until you both finish.</p><button className="button primary" type="button" onClick={() => setGame({ code: newRoomCode(), deck: selectedDeck })}>Start a local duel</button></section>
-      <section className="panel standalone"><UsersRound size={23} aria-hidden="true" /><h2>Play online</h2><p className="muted">Share a private room code with a classmate.</p>{firebase && user ? <div className="online-controls"><button type="button" disabled={busy} className="button primary" onClick={() => void enter(true)}>Create room</button><form onSubmit={event => { event.preventDefault(); void enter(false) }}><label>Room code<input value={codeInput} maxLength={8} onChange={event => setCodeInput(event.target.value.toUpperCase())} autoComplete="off" /></label><button type="submit" className="button secondary" disabled={busy}>Join room</button></form></div> : <p className="muted">{loading ? 'Checking sign-in…' : firebase ? <Link className="back-link" to="/account">Sign in for online rooms</Link> : 'Online rooms require Firebase configuration.'}</p>}{error && <p role="alert" className="account-error">{error}</p>}</section>
+      <section className="panel standalone"><UsersRound size={23} aria-hidden="true" /><h2>Play online</h2><p className="muted">Share a private room code with a classmate.</p><div className="online-controls"><button type="button" disabled={busy} className="button primary" onClick={() => void enter(true)}>Create room</button><form onSubmit={event => { event.preventDefault(); void enter(false) }}><label>Room code<input value={codeInput} maxLength={8} onChange={event => setCodeInput(event.target.value.toUpperCase())} autoComplete="off" /></label><button type="submit" className="button secondary" disabled={busy}>Join room</button></form></div>{error && <p role="alert" className="account-error">{error}</p>}</section>
     </div>}
   </>
 }

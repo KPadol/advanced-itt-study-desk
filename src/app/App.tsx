@@ -3,9 +3,10 @@ import { Bookmark, CalendarDays, ChartNoAxesColumnIncreasing, ClipboardList, Cod
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Dashboard, Syllabus, TrainingTracker, Bookmarks, ScoreHistory } from './Dashboard'
 import { Search } from '../components/shell/Search'
-import { useProgress } from './progress'
+import { ProgressProvider, useProgress } from './progress'
 import { useAuth } from './auth'
-import { Account } from './Account'
+import { Account, AccountGate } from './Account'
+import { StudentProfile } from './StudentProfile'
 import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
 
 const UnitWorkspace = lazy(() => import('./UnitWorkspace').then(module => ({ default: module.UnitWorkspace })))
@@ -26,11 +27,19 @@ const navigation = [
 ]
 
 export function App() {
+  const { user, status } = useAuth()
+  if (!user) return <AccountGate status={status} />
+
+  return <StudentProfile key={user.uid} uid={user.uid}>{username => (
+    <ProgressProvider uid={user.uid}><StudyWorkspace username={username} /></ProgressProvider>
+  )}</StudentProfile>
+}
+
+function StudyWorkspace({ username }: { username: string }) {
   const { pathname, search: routeQuery } = useLocation()
   const [search, setSearch] = useState(false)
   const [menu, setMenu] = useState(false)
-  const { storageAvailable, syncStatus } = useProgress()
-  const { user } = useAuth()
+  const { syncStatus } = useProgress()
   const current = navigation.find(item => item.to === pathname)?.label ?? 'Unit workspace'
 
   useEffect(() => {
@@ -55,7 +64,7 @@ export function App() {
         <p className="eyebrow nav-label">Workspace</p>
         {navigation.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}><Icon size={18} strokeWidth={1.7} aria-hidden="true" />{label}</NavLink>)}
       </nav>
-      <div className="sidebar-footer" role="status"><span className="local-dot" /><span>{user ? syncStatus : storageAvailable ? 'Progress saved on this device' : 'Progress storage unavailable'}</span></div>
+      <div className="sidebar-footer" role="status"><span>{syncStatus}</span></div>
     </aside>
     {menu && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <div className="main-shell">
@@ -67,7 +76,7 @@ export function App() {
           <Route path="/training" element={<TrainingTracker />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/history" element={<ScoreHistory />} />
-          <Route path="/account" element={<Account />} />
+          <Route path="/account" element={<Account username={username} />} />
           <Route path="/python-lab" element={<PythonLab />} />
           <Route path="/duel" element={<StudyDuel />} />
           <Route path="/mock-exam" element={<MockExam />} />

@@ -4,21 +4,32 @@ import { onAuthStateChanged } from 'firebase/auth'
 import type { User } from 'firebase/auth'
 import { firebase } from '../data/firebase'
 
-const AuthContext = createContext<{ user: User | null; loading: boolean }>({ user: null, loading: false })
+type AuthState = { user: User; status: 'ready' } | { user: null; status: 'loading' | 'ready' | 'unavailable' }
+
+const AuthContext = createContext<AuthState>({ user: null, status: 'loading' })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(Boolean(firebase))
+  const [state, setState] = useState<AuthState>({ user: null, status: firebase ? 'loading' : 'unavailable' })
 
   useEffect(() => {
-    if (!firebase) return
-    return onAuthStateChanged(firebase.auth, current => {
-      setUser(current)
-      setLoading(false)
-    }, () => setLoading(false))
+    const client = firebase
+    if (!client) return
+    let active = true
+    let unsubscribe: (() => void) | undefined
+    void client.authReady.then(ready => {
+      if (!active) return
+      if (ready) {
+        unsubscribe = onAuthStateChanged(client.auth, user => setState({ user, status: 'ready' }), () => {
+          setState({ user: null, status: 'unavailable' })
+        })
+      } else {
+        setState({ user: null, status: 'unavailable' })
+      }
+    })
+    return () => { active = false; unsubscribe?.() }
   }, [])
 
-  return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() { return useContext(AuthContext) }

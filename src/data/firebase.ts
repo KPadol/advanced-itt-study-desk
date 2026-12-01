@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app'
-import { connectAuthEmulator, getAuth } from 'firebase/auth'
-import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
+import { connectAuthEmulator, getAuth, inMemoryPersistence, setPersistence } from 'firebase/auth'
+import { connectFirestoreEmulator, initializeFirestore, memoryLocalCache } from 'firebase/firestore'
 
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -14,10 +14,11 @@ export const firebase = Object.values(config).every(Boolean) ? configureFirebase
 function configureFirebase(options: typeof config) {
   const app = initializeApp(options)
   const auth = getAuth(app)
-  const db = getFirestore(app)
+  const db = initializeFirestore(app, { localCache: memoryLocalCache() })
   if (import.meta.env.DEV && import.meta.env.VITE_FIREBASE_EMULATORS === 'true') {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
     connectFirestoreEmulator(db, '127.0.0.1', 8080)
   }
-  return { auth, db }
+  const authReady = setPersistence(auth, inMemoryPersistence).then(() => true, () => false)
+  return { auth, authReady, db }
 }

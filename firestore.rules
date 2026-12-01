@@ -6,6 +6,27 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
+    function validUsername(username) {
+      return username is string && username.matches('^[a-z0-9_]{3,20}$');
+    }
+
+    match /users/{uid} {
+      allow get: if ownsProgress(uid);
+      allow create: if ownsProgress(uid) && request.resource.data.keys().hasOnly(['username'])
+        && validUsername(request.resource.data.username)
+        && !exists(/databases/$(database)/documents/usernames/$(request.resource.data.username))
+        && existsAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username));
+    }
+
+    match /usernames/{username} {
+      allow get: if request.auth != null && validUsername(username);
+      allow create: if request.auth != null && validUsername(username)
+        && request.resource.data.keys().hasOnly(['claimed']) && request.resource.data.claimed == true
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username == username;
+    }
+
     function hasText(value, maximum) {
       return value is string && value.size() > 0 && value.size() <= maximum;
     }
