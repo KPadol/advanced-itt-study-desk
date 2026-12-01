@@ -2,9 +2,21 @@ node_modules/
 dist/
 .study-temp/
 *.tsbuildinfo
+
+# Local credentials and environment overrides
 .env
-.env.local
-.env.*.local
+.env.*
+!/.env.example
+!/.env.emulator
+.credentials/
+.secrets/
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
 .netlify/
 .firebase/
 firebase-debug.log*
