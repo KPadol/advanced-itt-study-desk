@@ -1,0 +1,17 @@
+export const trainingPlan = [
+  ['Investigation and fraud law', 'forensic-accounting', '1', 'Reconstruct income and review FAIS and statutory anchors.'],
+  ['Fraud schemes and prevention', 'forensic-accounting', '3', 'Work through source portals and the Fraud Triangle and Diamond.'],
+  ['Cybercrime and financial fraud', 'digital-forensics', '1', 'Classify attacks, financial channels and suspicious payment indicators.'],
+  ['Digital evidence and audit', 'digital-forensics', '4', 'Practise acquisition, custody, tool choice and data minimisation.'],
+  ['Robotic process automation', 'robotic-process-automation', '1', 'Select a finance process and test a bot’s ROI and controls.'],
+  ['Oracle procure to pay', 'oracle-fusion', '1', 'Trace the P2P transaction and resolve a three-way match exception.'],
+  ['Oracle order to cash and audit', 'oracle-fusion', '2', 'Follow fulfilment, receivables, receipts and audit policy evidence.'],
+  ['Dynamics setup and general ledger', 'dynamics-365', '1', 'Cover apps, reporting, integration, tax, account structures and periods.'],
+  ['Dynamics finance transactions', 'dynamics-365', '5', 'Review AP, AR, banking, assets, expenses and budgets.'],
+  ['Power BI connections', 'power-bi', '1', 'Distinguish Desktop, Service and Mobile, then configure a source.'],
+  ['Power Query transformations', 'power-bi', '3', 'Work through types, joins, appends and reshaping on sample data.'],
+  ['Power BI visuals and reporting', 'power-bi', '4', 'Choose visuals, inspect errors and M, and match output to permissions.'],
+  ['Python and data science', 'python', '1', 'Run the collections, Pandas, classification and chart notebooks.'],
+  ['KNIME analytics', 'knime', '1', 'Build visual workflows and work through the five practical cases.'],
+  ['Full-syllabus exam review', '', '', 'Review saved traps and take the original full-syllabus mock exam.'],
+] as const

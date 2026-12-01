@@ -1,5 +1,5 @@
-import sourceUrl from '../../../ICAI Modules/Split Units/Mod1_Unit1_FAFD.pdf?url'
 import type { LabGroup, UnitContent } from '../types'
+import { books } from '../book-sources'
 import { lawAndStandards } from './fafd-standards'
 import { questions } from './fafd-questions'
 
@@ -8,9 +8,10 @@ function group(label: string, entries: [string, string][]): LabGroup {
 }
 
 export const fafd: UnitContent = {
-  sourceUrl,
+  sourceUrl: books['1'].url,
+  sourcePageOffset: books['1'].pageOffset,
   sourceLabel: 'ICAI Advanced ITT · Module 1, Unit 1 study material',
-  answerNote: 'The unit provides practice questions without a separate answer key. The answers and explanations here are checked against the chapter text. The original wording is retained for textbook questions.',
+  answerNote: 'Open the printed ICAI question from the source-linked drill. This unit has no separate key, so responses are checked against the chapter text. Original practice scenarios can be answered directly in the app.',
   questions,
   chapters: [
     {

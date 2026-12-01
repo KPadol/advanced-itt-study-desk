@@ -8,6 +8,8 @@ import { Badge, unitIcons } from '../components/ui/StudyUI'
 import { FraudModel, InvestigationWorkpaper, RatioWorkpaper, TopicLab } from '../components/interactive/Labs'
 import { Quiz } from '../components/interactive/Quiz'
 import { useProgress } from './progress'
+import { pageLink } from '../data/book-sources'
+import { ChapterTool } from '../components/interactive/ChapterTools'
 
 const studyModes = [
   { name: 'Interactive Lab', path: '', icon: FlaskConical },
@@ -38,18 +40,19 @@ function ActiveUnit({ unit, content, mode }: { unit: Unit; content: UnitContent;
 
   return <>
     <Link to="/syllabus" className="back-link"><ArrowLeft size={17} aria-hidden="true" /> Syllabus</Link>
-    <header className="unit-header"><div><p className="eyebrow">Module {unit.moduleId} · Unit {unit.number}</p><h1>{unit.title}</h1><p>{unit.description}</p></div><div className="unit-header-icon"><Icon size={44} strokeWidth={1.15} aria-hidden="true" /></div></header>
+    <header className={`unit-header unit-theme-${unit.icon}`}><div><p className="eyebrow">Module {unit.moduleId} · Unit {unit.number}</p><h1>{unit.title}</h1><p>{unit.description}</p></div><div className="unit-header-icon"><Icon size={44} strokeWidth={1.15} aria-hidden="true" /></div></header>
     <nav className="study-modes" aria-label="Learning mode">{studyModes.map(({ name, path, icon: ModeIcon }) => <NavLink key={path} end to={`${base}${path}${query}`}><ModeIcon size={18} aria-hidden="true" />{name}</NavLink>)}</nav>
     {mode === 'mcq-arena' ? <Quiz key={query} unitId={unit.id} content={content} initialChapter={params.has('chapter') ? chapter.id : 'all'} /> : mode === 'rapid-revision' ? <Revision content={content} /> :
       <div className="workspace-grid">
         <aside className="panel chapter-nav"><div className="chapter-nav-title"><Layers3 size={16} aria-hidden="true" /> Chapters <span>{complete}/{content.chapters.length}</span></div><progress className="progress-line" aria-label="Unit chapters reviewed" value={complete} max={content.chapters.length} /><nav aria-label="Chapters">{content.chapters.map(item => <Link key={item.id} to={`${base}?chapter=${item.id}`} aria-current={item.id === chapter.id ? 'page' : undefined}><span className="chapter-number">{item.id.padStart(2, '0')}</span>{item.shortTitle}{progress.chapters.includes(chapterKey(unit, item.id)) && <Check size={15} aria-label="Reviewed" />}</Link>)}</nav></aside>
         <motion.div key={chapter.id} className="chapter-content" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .18 }}>
-          <section className="panel standalone chapter-intro"><p className="eyebrow">Chapter {chapter.id} · pp. {chapter.pages}</p><h2>{chapter.title}</h2><p>{chapter.summary}</p><div className="chapter-actions"><button type="button" className={`button ${done ? 'secondary' : 'primary'}`} aria-pressed={done} onClick={() => toggleChapter(key)}><Check size={17} aria-hidden="true" />{done ? 'Reviewed' : 'Mark as reviewed'}</button><a className="button secondary" href={`${content.sourceUrl}#page=${chapter.pages.split('–')[0]}`} target="_blank" rel="noreferrer"><ExternalLink size={15} aria-hidden="true" /> Open source PDF</a></div></section>
+          <section className="panel standalone chapter-intro"><p className="eyebrow">Chapter {chapter.id} · pp. {chapter.pages}</p><h2>{chapter.title}</h2><p>{chapter.summary}</p><div className="chapter-actions"><button type="button" className={`button ${done ? 'secondary' : 'primary'}`} aria-pressed={done} onClick={() => toggleChapter(key)}><Check size={17} aria-hidden="true" />{done ? 'Reviewed' : 'Mark as reviewed'}</button><a className="button secondary" href={pageLink(content.sourceUrl, content.sourcePageOffset ?? 0, chapter.pages)} target="_blank" rel="noreferrer"><ExternalLink size={15} aria-hidden="true" /> Open ICAI PDF</a></div></section>
           {unit.id === 'forensic-accounting' && chapter.id === '1' && <InvestigationWorkpaper />}
           {unit.id === 'forensic-accounting' && chapter.id === '5' && <FraudModel />}
+          <ChapterTool unitId={unit.id} chapterId={chapter.id} />
           <TopicLab lab={chapter.lab} />
           {unit.id === 'forensic-accounting' && chapter.id === '4' && <RatioWorkpaper />}
-          <section className="study-blocks" aria-label="Study notes">{chapter.blocks.map(block => <details className="panel study-block" key={block.title} open><summary><Badge kind={block.kind} /><strong>{block.title}</strong></summary><ul>{block.points.map(point => <li key={point}>{point}</li>)}</ul><p className="source-note">ICAI FAFD · pp. {block.page}</p></details>)}</section>
+          <section className="study-blocks" aria-label="Study notes">{chapter.blocks.map((block, index) => <details className="panel study-block" key={block.title} open={index < 2}><summary><Badge kind={block.kind} /><strong>{block.title}</strong></summary><ul>{block.points.map(point => <li key={point}>{point}</li>)}</ul><p className="source-note"><a href={pageLink(content.sourceUrl, content.sourcePageOffset ?? 0, block.page)} target="_blank" rel="noreferrer">ICAI · pp. {block.page}</a></p></details>)}</section>
           {chapter.prompts?.length ? <details className="panel study-block descriptive"><summary><Badge kind="workflow" /><strong>Textbook descriptive questions</strong></summary><ol>{chapter.prompts.map(prompt => <li key={prompt}>{prompt}</li>)}</ol></details> : null}
           <Link to={`${base}/mcq-arena?chapter=${chapter.id}`} className="button primary"><ClipboardList size={17} aria-hidden="true" /> Practise this chapter</Link>
         </motion.div>

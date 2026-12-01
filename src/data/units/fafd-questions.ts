@@ -8,34 +8,44 @@ function bank(chapterId: string, source: Question['source'], entries: Entry[]): 
   }))
 }
 
+type LinkedQuestion = [printedPage: number, answer: number, explanation: string, notesPage: string, trap?: string]
+
+function references(chapterId: string, entries: LinkedQuestion[]): Question[] {
+  return entries.map(([questionPage, answer, explanation, page, trap], index) => ({
+    id: `${chapterId}-textbook-${index + 1}`, chapterId, source: 'textbook',
+    prompt: `Chapter ${chapterId} · Question ${index + 1}`, options: ['Option A', 'Option B', 'Option C', 'Option D'],
+    answer, explanation, page, trap, reference: { section: `Chapter ${chapterId}`, number: index + 1, questionPage },
+  }))
+}
+
 export const questions = [
-  ...bank('1', 'textbook', [
-    ['For ascertaining the ownership and value of vehicles owned', ['RC Book is considered', 'Insurance is considered', 'Details from Vahan Portal is considered', 'All of the above'], 3, 'RC and insurance are discussed in the vehicle stage. Chapter 4 adds Vahan as corroboration of the registered vehicle and owner.', '11, 13, 50', 'The question draws on Chapter 4 as well as Chapter 1. Vehicle records have different evidential roles; registration by itself does not establish market value.'],
-    ['The credibility of a person is well ascertained from the (Choose the Most appropriate answer)', ['Life Insurance-Sum assured', 'Village office-Income Certificate', 'Credit Card-Credit Limit', 'Demat Account Statement'], 2, 'The text identifies the credit limit and issuer assessment in the credit-card statements stage.', '11, 13'],
-    ['Living Expenses of a person include\n1. Payment for Utilities\n2. Payment for Repair of House\n3. Investment in Shares\n4. Donations, Charity', ['1 Only', 'All of the above', '1,2 and 3 only', '1 and 4 only'], 3, 'The living-expense list expressly includes utilities, insurance and donations. The chapter handles securities and home improvements separately.', '10–11, 14', 'Match the textbook list. It explicitly names 1 and 4 here. Home repairs can be a living expense in ordinary usage, but are absent from this printed list.'],
-    ['In Expenditure theory, the excess of Cash uses over Cash sources reflects', ['Estimated Funds from Unknown Sources', 'Cash inflows from operations', 'Net Income from Operations', 'Funds from Operations'], 0, 'Subtract total cash sources from total cash uses to estimate unexplained funds.', '7–8, 14'],
-    ['Background of the person is deeply analysed in which of the following methods of investigation (Choose the most appropriate one)', ['Investigation using Intelligence', 'Investigation using Financial Data', 'Ratio Analysis', 'Investigation using CAAT tools'], 0, 'Background is the first intelligence stage. It includes education, relevant past incidents and family background.', '12, 14'],
+  ...references('1', [
+    [13, 3, 'Combine registration and insurance evidence with the vehicle lookup described later in this unit.', '11, 50', 'Chapter 4 supplies the Vahan reference. Vehicle registration alone cannot establish market value.'],
+    [13, 2, 'Analysis of credit card statements includes the credit limit and issuer assessment.', '11'],
+    [14, 3, 'The living-expense list expressly includes utilities and donations. The chapter treats investments and home improvements separately.', '10–11', 'Home repairs may be ordinary living costs, but are absent from the printed list.'],
+    [14, 0, 'Subtract cash sources from cash uses to estimate available funds from unexplained sources.', '7–8'],
+    [14, 0, 'Background, including relevant personal and family circumstances, is the first intelligence stage.', '12'],
   ]),
-  ...bank('2', 'textbook', [
-    ['As per Section______ of the Insurance Act, 1938 IRDAI can direct investigation into the affairs of an insurer', ['31', '32', '33', '34'], 2, 'The chapter identifies Section 33 as the investigation provision.', '17, 30'],
-    ['Section 69C of the Income Tax Act,1961 Covers', ['Unexplained Expenditure', 'Unexplained Money', 'Unexplained Investments', 'Cash Credits'], 0, 'The textbook mapping is 69C for expenditure, 69A for money, 69 for investment and 68 for cash credits.', '17, 30'],
-    ['FAIS 140 Deals with', ['Applying Hypothesis', 'Engaging with Agencies', 'Conducting Interviews', 'Review and Supervision'], 0, 'FAIS 140 uses a hypothesis to direct work and evidence gathering. The other choices correspond to 240, 340 and 350.', '18, 20–21, 30'],
-    ['Extent of Supervision as per FAIS 350 Depends on (Choose the most appropriate answer)\n1. Nature of Company and its size\n2. Nature of assigned work\n3. Knowledge, skill of each team member\n4. Nature, size of data', ['1,2,3 and 4', '1,2 and 3', '1 and 2 Only', '2 and 3 Only'], 0, 'Page 26 lists all four factors.', '26, 30', 'Data nature and size is an explicit factor alongside the entity, task and team.'],
-    ['As laid down in FAIS 360 when the Testification happens before a competent authority (Choose the most appropriate answer)', ['Primary Duty is towards the Stakeholder who has appointed the Forensic Accountant', 'Primary Duty is towards the Entity for whom the assignment is carried out', 'Primary Duty is towards the Competent authority to whom the Testification happens', 'Primary Duty is towards the Top Management of the entity for whom assignment is carried out'], 2, 'FAIS 360 gives the competent authority the primary duty and limits testimony to evidence gathered during the assignment.', '26, 30', 'The appointing stakeholder and the competent authority can be different parties.'],
+  ...references('2', [
+    [30, 2, 'The study text identifies Insurance Act §33 as the investigation provision.', '17'],
+    [30, 0, 'The study references are §68 for cash credits, §69 for investments, §69A for money and §69C for expenditure.', '17'],
+    [30, 0, 'FAIS 140 directs work and evidence gathering through a hypothesis.', '18, 20–21'],
+    [30, 0, 'The body lists all four factors affecting the extent of supervision.', '26', 'The nature and size of data is included alongside the entity, work and team factors.'],
+    [30, 2, 'Under FAIS 360 the paramount duty is to the competent authority.', '26', 'Distinguish the authority receiving testimony from the stakeholder who appointed the professional.'],
   ]),
-  ...bank('3', 'textbook', [
-    ['The Fraud Scheme where the money collected from the new investors are used for paying the old investors is (Choose the Most Appropriate Answer)', ['Pyramid Scheme', 'Ponzi Scheme', 'Money Laundering', 'Deposit Scheme'], 1, 'The Ponzi form uses contributions from new investors to pay earlier investors without legitimate returns.', '35, 38'],
-    ['A Fraud Scheme wherein Investors at each stage, charge a fee called initiation fee, which is paid by next layer of investors-a portion of the same is paid to the ones at the top layer and a portion is given to them is known as', ['Pyramid Scheme', 'Ponzi Scheme', 'Money Laundering', 'Deposit Scheme'], 0, 'Layered recruitment and sharing the new layer’s initiation fees are the identifying signals.', '36, 38'],
-    ['Commonly used Forensic Accounting Softwares include all except', ['Caseware Idea', 'Zauba Corp', 'Ocrolus', 'Fraud Finder'], 1, 'Chapter 4 lists CaseWare IDEA, Ocrolus and Fraudfindr as software. It describes Zauba Corp as a business-information site.', '38–39, 49', 'This Chapter 3 question jumps to Chapter 4. “Fraud Finder” is the option’s spelling of the software listed as Fraudfindr.'],
+  ...references('3', [
+    [38, 1, 'Ponzi schemes fund returns to earlier participants with later participants’ contributions.', '35'],
+    [38, 0, 'The initiation fee and layered recruitment identify the pyramid structure.', '36'],
+    [38, 1, 'Zauba Corp provides company information. Fraudfindr is listed as software alongside IDEA and Ocrolus.', '39, 49', 'This question draws on Chapter 4. The choice spells Fraudfindr differently.'],
   ]),
-  ...bank('4', 'textbook', [
-    ['To get the Company Master Information from the MCA portal (Choose the most appropriate answer)', ['One need to be a registered user in the Portal', 'One need not be a registered user in the Portal', 'One need to have a valid DIN', 'One need to be a professional of ICAI, ICSI or ICMAI.'], 1, 'Company master information is available to guests. Filed documents follow a separate registration and fee process in the text.', '42–44, 51', 'Distinguish guest master-data lookup from paid access to company documents.'],
-    ['To access details of a registered person under GST in GST Portal, (Choose the Most Appropriate Answer)', ['GSTIN is mandatory', 'PAN is sufficient', 'GSTIN along with OTP to the registered person’s Mobile number is needed', 'GST Portal user ID and password of the registered person is needed.'], 1, 'The study material says one can use PAN or the full GSTIN and that guests can view this information.', '44, 46, 51', 'A full GSTIN is one route. The question asks which option is sufficient.'],
+  ...references('4', [
+    [51, 1, 'Guest access is sufficient for company master information. Registered access and fees apply to the filed documents described in the unit.', '42–44', 'Master data and document access have separate requirements.'],
+    [51, 1, 'The text describes the search as possible with PAN or full GSTIN, with guest access.', '44, 46', 'Read the word sufficient carefully. A full GSTIN is one route.'],
   ]),
-  ...bank('5', 'textbook', [
-    ['The Additional factor included in Fraud Diamond apart from the ones which are there in Fraud Triangle is', ['Opportunity', 'Incentive', 'Rationalisation', 'Capability'], 3, 'Capability is the fourth factor and covers position, expertise, managing stress and deception.', '54–56'],
-    ['Seggregation of Duties would prevent which one of the dimensions within fraud diamond to happen', ['Opportunity', 'Incentive', 'Rationalisation', 'Capability'], 0, 'Segregation breaks the opportunity by requiring more than one person for a complete process.', '55–56'],
-    ['Rationalisation in Fraud Triangle refers to', ['The inner urge within a person that what that person is doing is right', 'The factors leading the person to commit a fraud', 'Weak internal controls within the organisation promoting a fraud', 'Poor tone at the top leading to a fraud'], 0, 'Rationalisation is self-justification. Pressure is incentive, and weak controls can create opportunity.', '52–53, 56'],
+  ...references('5', [
+    [56, 3, 'Capability adds the position, expertise and personal ability to carry out or conceal the fraud.', '54–55'],
+    [56, 0, 'Separation of duties reduces the opportunity to execute and conceal a transaction alone.', '55'],
+    [56, 0, 'Rationalisation is the individual’s justification. Incentive is the relevant pressure or motivation.', '52–53'],
   ]),
   ...bank('1', 'practice', [
     ['What is the estimated unreported income for Baburao in FY 2019–20 after the demonstrated cash hoard adjustment?', ['₹14,87,519', '₹10,22,519', '₹23,17,621', '₹38,05,140'], 1, '₹38,05,140 − ₹4,65,000 − ₹23,17,621 = ₹10,22,519.', '4–5', 'Apply the prior-period cash hoard once. The unadjusted result is ₹14,87,519.'],

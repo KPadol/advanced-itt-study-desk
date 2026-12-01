@@ -1,4 +1,4 @@
-import { loadPyodide } from 'pyodide'
+import { loadPyodide, version } from 'pyodide'
 import type { PyProxy } from 'pyodide/ffi'
 
 type Run = { code: string; check?: string; indexURL: string }
@@ -17,8 +17,9 @@ self.onmessage = async ({ data }: MessageEvent<Run>) => {
   let namespace: PyProxy | undefined
 
   try {
-    python ??= loadPyodide({ indexURL: data.indexURL, stdin: () => null })
+    python ??= loadPyodide({ indexURL: data.indexURL, packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${version}/full/`, stdin: () => null })
     const runtime = await python
+    await runtime.loadPackagesFromImports(data.code, { messageCallback: () => {}, errorCallback: append })
     self.postMessage({ type: 'ready' })
     runtime.setStdout({ batched: append })
     runtime.setStderr({ batched: append })
@@ -31,7 +32,10 @@ self.onmessage = async ({ data }: MessageEvent<Run>) => {
       finally { if (result instanceof runtime.ffi.PyProxy) result.destroy() }
     }
     const passed = data.check ? Boolean(await runtime.runPythonAsync(data.check, { globals: namespace })) : undefined
-    self.postMessage({ type: 'result', output: text(), passed })
+    const plot = runtime.runPython('globals().get("plot_png")', { globals: namespace })
+    const image = typeof plot === 'string' && plot.length < 700_000 && /^iVBOR[A-Za-z0-9+/]+={0,2}$/.test(plot) ? plot : undefined
+    if (plot instanceof runtime.ffi.PyProxy) plot.destroy()
+    self.postMessage({ type: 'result', output: text(), passed, image })
   } catch (error) {
     self.postMessage({ type: 'failure', output: text(), message: error instanceof Error ? error.message.slice(0, maxOutput) : 'Python could not run the program.' })
   } finally { namespace?.destroy() }

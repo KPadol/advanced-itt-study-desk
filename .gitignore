@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .study-temp/
+/output/
+/ICAI Modules/
 *.tsbuildinfo
 
 # Local credentials and environment overrides

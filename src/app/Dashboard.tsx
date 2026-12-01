@@ -6,6 +6,7 @@ import { chapterKey, liveUnits, modules, unitPath, units } from '../data/syllabu
 import type { Unit } from '../data/types'
 import { Badge, unitIcons } from '../components/ui/StudyUI'
 import { useProgress } from './progress'
+import { trainingPlan } from '../data/training-plan'
 
 function DayGrid() {
   const { progress, toggleDay } = useProgress()
@@ -72,6 +73,7 @@ export function Dashboard() {
         {unit && <><Link to={`${path}/rapid-revision`}><span className="shortcut-icon"><Zap size={18} aria-hidden="true" /></span><span><strong>Rapid revision</strong><small>Memory hooks and flashcards</small></span><ChevronRight size={15} aria-hidden="true" /></Link><Link to={`${path}/mcq-arena`}><span className="shortcut-icon quiz-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>MCQ practice</strong><small>Textbook questions and timed drills</small></span><ChevronRight size={15} aria-hidden="true" /></Link></>}
         <Link to="/python-lab"><span className="shortcut-icon quiz-icon"><CodeXml size={18} aria-hidden="true" /></span><span><strong>Python playground</strong><small>Run code and solve audit challenges</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
         <Link to="/duel"><span className="shortcut-icon"><Gamepad2 size={18} aria-hidden="true" /></span><span><strong>Study Duel</strong><small>Play a classmate in five questions</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
+        <Link to="/mock-exam"><span className="shortcut-icon quiz-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>Full-syllabus mock exam</strong><small>100 questions across both modules</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
       </section>
     </aside></div>
   </>
@@ -82,7 +84,13 @@ export function Syllabus() {
 }
 
 export function TrainingTracker() {
-  return <><header className="page-heading"><p className="eyebrow">Training tracker</p><h1>Your 15-day journey</h1><p className="muted">Select a day to mark it complete. Select it again to undo.</p></header><section className="panel standalone tracker-page"><DayGrid /></section></>
+  const { progress } = useProgress()
+  return <><header className="page-heading"><p className="eyebrow">Training tracker</p><h1>Your 15-day journey</h1><p className="muted">Select a day to mark it complete. Select it again to undo.</p></header><section className="panel standalone tracker-page"><DayGrid /></section>
+    <section className="panel standalone training-plan"><h2>Suggested study plan</h2><ol>{trainingPlan.map(([title, unitId, chapter, description], index) => {
+      const unit = units.find(item => item.id === unitId)
+      return <li key={title}><span className="plan-day">{progress.days.includes(index + 1) && <Check size={13} aria-label="Complete" />}{String(index + 1).padStart(2, '0')}</span><div><Link to={unit ? `${unitPath(unit)}?chapter=${chapter}` : '/mock-exam'}>{title}</Link><p className="muted">{description}</p></div></li>
+    })}</ol></section>
+  </>
 }
 
 export function Bookmarks() {
@@ -96,6 +104,6 @@ export function Bookmarks() {
 export function ScoreHistory() {
   const { progress } = useProgress()
   return <><header className="page-heading"><p className="eyebrow">Exam prep</p><h1>MCQ history</h1></header><section className="panel standalone">
-    {progress.attempts.length ? <div className="table-scroll"><table><caption className="sr-only">Completed MCQ attempts</caption><thead><tr><th scope="col">Date</th><th scope="col">Unit</th><th scope="col">Mode</th><th scope="col">Score</th></tr></thead><tbody>{progress.attempts.map(attempt => <tr key={attempt.id}><td>{new Date(attempt.date).toLocaleDateString('en-IN')}</td><td>{units.find(unit => unit.id === attempt.unitId)?.title ?? attempt.unitId}</td><td className="capitalize">{attempt.mode}</td><td className="mono">{attempt.correct} / {attempt.total}</td></tr>)}</tbody></table></div> : <><ClipboardList size={24} aria-hidden="true" /><h2>No completed attempts</h2><p className="muted">Finish a quiz to record your score here.</p>{liveUnits[0] && <Link to={`${unitPath(liveUnits[0])}/mcq-arena`} className="button primary">Open MCQ arena</Link>}</>}
+    {progress.attempts.length ? <div className="table-scroll"><table><caption className="sr-only">Completed MCQ attempts</caption><thead><tr><th scope="col">Date</th><th scope="col">Unit</th><th scope="col">Mode</th><th scope="col">Score</th></tr></thead><tbody>{progress.attempts.map(attempt => <tr key={attempt.id}><td>{new Date(attempt.date).toLocaleDateString('en-IN')}</td><td>{attempt.unitId === 'full-syllabus' ? 'Full syllabus' : units.find(unit => unit.id === attempt.unitId)?.title ?? attempt.unitId}</td><td className="capitalize">{attempt.mode}</td><td className="mono">{attempt.correct} / {attempt.total}</td></tr>)}</tbody></table></div> : <><ClipboardList size={24} aria-hidden="true" /><h2>No completed attempts</h2><p className="muted">Finish a quiz to record your score here.</p>{liveUnits[0] && <Link to={`${unitPath(liveUnits[0])}/mcq-arena`} className="button primary">Open MCQ arena</Link>}</>}
   </section></>
 }

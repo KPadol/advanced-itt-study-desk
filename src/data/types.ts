@@ -34,6 +34,8 @@ export interface Question {
   explanation: string
   page: string
   trap?: string
+  reference?: { section: string; number: number; questionPage: number; keyPage?: number }
+  sourceModule?: '1' | '2'
 }
 
 export interface UnitContent {
@@ -41,6 +43,7 @@ export interface UnitContent {
   questions: Question[]
   sourceLabel: string
   sourceUrl: string
+  sourcePageOffset?: number
   answerNote: string
 }
 

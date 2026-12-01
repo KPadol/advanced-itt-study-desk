@@ -54,7 +54,8 @@ service cloud.firestore {
       allow create: if signedIn() && code.matches('[A-HJ-NP-Z2-9]{8}')
         && request.resource.data.keys().hasOnly(['hostUid', 'guestUid', 'deck', 'createdAt'])
         && request.resource.data.hostUid == request.auth.uid && request.resource.data.guestUid == ''
-        && request.resource.data.deck == 'fafd-v1' && request.resource.data.createdAt == request.time;
+        && request.resource.data.deck in ['fafd-v1', 'syllabus-v1', 'module-1-v1', 'module-2-v1']
+        && request.resource.data.createdAt == request.time;
 
       allow update: if signedIn() && open(resource.data)
         && request.auth.uid != resource.data.hostUid && resource.data.guestUid == ''

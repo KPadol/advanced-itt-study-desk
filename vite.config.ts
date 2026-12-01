@@ -8,7 +8,8 @@ import { viteStaticCopy } from 'vite-plugin-static-copy'
 const pythonRuntime = dirname(fileURLToPath(import.meta.resolve('pyodide')))
 const pythonFiles = ['pyodide.asm.mjs', 'pyodide.asm.wasm', 'pyodide-lock.json', 'python_stdlib.zip']
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  envDir: mode === 'share' ? false : undefined,
   plugins: [react(), tailwindcss(), viteStaticCopy({ targets: [{
     src: pythonFiles.map(file => normalizePath(join(pythonRuntime, file))),
     dest: 'assets/pyodide',
@@ -23,4 +24,4 @@ export default defineConfig({
       { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/, priority: 1 },
     ] } } },
   },
-})
+}))

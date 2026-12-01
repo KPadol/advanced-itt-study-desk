@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Bookmark, CalendarDays, ChartNoAxesColumnIncreasing, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Menu, Search as SearchIcon, UserRound, X } from 'lucide-react'
+import { Bookmark, CalendarDays, ChartNoAxesColumnIncreasing, ClipboardList, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Link2, Menu, Search as SearchIcon, UserRound, X } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Dashboard, Syllabus, TrainingTracker, Bookmarks, ScoreHistory } from './Dashboard'
 import { Search } from '../components/shell/Search'
@@ -11,6 +11,7 @@ import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
 const UnitWorkspace = lazy(() => import('./UnitWorkspace').then(module => ({ default: module.UnitWorkspace })))
 const PythonLab = lazy(() => import('../components/interactive/PythonLab'))
 const StudyDuel = lazy(() => import('../components/interactive/StudyDuel').then(module => ({ default: module.StudyDuel })))
+const MockExam = lazy(() => import('../components/interactive/Quiz').then(module => ({ default: module.MockExam })))
 
 const navigation = [
   { label: 'Study overview', to: '/', icon: LayoutDashboard },
@@ -18,13 +19,14 @@ const navigation = [
   { label: 'Training tracker', to: '/training', icon: CalendarDays },
   { label: 'Saved traps', to: '/bookmarks', icon: Bookmark },
   { label: 'MCQ history', to: '/history', icon: ChartNoAxesColumnIncreasing },
+  { label: 'Mock exam', to: '/mock-exam', icon: ClipboardList },
   { label: 'Python playground', to: '/python-lab', icon: CodeXml },
   { label: 'Study Duel', to: '/duel', icon: Gamepad2 },
   { label: 'Student account', to: '/account', icon: UserRound },
 ]
 
 export function App() {
-  const { pathname } = useLocation()
+  const { pathname, search: routeQuery } = useLocation()
   const [search, setSearch] = useState(false)
   const [menu, setMenu] = useState(false)
   const { storageAvailable, syncStatus } = useProgress()
@@ -57,7 +59,7 @@ export function App() {
     </aside>
     {menu && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <div className="main-shell">
-      <header className="topbar"><div className="topbar-title"><button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button><span>{current}</span></div><button type="button" className="search-trigger" onClick={() => setSearch(true)}><SearchIcon size={17} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button></header>
+      <header className="topbar"><div className="topbar-title"><button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button><span>{current}</span></div><div className="topbar-actions"><button type="button" className="search-trigger" onClick={() => setSearch(true)}><SearchIcon size={17} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button><SharePage key={pathname + routeQuery} /></div></header>
       <main id="main-content" tabIndex={-1} className="content">
         <Suspense fallback={<p role="status">Loading workspace…</p>}><Routes>
           <Route path="/" element={<Dashboard />} />
@@ -68,6 +70,7 @@ export function App() {
           <Route path="/account" element={<Account />} />
           <Route path="/python-lab" element={<PythonLab />} />
           <Route path="/duel" element={<StudyDuel />} />
+          <Route path="/mock-exam" element={<MockExam />} />
           <Route path="/modules/:moduleId/:unitId/:mode?" element={<UnitWorkspace />} />
           <Route path="*" element={<section className="panel standalone"><h1>Page unavailable</h1><Link to="/" className="button primary">Study overview</Link></section>} />
         </Routes></Suspense>
@@ -75,4 +78,13 @@ export function App() {
     </div>
     <Search open={search} onClose={() => setSearch(false)} />
   </div>
+}
+
+function SharePage() {
+  const [status, setStatus] = useState('')
+  async function copy() {
+    try { await navigator.clipboard.writeText(window.location.href); setStatus('Page link copied.') }
+    catch { setStatus('Copy the current URL from your address bar.') }
+  }
+  return <div className="share-control"><button type="button" className="icon-button" aria-label="Copy page link" title="Copy page link" onClick={() => void copy()}><Link2 size={19} aria-hidden="true" /></button>{status && <span className="share-status" role="status">{status}</span>}</div>
 }
