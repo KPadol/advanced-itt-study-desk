@@ -25,7 +25,7 @@ npm run dev
 npm run build
 ```
 
-The workspace requires a signed-in student account and a unique username. Firestore stores progress for that account. Browser sessions end when the page reloads. Students can move progress from an earlier guest build into their account on first sign-in. The Python playground runs standard-library Python in a Web Worker using the packaged Pyodide runtime. Scientific wheels are loaded on first use from Pyodide’s package CDN. Study Duel supports two players on one device and room-code play across devices.
+The workspace requires a signed-in student account and a unique username. Firestore stores progress for that account. Browser sessions end when the page reloads. The Python playground runs standard-library Python in a Web Worker using the packaged Pyodide runtime. Scientific wheels are loaded on first use from Pyodide’s package CDN. Study Duel supports two players on one device and room-code play across devices.
 
 To test sign-in and Firestore rules locally, start the Firebase CLI emulators in one terminal and Vite in another. Use Java 21 or later for the Firestore emulator. The `demo-` project ID keeps the emulator tests separate from live Firebase projects.
 

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { collection, deleteDoc, doc, onSnapshot, runTransaction, setDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, onSnapshot, setDoc } from 'firebase/firestore'
 import { firebase } from '../data/firebase'
 
 export interface Attempt {
@@ -26,67 +26,7 @@ type RecordValue =
   | { kind: 'attempt'; value: Attempt }
   | { kind: 'recent'; value: NonNullable<Progress['recent']> }
 
-const storageKey = 'advanced-itt-study-desk-v1'
 const empty: Progress = { chapters: [], days: [], bookmarks: [], attempts: [] }
-
-type ProgressEntry = { id: string; record: RecordValue }
-
-function isText(value: unknown, maximum: number): value is string {
-  return typeof value === 'string' && value.length > 0 && value.length <= maximum
-}
-
-export function getPreviousProgress(): ProgressEntry[] {
-  try {
-    const progress = JSON.parse(localStorage.getItem(storageKey) ?? 'null') as Partial<Progress> | null
-    if (!progress) return []
-    const entries = new Map<string, RecordValue>()
-    for (const chapter of Array.isArray(progress.chapters) ? progress.chapters : []) {
-      if (isText(chapter, 160)) entries.set(`chapter-${encodeURIComponent(chapter)}`, { kind: 'chapter', value: chapter })
-    }
-    for (const day of Array.isArray(progress.days) ? progress.days : []) {
-      if (Number.isInteger(day) && day >= 1 && day <= 15) entries.set(`day-${day}`, { kind: 'day', value: day })
-    }
-    for (const bookmark of Array.isArray(progress.bookmarks) ? progress.bookmarks : []) {
-      if (isText(bookmark, 160)) entries.set(`bookmark-${encodeURIComponent(bookmark)}`, { kind: 'bookmark', value: bookmark })
-    }
-    for (const attempt of Array.isArray(progress.attempts) ? progress.attempts : []) {
-      if (attempt && isText(attempt.id, 80) && !attempt.id.includes('/') && isText(attempt.unitId, 80)
-        && isText(attempt.date, 40) && Number.isInteger(attempt.correct) && Number.isInteger(attempt.total)
-        && attempt.correct >= 0 && attempt.total > 0 && attempt.correct <= attempt.total
-        && ['practice', 'timed', 'trap'].includes(attempt.mode)) {
-        const { id, unitId, date, correct, total, mode } = attempt
-        entries.set(`attempt-${id}`, { kind: 'attempt', value: { id, unitId, date, correct, total, mode } })
-      }
-    }
-    const recent = progress.recent
-    if (isText(recent?.unitId, 80) && isText(recent?.chapterId, 80)) {
-      entries.set('recent', { kind: 'recent', value: { unitId: recent.unitId, chapterId: recent.chapterId } })
-    }
-    return Array.from(entries, ([id, record]) => ({ id, record }))
-  } catch {
-    return []
-  }
-}
-
-export function clearPreviousProgress() {
-  localStorage.removeItem(storageKey)
-}
-
-export async function importPreviousProgress(uid: string, entries: ProgressEntry[]) {
-  if (!firebase) throw new Error('Firebase is unavailable')
-  const { db } = firebase
-  const progress = collection(db, 'users', uid, 'progress')
-  const batchSize = 100
-  for (let offset = 0; offset < entries.length; offset += batchSize) {
-    const batch = entries.slice(offset, offset + batchSize).map(entry => ({ ...entry, ref: doc(progress, entry.id) }))
-    await runTransaction(db, async transaction => {
-      const existing = await Promise.all(batch.map(({ ref }) => transaction.get(ref)))
-      batch.forEach(({ ref, record }, index) => {
-        if (!existing[index].exists()) transaction.set(ref, record)
-      })
-    })
-  }
-}
 
 interface ProgressContext {
   progress: Progress

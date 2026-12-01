@@ -4,7 +4,6 @@ import { doc, getDocFromServer, runTransaction } from 'firebase/firestore'
 import type { Firestore } from 'firebase/firestore'
 import { firebase } from '../data/firebase'
 import { AccessPage, SignOutButton } from './Account'
-import { clearPreviousProgress, getPreviousProgress, importPreviousProgress } from './progress'
 
 const usernamePattern = /^[a-z0-9_]{3,20}$/
 
@@ -52,7 +51,7 @@ export function StudentProfile({ uid, children }: { uid: string; children: (user
     return () => { current = false }
   }, [uid, retry])
 
-  if (username) return <PreviousProgress uid={uid}>{children(username)}</PreviousProgress>
+  if (username) return children(username)
   if (username === null) return <UsernameForm uid={uid} onClaim={setUsername} />
 
   return <AccessPage title="Your student profile">
@@ -97,40 +96,5 @@ function UsernameForm({ uid, onClaim }: { uid: string; onClaim: (username: strin
       {error && <p className="account-error" role="alert">{error}</p>}
     </form>
     <SignOutButton disabled={busy} />
-  </AccessPage>
-}
-
-function PreviousProgress({ uid, children }: { uid: string; children: ReactNode }) {
-  const [needsDecision, setNeedsDecision] = useState(() => getPreviousProgress().length > 0)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    if (!needsDecision) {
-      try { clearPreviousProgress() }
-      catch { /* Storage can be inaccessible in some browser modes. */ }
-    }
-  }, [needsDecision])
-
-  async function finish(importProgress: boolean) {
-    if (busy) return
-    setBusy(true); setError('')
-    try {
-      if (importProgress) await importPreviousProgress(uid, getPreviousProgress())
-      clearPreviousProgress()
-      setNeedsDecision(false)
-    } catch {
-      setError('Could not finish moving or clearing this progress. Try again.')
-    } finally { setBusy(false) }
-  }
-
-  if (!needsDecision) return children
-  return <AccessPage title="Move your previous progress?" description="This browser has progress from before accounts were required. Move it to this account if it belongs to you.">
-    <div className="access-actions" aria-busy={busy}>
-      <button className="button primary" type="button" disabled={busy} onClick={() => void finish(true)}>{busy ? 'Working…' : 'Move to my account'}</button>
-      <button className="button secondary" type="button" disabled={busy} onClick={() => void finish(false)}>Discard browser progress</button>
-      <SignOutButton disabled={busy} />
-    </div>
-    {error && <p className="account-error" role="alert">{error}</p>}
   </AccessPage>
 }

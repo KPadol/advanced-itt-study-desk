@@ -8,6 +8,12 @@ import { App } from './app/App'
 import { AuthProvider } from './app/auth'
 import './styles/globals.css'
 
+try {
+  localStorage.removeItem('advanced-itt-study-desk-v1')
+} catch {
+  // Browsers can deny access to storage.
+}
+
 createRoot(document.getElementById('root')!).render(
   <MotionConfig reducedMotion="user">
     <HashRouter><AuthProvider><App /></AuthProvider></HashRouter>
