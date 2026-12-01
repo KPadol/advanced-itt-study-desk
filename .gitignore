@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.study-temp/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.netlify/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*

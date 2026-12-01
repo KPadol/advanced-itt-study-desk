@@ -1,0 +1,78 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Bookmark, CalendarDays, ChartNoAxesColumnIncreasing, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Menu, Search as SearchIcon, UserRound, X } from 'lucide-react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Dashboard, Syllabus, TrainingTracker, Bookmarks, ScoreHistory } from './Dashboard'
+import { Search } from '../components/shell/Search'
+import { useProgress } from './progress'
+import { useAuth } from './auth'
+import { Account } from './Account'
+import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
+
+const UnitWorkspace = lazy(() => import('./UnitWorkspace').then(module => ({ default: module.UnitWorkspace })))
+const PythonLab = lazy(() => import('../components/interactive/PythonLab'))
+const StudyDuel = lazy(() => import('../components/interactive/StudyDuel').then(module => ({ default: module.StudyDuel })))
+
+const navigation = [
+  { label: 'Study overview', to: '/', icon: LayoutDashboard },
+  { label: 'Syllabus', to: '/syllabus', icon: LibraryBig },
+  { label: 'Training tracker', to: '/training', icon: CalendarDays },
+  { label: 'Saved traps', to: '/bookmarks', icon: Bookmark },
+  { label: 'MCQ history', to: '/history', icon: ChartNoAxesColumnIncreasing },
+  { label: 'Python playground', to: '/python-lab', icon: CodeXml },
+  { label: 'Study Duel', to: '/duel', icon: Gamepad2 },
+  { label: 'Student account', to: '/account', icon: UserRound },
+]
+
+export function App() {
+  const { pathname } = useLocation()
+  const [search, setSearch] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const { storageAvailable, syncStatus } = useProgress()
+  const { user } = useAuth()
+  const current = navigation.find(item => item.to === pathname)?.label ?? 'Unit workspace'
+
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setSearch(open => !open)
+      }
+      if (event.key === 'Escape') setMenu(false)
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [])
+
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+
+  return <div className="shell">
+    <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>Skip to content</a>
+    <aside className={`sidebar${menu ? ' nav-open' : ''}`} id="app-navigation">
+      <Link className="brand" to="/" onClick={() => setMenu(false)}><img src={wordmark} alt="Adv ITT · ICAI AICITSS" /></Link>
+      <nav aria-label="Main navigation">
+        <p className="eyebrow nav-label">Workspace</p>
+        {navigation.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}><Icon size={18} strokeWidth={1.7} aria-hidden="true" />{label}</NavLink>)}
+      </nav>
+      <div className="sidebar-footer" role="status"><span className="local-dot" /><span>{user ? syncStatus : storageAvailable ? 'Progress saved on this device' : 'Progress storage unavailable'}</span></div>
+    </aside>
+    {menu && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
+    <div className="main-shell">
+      <header className="topbar"><div className="topbar-title"><button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button><span>{current}</span></div><button type="button" className="search-trigger" onClick={() => setSearch(true)}><SearchIcon size={17} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button></header>
+      <main id="main-content" tabIndex={-1} className="content">
+        <Suspense fallback={<p role="status">Loading workspace…</p>}><Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/syllabus" element={<Syllabus />} />
+          <Route path="/training" element={<TrainingTracker />} />
+          <Route path="/bookmarks" element={<Bookmarks />} />
+          <Route path="/history" element={<ScoreHistory />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/python-lab" element={<PythonLab />} />
+          <Route path="/duel" element={<StudyDuel />} />
+          <Route path="/modules/:moduleId/:unitId/:mode?" element={<UnitWorkspace />} />
+          <Route path="*" element={<section className="panel standalone"><h1>Page unavailable</h1><Link to="/" className="button primary">Study overview</Link></section>} />
+        </Routes></Suspense>
+      </main>
+    </div>
+    <Search open={search} onClose={() => setSearch(false)} />
+  </div>
+}
