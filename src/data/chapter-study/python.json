@@ -1,0 +1,647 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "overview": "This chapter introduces Python fundamentals for data science, covering variables, expressions, numeric and string operations, built-in lists and tuples, control flow, and basic file handling. It establishes how Python combines readable syntax with dynamic structures to automate processing and manage external data.",
+      "cards": [
+        {
+          "title": "Python Fundamentals and Versatility",
+          "page": 301,
+          "points": [
+            "Created by Guido van Rossum in 1991, Python is a high-level, interpreted language prized for readable English-like syntax, mandatory indentation, garbage collection, and dynamic typing. It runs across Windows, Mac, Linux, and Raspberry Pi, supporting procedural, structured, object-oriented, and functional styles.",
+            "Because code executes immediately without lengthy compilation and needs fewer lines than many competing languages, Python accelerates prototyping and production development. Organizations rely on it for web servers, database connectivity, automation, big data, artificial intelligence, and data science using built-in libraries."
+          ]
+        },
+        {
+          "title": "Variables, Identifiers, and Expression Types",
+          "page": 302,
+          "points": [
+            "Variables label values and are created automatically upon assignment without explicit type declarations, allowing values and data types to change dynamically. Identifier names must start with a letter or underscore, avoid special symbols like the dollar sign, and never reuse Python keywords such as if, while, or return.",
+            "Expressions combine operands, operators, variables, and function calls into six categories: constant, arithmetic (addition, subtraction, multiplication, division, floor division, modulo, exponent), integral, floating, relational or Boolean, and logical (and, or, not). Worked example: evaluating 17 // 5 yields quotient 3, while 17 % 5 yields remainder 2."
+          ]
+        },
+        {
+          "title": "Numeric and String Operations",
+          "page": 306,
+          "points": [
+            "Numeric operations apply standard arithmetic operators to numbers, returning integers or floating-point values depending on the calculation. String operations clean, inspect, and reformat text so raw inputs match downstream processing needs.",
+            "Common string methods adjust case (capitalize(), lower(), upper(), title(), swapcase()), validate content (isalnum(), isalpha(), isdigit(), isdecimal(), isnumeric(), islower()), and locate or transform substrings (count(), index(), startswith(), replace(), strip(), join()). Quick recall: which method removes leading and trailing characters from a string? Answer: strip()."
+          ]
+        },
+        {
+          "title": "Built-in Lists and Tuples",
+          "page": 308,
+          "points": [
+            "Python organizes data through built-in structures (lists, tuples, dictionaries, sets) and user-defined structures (stacks, queues, trees, graphs, linked lists, hash maps). Lists use square brackets, preserve order, allow duplicates, support positive zero-based and negative reverse indexing, and are mutable: items are added via append(), extend(), or insert(), deleted via del, remove(), or pop(), and arranged with sort() or reverse().",
+            "Tuples use parentheses or the tuple() constructor and are ordered, heterogeneous, and immutable, making iteration faster though offering fewer built-in methods (len(), index(), sorted(), min(), max()). Worked example: calling append([4, 5]) adds one nested list element to [1, 2], whereas extend([4, 5]) appends 4 and 5 individually."
+          ]
+        },
+        {
+          "title": "Conditional Statements and Loops",
+          "page": 313,
+          "points": [
+            "Conditional statements control execution based on truth tests: if evaluates a single condition, if-else runs a fallback when false, if-elif-else checks multiple branches sequentially, and nested if places conditions inside other conditions.",
+            "Loops eliminate manual repetition. A for loop iterates over lists, strings, or range() sequences, where range(a, b, c) steps from a up to b minus 1 by c. A while loop repeats until its condition becomes false. Quick recall: what numbers does range(2, 10, 3) produce? Answer: 2, 5, and 8."
+          ]
+        },
+        {
+          "title": "File Handling Modes and Operations",
+          "page": 318,
+          "points": [
+            "Files are identified by filename and extension and must be opened using open(filename, mode) before processing. The four core modes are r for reading (default, errors if missing), a for appending, w for writing (both create missing files), and x for exclusive creation (errors if the file already exists).",
+            "Use read() or readline() to inspect contents, specify full paths for files stored elsewhere, and always call close() afterward. To delete an existing file, import the os module and execute os.remove(filename). Worked example: open('notes.txt', 'w') creates notes.txt if absent so text can be written."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Basics and Expressions",
+          "lines": [
+            "Interpreted, indented, dynamically typed, multi-paradigm language.",
+            "Identifiers start with letter or underscore; no keywords or dollar sign.",
+            "Six expression types: constant, arithmetic, integral, floating, relational, logical."
+          ]
+        },
+        {
+          "title": "Strings and Collections",
+          "lines": [
+            "String helpers transform case, strip edges, replace, join, or validate text.",
+            "Lists []: mutable, ordered, duplicates allowed; modify with append, extend, insert, pop.",
+            "Tuples (): immutable, ordered, faster iteration; slice with colon operator."
+          ]
+        },
+        {
+          "title": "Control Flow",
+          "lines": [
+            "Branch logic with if, if-else, if-elif-else, and nested if blocks.",
+            "For loops traverse sequences and range(start, stop, step) up to stop minus 1.",
+            "While loops repeat while true; update counters to stop execution."
+          ]
+        },
+        {
+          "title": "File Handling",
+          "lines": [
+            "open(file, mode) supports r (read), w (write), a (append), x (create).",
+            "Read via read() or readline(), then release files with close().",
+            "Delete files using import os followed by os.remove(filename)."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Dimension",
+            "Python Lists",
+            "Python Tuples"
+          ],
+          "rows": [
+            [
+              "Structure Class and Creation",
+              "Built-in collection alongside dictionaries and sets, formed with square brackets; distinct from user-defined stacks, queues, trees, graphs, linked lists, and hash maps",
+              "Built-in collection formed with parentheses or the tuple constructor; distinct from user-defined structures"
+            ],
+            [
+              "Order, Types, and Access",
+              "Ordered, allows duplicate items, and supports positive zero-based plus negative reverse indexing",
+              "Ordered and heterogeneous, accessed via positive zero-based indexing, negative reverse indexing, and colon slicing"
+            ],
+            [
+              "Mutability and Iteration",
+              "Mutable after creation so items can change in place, with slower iteration",
+              "Immutable once assigned, delivering faster iteration with fewer built-in methods"
+            ],
+            [
+              "Adding and Deleting",
+              "Add via append for one nested item, extend for separate items, or insert by index; delete via del, remove, or pop",
+              "No direct addition, modification, or deletion; create a new tuple instead"
+            ],
+            [
+              "Other Functions",
+              "Length, first-match index lookup, ascending or descending sort, and order reversal",
+              "Length, first-match index lookup, sorted returning a new list, plus minimum and maximum"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "points",
+          "items": [
+            "Single and fallback branching: use an if statement to test one condition, or an if-else statement to run a fallback block automatically when the condition is false.",
+            "Multi-way and layered branching: use if-elif-else to check several conditions sequentially before a final else branch, or nested if statements to place conditions inside other conditions.",
+            "Sequence iteration with for loops: repeat a block across lists, strings, or a range sequence spanning from start up to stop minus one using an optional step size.",
+            "Condition-driven iteration with while loops: repeat code while a condition remains true and halt automatically once the condition turns false.",
+            "Recall check: stepping from 2 up to 10 in increments of 3 produces the values 2, 5, and 8."
+          ]
+        },
+        {
+          "cardIndex": 5,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Locate File",
+              "detail": "Identify the target by filename and extension, supplying the full directory path if stored in another folder."
+            },
+            {
+              "label": "Open with Mode",
+              "detail": "Call the open function with mode r to read by default (errors if missing), a to append or w to write (both create missing files, such as creating a new notes text file in write mode), or x for exclusive creation (errors if present)."
+            },
+            {
+              "label": "Read or Update",
+              "detail": "Inspect stored text using the read or readline methods, or write new content according to the selected mode."
+            },
+            {
+              "label": "Close Resource",
+              "detail": "Invoke the close method after finishing operations as standard good practice."
+            },
+            {
+              "label": "Delete If Needed",
+              "detail": "Import the operating system module and run its remove function to delete an obsolete file."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "overview": "This chapter explains how Python libraries power data analysis, contrasting NumPy for fast numerical arrays with Pandas for labeled tabular datasets. It then walks through end-to-end data preprocessing, dimensionality reduction, imbalance handling, and exploratory data analysis techniques.",
+      "cards": [
+        {
+          "title": "Python Libraries: NumPy vs Pandas Architecture",
+          "page": 321,
+          "points": [
+            "A module is a Python code file, a package is a directory of modules, and a library bundles reusable modules so analysts avoid rewriting common routines. NumPy centers on homogeneous multi-dimensional ndarrays stored in contiguous C-style memory, delivering fast vectorized math, compiled C universal functions, broadcasting across shapes, and high memory efficiency.",
+            "Pandas builds on NumPy for structured data using one-dimensional Series and two-dimensional DataFrames with labeled rows and columns. Unlike NumPy, Pandas supports heterogeneous column types, automatic index alignment, built-in missing-data tools, SQL-style merges, and groupby summaries, though large DataFrames carry higher memory overhead."
+          ]
+        },
+        {
+          "title": "Foundational Operations in NumPy",
+          "page": 324,
+          "points": [
+            "Imported conventionally as np, NumPy creates arrays using np.array(), np.zeros(), np.ones(), and np.arange(start, stop, step). Analysts inspect array dimensions with shape and ndim, perform element-wise arithmetic, slice subsets with step sizes, and apply universal functions like np.exp(), np.sin(), and np.log(), plus random sampling via np.random.rand().",
+            "NumPy supports statistical summaries alongside structural reshaping: reshape() alters dimensions while preserving element count, flatten() collapses arrays into one dimension, and np.transpose() or .T swaps rows and columns. Worked example: adding 10 to np.array([2, 4, 6]) uses broadcasting to produce array([12, 14, 16])."
+          ]
+        },
+        {
+          "title": "Core DataFrame Operations in Pandas",
+          "page": 329,
+          "points": [
+            "Imported as pd, Pandas constructs DataFrames from dictionaries or external CSV and Excel files via read_csv() and read_excel(), and exports results with to_csv(). Quick inspection relies on head(), tail(), shape, and columns, while bracket notation selects columns or filters rows using Boolean conditions.",
+            "Analysts organize tables using sort_values(), summarize groups with groupby() and aggregation functions like mean() or sum(), add derived columns, remove unneeded fields via drop(), and combine tables using pd.merge() or pd.concat(). Missing entries are audited with isna().sum() and resolved via fillna() or dropna()."
+          ]
+        },
+        {
+          "title": "Data Preprocessing, Cleaning, and Transformation",
+          "page": 332,
+          "points": [
+            "Preprocessing transforms messy raw inputs into reliable datasets, boosting model accuracy, convergence speed, and interpretability. Cleaning resolves missing values (default fills, linear interpolation, or row removal), eliminates duplicates via drop_duplicates(), and detects outliers using the interquartile range bounds Q1 minus 1.5 times IQR and Q3 plus 1.5 times IQR.",
+            "Transformation prepares features through normalization to [0, 1] (MinMaxScaler), standardization to mean 0 and standard deviation 1 (StandardScaler), log transforms (np.log) to reduce skewness, categorical encoding (OneHotEncoder or LabelEncoder), binning (KBinsDiscretizer), and feature engineering such as age-group bands via pd.cut(). Quick recall: which scaler centers data at mean 0? Answer: StandardScaler."
+          ]
+        },
+        {
+          "title": "Data Reduction and Class Imbalance Handling",
+          "page": 336,
+          "points": [
+            "Data reduction trims high-dimensional datasets to curb overfitting and speed training. Principal Component Analysis (PCA) projects original features into fewer linear components capturing maximum variance. Feature selection keeps top predictors through univariate statistical tests (SelectKBest with chi-squared) or Recursive Feature Elimination (RFE), which iteratively drops the weakest model features.",
+            "When one target class heavily outnumbers another, models become biased. Practitioners rebalance classes by oversampling the minority class (RandomOverSampler, ADASYN), undersampling the majority class (RandomUnderSampler), or generating synthetic minority examples through SMOTE, which interpolates between existing minority observations to diversify and balance the dataset."
+          ]
+        },
+        {
+          "title": "Exploratory Data Analysis Objectives and Types",
+          "page": 338,
+          "points": [
+            "Exploratory Data Analysis (EDA) examines datasets before formal modeling to understand structure, uncover trends and correlations, spot anomalies, verify data quality, form hypotheses, pick relevant features, guide preprocessing, and communicate insights visually for informed decisions.",
+            "Key EDA approaches include univariate analysis (single-variable distributions via histograms or bar charts), bivariate analysis (pair relationships via scatter plots or correlation matrices), multivariate analysis (heatmaps, PCA), time series analysis (line graphs, autocorrelation, ARIMA), missing data analysis, outlier analysis (box plots, z-scores, clustering), and visualization."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "NumPy Essentials",
+          "lines": [
+            "Homogeneous C-style ndarrays with fast vectorized operations and ufuncs.",
+            "Create via array, zeros, ones, arange; check shape and ndim.",
+            "Reshape, flatten, transpose (.T), and broadcast across differing shapes."
+          ]
+        },
+        {
+          "title": "Pandas Essentials",
+          "lines": [
+            "Series (1D) and DataFrame (2D) support heterogeneous labeled data.",
+            "Inspect with head, tail, shape, columns; filter, sort, groupby, merge.",
+            "Handle missing data with isna, fillna, interpolate, or dropna."
+          ]
+        },
+        {
+          "title": "Preprocessing and Balance",
+          "lines": [
+            "Drop duplicates and flag outliers past Q1 minus 1.5 times IQR or Q3 plus 1.5 times IQR.",
+            "Scale via MinMaxScaler or StandardScaler; encode categories with OneHotEncoder or LabelEncoder.",
+            "Reduce features via PCA, SelectKBest, RFE; balance via oversampling, undersampling, SMOTE."
+          ]
+        },
+        {
+          "title": "EDA Strategies",
+          "lines": [
+            "Goals: inspect quality, find patterns and outliers, form hypotheses, guide preprocessing.",
+            "Methods: univariate, bivariate, multivariate, time series (ARIMA), missing-data, outlier analysis."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Aspect",
+            "NumPy",
+            "Pandas"
+          ],
+          "rows": [
+            [
+              "Library Role",
+              "Reusable numerical computing library (built from Python modules and packages) serving as the foundation for scientific tools",
+              "Reusable structured-data library extending NumPy for tabular cleaning, exploration, and analysis"
+            ],
+            [
+              "Core Data Structures",
+              "Multi-dimensional homogeneous ndarrays stored in contiguous C-style memory",
+              "One-dimensional Series and two-dimensional DataFrames with labeled rows and columns"
+            ],
+            [
+              "Data Types and Indexing",
+              "Homogeneous element types with integer-based array indexing",
+              "Heterogeneous column types with label-based indexing and automatic index alignment"
+            ],
+            [
+              "Core Strengths",
+              "Fast vectorized math, compiled C universal functions, shape broadcasting, and high memory efficiency",
+              "Built-in missing-data handling, groupby aggregation, SQL-style merges, and direct CSV, Excel, SQL, and plotting integration, with higher memory overhead on large tables"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Establish Preprocessing Value",
+              "detail": "Clean and structure raw inputs to raise data quality, accelerate model convergence, boost accuracy, and improve interpretability."
+            },
+            {
+              "label": "Clean Missing and Duplicate Records",
+              "detail": "Resolve missing entries via default fills, linear interpolation, or row removal, and strip repeated rows through duplicate elimination."
+            },
+            {
+              "label": "Detect Outliers with IQR",
+              "detail": "Flag anomalous values falling below the first quartile minus 1.5 times the interquartile range or above the third quartile plus 1.5 times the interquartile range."
+            },
+            {
+              "label": "Scale and Reduce Skew",
+              "detail": "Normalize features to zero through one using MinMaxScaler, standardize to mean zero and standard deviation one using StandardScaler (which centers the mean at zero), and apply logarithmic transforms to calm skewness."
+            },
+            {
+              "label": "Encode and Engineer Features",
+              "detail": "Convert categories via one-hot or label encoding, group continuous values through binning or discretization, and derive new variables such as age-group bands."
+            }
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "table",
+          "headers": [
+            "Technique",
+            "Target Challenge",
+            "Mechanism and Benefit"
+          ],
+          "rows": [
+            [
+              "Principal Component Analysis",
+              "High-dimensional datasets",
+              "Projects original variables into fewer linear components capturing maximum variance to curb overfitting and speed training"
+            ],
+            [
+              "Univariate Feature Selection",
+              "Noisy or irrelevant features",
+              "Applies statistical tests such as chi-squared or mutual information to retain only the top informative predictors"
+            ],
+            [
+              "Recursive Feature Elimination",
+              "Suboptimal feature subsets",
+              "Iteratively drops the weakest features based on model performance until the best subset remains"
+            ],
+            [
+              "Oversampling",
+              "Underrepresented minority class",
+              "Increases minority samples using random oversampling or adaptive synthetic sampling to reduce training bias"
+            ],
+            [
+              "Undersampling",
+              "Dominant majority class",
+              "Randomly removes majority instances so majority counts align with the minority class"
+            ],
+            [
+              "SMOTE",
+              "Biased class distributions",
+              "Generates synthetic minority records by interpolating between existing minority observations to diversify and balance data"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "overview": "This short chapter introduces machine learning as a statistical subset of artificial intelligence that learns patterns from historical data to make predictions. It illustrates real-world applications across major industries and contrasts supervised, unsupervised, and reinforcement learning paradigms.",
+      "cards": [
+        {
+          "title": "Machine Learning Core Concept and Role",
+          "page": 342,
+          "points": [
+            "Rather than merely meaning physical robots, machine learning (ML) trains algorithms with statistical methods on historical records to uncover patterns, classify items, and forecast future outcomes. As a core subset of artificial intelligence and data science, ML acts as the engine powering AI applications.",
+            "Insights generated by ML guide strategic business decisions and key growth metrics across diverse fields, from autonomous vehicles and conversational chatbots to distinguishing cancerous cells from healthy tissue."
+          ]
+        },
+        {
+          "title": "Applications in Finance and Healthcare",
+          "page": 343,
+          "points": [
+            "In finance, ML powers algorithmic trading using market history and news sentiment, evaluates individual credit risk to determine loan approval and limits, and performs defensive fraud-transaction detection by flagging anomalous activity and alerting customers.",
+            "In healthcare, continuous camera and sensor analysis enables remote patient monitoring that alerts doctors to anomalies and triggers preliminary robotic assistance. In radiology, computer vision reviews millions of X-rays in minutes with greater consistency than manual review of 50 to 100 images."
+          ]
+        },
+        {
+          "title": "Applications in Agriculture and Industry",
+          "page": 343,
+          "points": [
+            "In agriculture, village-level Agri-Bots combine ML, natural language processing, and computer vision to read soil conditions, suggest suitable crops, diagnose leaf defects to recommend pesticides in local languages, and forecast rainfall and temperature.",
+            "In manufacturing and maintenance, ML detects production process anomalies, forecasts raw material requirements, input prices, and product sales, and supports predictive maintenance to prevent equipment failures before they disrupt operations."
+          ]
+        },
+        {
+          "title": "Three Categories of ML Algorithms",
+          "page": 344,
+          "points": [
+            "Supervised learning trains on labeled datasets pairing inputs with known target values to predict or classify new records. Unsupervised learning analyzes unlabeled data to reveal hidden structures for clustering, exploration, density estimation, and dimensionality reduction.",
+            "Reinforcement learning trains an agent through trial-and-error interaction with an environment to maximize cumulative rewards, though this module focuses on supervised and unsupervised models. Quick recall: which paradigm groups unlabeled customer records without target outputs? Answer: Unsupervised learning."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "ML Core Idea",
+          "lines": [
+            "ML is a statistical subset of AI, acting as the engine inside the AI vehicle.",
+            "Learns patterns from historical records to classify data, forecast trends, and guide decisions."
+          ]
+        },
+        {
+          "title": "Finance and Healthcare",
+          "lines": [
+            "Finance applies ML to algorithmic trading, credit risk limits, and fraud detection alerts.",
+            "Healthcare uses remote patient sensor monitoring and computer-vision X-ray screening."
+          ]
+        },
+        {
+          "title": "Agriculture and Industry",
+          "lines": [
+            "Village Agri-Bots combine ML, NLP, and CV for soil, crop, leaf, and weather insights.",
+            "Manufacturing applies ML for process anomaly detection, material forecasting, and predictive maintenance."
+          ]
+        },
+        {
+          "title": "Three ML Paradigms",
+          "lines": [
+            "Supervised uses labeled data to map inputs to target predictions.",
+            "Unsupervised finds clusters, density, or reduced dimensions in unlabeled data.",
+            "Reinforcement maximizes cumulative reward via environment trial-and-error; module emphasizes supervised and unsupervised."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "recall",
+          "question": "How does machine learning relate to artificial intelligence and data science, and what does it accomplish beyond physical robotics?",
+          "answer": "Machine learning is a core subset of artificial intelligence and data science, acting as the engine inside the AI vehicle. Rather than merely building robots, it applies statistical methods to historical data to recognize patterns, classify items, and predict future outcomes, generating insights that guide business decisions and growth metrics across autonomous vehicles, chatbots, and separating cancerous cells from healthy cells."
+        },
+        {
+          "cardIndex": 1,
+          "kind": "points",
+          "items": [
+            "Algorithmic trading in finance: examines market data, news sentiment, and historical trading patterns to construct trading strategies.",
+            "Credit risk analysis in finance: evaluates individual customer history to predict loan eligibility and appropriate credit limits.",
+            "Defensive fraud detection in finance: distinguishes anomalous transactions from normal activity and alerts customers promptly.",
+            "Remote patient monitoring in healthcare: analyzes continuous camera and sensor feeds to alert doctors to anomalies while enabling preliminary robotic assistance.",
+            "Radiology screening in healthcare: applies computer vision to evaluate millions of X-rays in minutes with greater consistency than manual review of 50 to 100 images."
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Learning Paradigm",
+            "Training Data or Signal",
+            "Primary Objective and Module Focus"
+          ],
+          "rows": [
+            [
+              "Supervised Learning",
+              "Labeled datasets pairing input features with known output labels or target values",
+              "Learns an input-to-target mapping to classify or predict unseen records; primary module focus"
+            ],
+            [
+              "Unsupervised Learning",
+              "Unlabeled datasets without target outputs",
+              "Uncovers hidden patterns for clustering unlabeled records, exploration, density estimation, and dimensionality reduction; primary module focus"
+            ],
+            [
+              "Reinforcement Learning",
+              "Trial-and-error agent interaction with an environment",
+              "Learns sequential actions that maximize a cumulative reward signal; contrasted with supervised and unsupervised focus"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "overview": "This chapter covers graphical data visualization in Python using Matplotlib, Seaborn, and Plotly. It surveys basic, distributional, business, hierarchical, and time series plots, then explains how customization and annotations make charts clear, accurate, and persuasive.",
+      "cards": [
+        {
+          "title": "Visualization Principles and Python Libraries",
+          "page": 345,
+          "points": [
+            "Data visualization presents numbers graphically so diverse audiences grasp patterns rapidly. Python practitioners choose among Matplotlib, Seaborn, and Plotly according to project needs, since each package brings distinct strengths.",
+            "Effective visuals follow three rules: keep displays simple to interpret through unambiguous labeling, minimal clutter, and an appropriate chart type; highlight key insights using deliberate colors, shapes, and sizes; and verify numerical accuracy by auditing data and statistical calculations."
+          ]
+        },
+        {
+          "title": "Basic Plots: Line, Scatter, Histogram, Bar, Pie",
+          "page": 346,
+          "points": [
+            "Line plots connect continuous Cartesian points, especially over dates; Matplotlib plots raw lists via plt.plot(), whereas Seaborn requires DataFrames via sns.lineplot(). Scatter plots display paired numeric values as dots (plt.scatter or sns.scatterplot) to reveal positive correlation (both variables rise) or negative correlation (one rises as the other falls).",
+            "Histograms bin continuous intervals to show frequency distribution, skewness, outliers, and normality, where overly small or large bin sizes obscure insight. Bar plots (bar, barh, sns.barplot) compare categories against numbers, including stacked subcategories. Pie charts (plt.pie) display proportional slices but turn chaotic when categories multiply."
+          ]
+        },
+        {
+          "title": "Distributional and Multivariate Visuals",
+          "page": 351,
+          "points": [
+            "Boxplots summarize spread, skewness, and outliers through five values: minimum (Q1 minus 1.5 times IQR), first quartile, median, third quartile, and maximum (Q3 plus 1.5 times IQR), flagging values beyond whiskers as anomalies. Heatmaps (seaborn.heatmap) color-code two-dimensional matrices to compare trends over time or numeric correlations.",
+            "Pair plots (seaborn.pairplot) render grids of all pairwise variable relationships with univariate distributions along the diagonal and optional hue grouping. Count plots (seaborn.countplot) draw bar counts per category bin to spot dominant groups. Quick recall: what do points outside boxplot whiskers represent? Answer: Outliers or anomalous observations."
+          ]
+        },
+        {
+          "title": "Hierarchical, Cumulative, and Prioritization Charts",
+          "page": 354,
+          "points": [
+            "Sunburst charts (px.sunburst in Plotly Express) display hierarchical parts-to-whole relationships in concentric rings from root center to outer leaves. Waterfall charts (go.Waterfall) track cumulative gains and losses across periods or categories, aiding revenue and profit-and-loss briefings. Donut charts remove a pie center to emphasize arc length and conserve space.",
+            "Dual axis charts pair two differently scaled y-axes via twinx() or secondary_y=True to compare two variable trends in one concise frame. Pareto charts combine descending frequency bars with a cumulative percentage line (PercentFormatter) to spotlight the vital few factors driving most outcomes, such as major complaint causes."
+          ]
+        },
+        {
+          "title": "Time Series Diagnostic Plots",
+          "page": 360,
+          "points": [
+            "Seasonal decomposition (statsmodels seasonal_decompose) separates a time series into systematic components (level for average, trend for long-term rise or fall, and seasonality for short-term repeating cycles) plus non-systematic noise (random residuals), helping analysts select appropriate forecasting models.",
+            "Autocorrelation Function (ACF) plots (plot_acf) graph correlation coefficients against lag periods to gauge randomness, stationarity, and needed delays, capturing trend and seasonality together. Partial Autocorrelation Function (PACF) plots (plot_pacf) isolate direct lag correlation after removing shorter-lag effects, identifying significant autoregressive terms and the AR order."
+          ]
+        },
+        {
+          "title": "Plot Customization and Annotation",
+          "page": 363,
+          "points": [
+            "Customization refines Matplotlib pyplot graphs for immediate comprehension. Analysts set figure dimensions with figure(), style lines using color, marker, linestyle, linewidth, and markersize, clarify axes via xlabel(), ylabel(), title(), and legend(), adjust readable tick angles with xticks() and yticks(), and bound ranges using xlim() and ylim().",
+            "Annotations add brief explanatory callouts directly onto a plot using plt.annotate(), specifying the message, target coordinate xy, text placement xytext, and arrow styling arrowprops. Worked example: annotating coordinate (3, 9) with an arrow and label highlights an inflection point without crowding the main chart title."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Libraries and Basics",
+          "lines": [
+            "Use Matplotlib, Seaborn (DataFrames), Plotly; keep visuals clear, accurate, uncluttered.",
+            "Line plots continuous trends; scatter checks correlation; histogram bins distributions.",
+            "Bar plots compare categories; pie charts show few proportional shares."
+          ]
+        },
+        {
+          "title": "Distribution and Grids",
+          "lines": [
+            "Boxplot shows five-number summary and outliers past 1.5 times IQR whiskers.",
+            "Heatmap colors 2D matrices and correlations; pairplot grids pairs plus diagonals.",
+            "Countplot tallies observations across categorical bins."
+          ]
+        },
+        {
+          "title": "Business Charts",
+          "lines": [
+            "Sunburst shows hierarchy rings; waterfall tracks cumulative changes; donut emphasizes arcs.",
+            "Dual axis (twinx) aligns two y-scales; Pareto isolates vital few causes."
+          ]
+        },
+        {
+          "title": "Time Series and Polish",
+          "lines": [
+            "Seasonal decompose extracts level, trend, seasonality, and random noise.",
+            "ACF checks lags and stationarity; PACF isolates direct lags for AR order.",
+            "Customize titles, ticks, limits, legends; add callouts via plt.annotate()."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "table",
+          "headers": [
+            "Plot Type",
+            "Primary Purpose and Library Input",
+            "Key Interpretation Note"
+          ],
+          "rows": [
+            [
+              "Line Plot",
+              "Connects continuous Cartesian points, especially with dates on the horizontal axis; Matplotlib accepts raw lists whereas Seaborn requires DataFrames",
+              "Tracks single-variable or multi-variable progression over ordered intervals"
+            ],
+            [
+              "Scatter Plot",
+              "Displays paired numeric values as dots in Matplotlib or Seaborn",
+              "Reveals positive correlation when both variables rise together or negative correlation when one rises as the other falls"
+            ],
+            [
+              "Histogram",
+              "Divides continuous intervals into non-overlapping bins showing frequency distribution",
+              "Exposes skewness, outliers, and normality, but overly small or overly large bin sizes obscure meaningful patterns"
+            ],
+            [
+              "Bar Plot",
+              "Uses vertical, horizontal, or stacked bars to compare categories against numeric values",
+              "Highlights differences across categories or nested subcategories over time"
+            ],
+            [
+              "Pie Chart",
+              "Presents circular slices representing percentages or proportional shares in Matplotlib",
+              "Convenient for a few shares, but becomes cluttered and hard to read as categories multiply"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Chart Type",
+            "Visual Structure and Library",
+            "Best Analytical or Business Use"
+          ],
+          "rows": [
+            [
+              "Sunburst Chart",
+              "Concentric rings radiating from root center to outer leaves in Plotly Express",
+              "Displays hierarchical parts-to-whole relationships in a compact footprint"
+            ],
+            [
+              "Waterfall Chart",
+              "Sequential rising, falling, and total bars in Plotly",
+              "Tracks cumulative gains and losses across periods or categories for revenue and profit-and-loss briefings"
+            ],
+            [
+              "Donut Chart",
+              "Pie chart with a blank central circle removed in Matplotlib",
+              "Emphasizes arc length over slice area and reuses interior space efficiently"
+            ],
+            [
+              "Dual Axis Chart",
+              "Single Matplotlib frame pairing two differently scaled vertical axes",
+              "Compares trends of two variables with distinct units concisely on one graph"
+            ],
+            [
+              "Pareto Chart",
+              "Descending frequency bars paired with a cumulative percentage line",
+              "Pinpoints the vital few factors driving most outcomes, such as top complaint causes"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Seasonal Decomposition",
+              "detail": "Use statsmodels seasonal decomposition to separate a time series into systematic components (level for average, trend for long-term rise or fall, seasonality for repeating short-term cycles) plus non-systematic noise residuals to guide forecasting choice."
+            },
+            {
+              "label": "Autocorrelation Function Plot",
+              "detail": "Plot correlation coefficients against lag periods to examine how current values relate to past values, checking randomness, stationarity, and needed delays while capturing combined trend and seasonality."
+            },
+            {
+              "label": "Partial Autocorrelation Function Plot",
+              "detail": "Plot direct correlation between a series and its own lags after removing shorter-lag effects to identify significant autoregressive terms and select the autoregressive model order."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

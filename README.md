@@ -4,7 +4,8 @@ An interactive study platform for the ICAI AICITSS Advanced Information Technolo
 
 ## Features
 
-- **All 40 chapters** across the eight units, with chapter search, revision flashcards, and a 15-day training tracker with a private day book.
+- **All 40 chapters** across eight units, with visual summaries, one-page printable cheat sheets, and links to the unit and chapter openings in the ICAI PDFs.
+- **15-day training tracker** with a private day book and saved entries available directly from the calendar.
 - **Training Buddy** rooms for two students to share daily check-ins across devices.
 - **Interactive labs** for Net Worth Theory, evidence integrity, automation ROI, ERP matching and audit policies, Power Query transforms, and KNIME node execution.
 - **MCQ Arena** with a searchable question bank across all units, 592 source-linked textbook questions, original practice, score history, and a 100-question, 120-minute mock.

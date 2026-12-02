@@ -1,0 +1,977 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "overview": "KNIME Analytics Platform is a free, open-source graphical tool for building modular data analytics, reporting, and integration workflows. This chapter introduces KNIME's origins, core advantages, edition choices, Workbench interface, and foundational workflow terminology.",
+      "cards": [
+        {
+          "title": "Purpose and Origin of KNIME",
+          "page": 368,
+          "points": [
+            "KNIME stands for Konstanz Information Miner and is developed by KNIME AG, a software firm headquartered in Zurich, Switzerland. It offers an open-source, extensible environment where data scientists, analysts, and engineers handle data preprocessing, analysis, reporting, and visualization.",
+            "Users assemble workflows as visual sequences of processing steps through a graphical interface, making analytics accessible across varying technical skill levels. KNIME also integrates flexibly with external databases as well as languages like Python and R. Recall check: What does KNIME stand for? Answer: Konstanz Information Miner."
+          ]
+        },
+        {
+          "title": "Core Features and Platform Benefits",
+          "page": 369,
+          "points": [
+            "Six strengths define KNIME: open-source access backed by a broad community, modular drag-and-drop workflows that simplify expansion, and a rich node repository covering data manipulation, visualization, machine learning, and custom or community-contributed extensions.",
+            "The platform also provides broad integration across file formats and databases, scalability from small tables to large complex datasets, and automation via scheduled batch processing. Worked example: an audit team can schedule a recurring exception-check workflow to run automatically at month-end rather than repeating manual spreadsheet steps."
+          ]
+        },
+        {
+          "title": "Editions and Installation Setup",
+          "page": 370,
+          "points": [
+            "KNIME is offered in two editions from knime.com. KNIME Analytics Platform is the free desktop application suited to individual users and small teams for creating, running, and managing workflows, while KNIME Server is a commercial edition for larger organizations needing team collaboration, automation, and remote workflow execution.",
+            "Installation follows a straightforward sequence: open the official website, select the Analytics Platform download, pick the latest stable release for Windows, macOS, or Linux, run the downloaded installer to choose an installation directory, and launch KNIME from the shortcut or applications menu. Quick check: Which edition provides remote execution for enterprise teams? Answer: KNIME Server."
+          ]
+        },
+        {
+          "title": "KNIME Workbench Interface",
+          "page": 371,
+          "points": [
+            "After installation, analysts work inside the KNIME Workbench, which organizes six key panels. The Workflow Editor, also called the Workspace or Canvas, is the central area where nodes are placed and linked, while the Node Repository allows browsing and searching individual processing operations.",
+            "Supporting panels aid navigation and troubleshooting: the Console displays execution status and error logs for debugging, the Outline maps overall workflow structure, Node Description summarizes the selected node's purpose, and Explorer lists projects in the local workspace, the EXAMPLES server, or connected KNIME servers."
+          ]
+        },
+        {
+          "title": "Nodes, Ports, Workflows, and Data Tables",
+          "page": 372,
+          "points": [
+            "A node is the fundamental building block of a workflow, executing one operation such as reading files, transforming fields, training models, or creating visuals. Each node displays its name, annotation, and execution status, and communicates through input ports that receive data and output ports that forward results.",
+            "Connecting nodes in sequence forms a workflow representing the complete pipeline from input to output, which can be saved (commonly in .knar format), reused, and shared. Data moves primarily as a spreadsheet-style Data Table where each row is a data point and each column is a feature or attribute."
+          ]
+        },
+        {
+          "title": "Connectors, Variables, and Metanodes",
+          "page": 373,
+          "points": [
+            "Connectors are lines linking one node's output port to another's input port to define how data flows across the pipeline. Variables store and manage values dynamically across nodes, while workflow variables specifically pass data or parameter settings between nodes within the same workflow.",
+            "A metanode is a container that bundles multiple related nodes into a reusable sub-workflow, simplifying complex canvas layouts. Worked example: packaging five recurring data-cleansing nodes inside one metanode allows an analyst to drop that single block into future projects without rebuilding every step."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Identity and Value",
+          "lines": [
+            "Konstanz Information Miner by KNIME AG in Zurich",
+            "Open-source GUI for modular drag-and-drop workflows",
+            "Integrates databases, Python, R, and batch schedules"
+          ]
+        },
+        {
+          "title": "Editions and Setup",
+          "lines": [
+            "Analytics Platform: free desktop for individuals and small teams",
+            "KNIME Server: commercial collaboration and remote execution",
+            "Select stable OS build and installation directory"
+          ]
+        },
+        {
+          "title": "Workbench Panels",
+          "lines": [
+            "Workflow Editor canvas and Node Repository browser",
+            "Console for error debugging and Outline for structure",
+            "Node Description help and Explorer workspace list"
+          ]
+        },
+        {
+          "title": "Core Terminology",
+          "lines": [
+            "Nodes link via input ports, output ports, and connectors",
+            "Data Tables hold rows as records and columns as features",
+            "Metanodes group reusable sub-workflows to reduce clutter",
+            "Workflow variables pass settings inside one workflow"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "points",
+          "items": [
+            "Open Source: Freely available software supported by an active community of users and contributors.",
+            "Modular Workflow: Drag-and-drop nodes let analysts build, customize, and expand processing sequences step by step.",
+            "Rich Node Repository: Covers manipulation, visualization, and machine learning, extensible with custom or community nodes.",
+            "Integration: Connects smoothly with varied file formats, relational databases, programming languages, and analytics tools.",
+            "Scalability: Handles both compact tables and large, complex analytical workloads reliably.",
+            "Automation: Supports batch processing and scheduled runs, such as running a recurring month-end audit check automatically."
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Visit Website",
+              "detail": "Open knime.com to access the official download portal."
+            },
+            {
+              "label": "Choose Edition",
+              "detail": "Select free KNIME Analytics Platform for desktop use by individuals or small teams, or commercial KNIME Server for enterprise collaboration, automation, and remote execution."
+            },
+            {
+              "label": "Pick Version and OS",
+              "detail": "Choose the latest stable release matching Windows, macOS, or Linux."
+            },
+            {
+              "label": "Download and Install",
+              "detail": "Run the downloaded installer, select an installation directory, and follow setup prompts."
+            },
+            {
+              "label": "Launch Workbench",
+              "detail": "Open KNIME from the desktop shortcut, Applications folder, or Start menu to start building workflows."
+            }
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Workbench Panel",
+            "Primary Function",
+            "Practical Role"
+          ],
+          "rows": [
+            [
+              "Workflow Editor",
+              "Central Workspace or Canvas for designing pipelines",
+              "Drag, drop, and connect nodes to define data flow"
+            ],
+            [
+              "Node Repository",
+              "Searchable catalog of available operations",
+              "Locate data processing, modeling, and visualization nodes"
+            ],
+            [
+              "Console",
+              "Displays execution status and error logs",
+              "Monitor progress and debug workflow failures"
+            ],
+            [
+              "Outline",
+              "Structural overview map of the active workflow",
+              "Navigate large canvases showing nodes and links"
+            ],
+            [
+              "Node Description",
+              "Context-sensitive documentation pane",
+              "Read a summary of the selected node's capabilities"
+            ],
+            [
+              "Explorer",
+              "Project browser for workspaces and servers",
+              "Access local workflows, the EXAMPLES server, or connected KNIME servers"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "overview": "KNIME adopts a visual, no-code approach to designing, modifying, and running data pipelines. This chapter explains how to build a basic workflow, manage data movement across ports, configure node parameters, and monitor execution states.",
+      "cards": [
+        {
+          "title": "Creating a Visual Workflow",
+          "page": 377,
+          "points": [
+            "Visual workflows enable users to build, manipulate, and execute analytical pipelines without writing program code. After launching KNIME, create a blank workspace by opening the File menu and selecting New Workflow, or by clicking New on the toolbar and right-clicking a local workspace folder in KNIME Explorer.",
+            "Assigning a workflow name and destination folder opens an empty canvas ready for design. Organizing nodes in a logical left-to-right layout establishes a clear data flow, and finished workflows can be saved or exported for sharing through the File menu options."
+          ]
+        },
+        {
+          "title": "Adding, Connecting, Configuring, and Running",
+          "page": 378,
+          "points": [
+            "Constructing a basic pipeline follows four core actions: drag nodes from the Node Repository onto the canvas, attach connectors from one node's output port to the next node's input port to set execution order, double-click each node to open its configuration dialog, and click Run on the toolbar to process the data.",
+            "Worked example: drag a File Reader node onto the canvas, double-click it to browse to a sales CSV file, confirm column headers and delimiter settings in the preview window, click OK, and execute the node to load the table."
+          ]
+        },
+        {
+          "title": "Data Flow and Transformations",
+          "page": 379,
+          "points": [
+            "Data flow defines how datasets travel and evolve across a KNIME workflow. Each node accepts incoming data through its input port and sends transformed results out through its output port, while connectors enforce the sequence in which operations execute.",
+            "Information typically moves as a Data Table of rows representing data points and columns representing attributes. Passing this table through manipulation nodes such as Row Filter, Column Filter, Duplicate Row Filter, Number To String, String Manipulation, or Math Formula filters, aggregates, or transforms data step by step."
+          ]
+        },
+        {
+          "title": "Configuration, Status Indicators, and Outputs",
+          "page": 380,
+          "points": [
+            "Preparing a workflow for execution involves setting data sources and parameters inside node dialogs, optionally assigning workflow variables to pass values between nodes, and triggering execution with the Run button while watching the Console for progress or error messages.",
+            "Nodes display traffic-light status icons: red means Not Configured, yellow means Configured, green means Executed, and a red X marks an Error. Completed runs yield inspectable data tables or charts like Stacked Area and Pie Charts. Recall check: What does a yellow status light mean? Answer: The node is configured and ready to run."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Starting a Workflow",
+          "lines": [
+            "Build data pipelines visually without writing code",
+            "Use File New Workflow or Explorer folder right-click",
+            "Save and export workflows using File menu options"
+          ]
+        },
+        {
+          "title": "Four Build Actions",
+          "lines": [
+            "Drag nodes from Node Repository to the canvas",
+            "Connect output ports to input ports for order",
+            "Double-click to configure parameters, then click Run"
+          ]
+        },
+        {
+          "title": "Data Flow Rules",
+          "lines": [
+            "Data enters input ports and exits output ports",
+            "Data Tables represent rows as records, columns as attributes",
+            "Filter and transform nodes reshape data in transit"
+          ]
+        },
+        {
+          "title": "Monitoring and Results",
+          "lines": [
+            "Red: Not Configured; Yellow: Configured and ready",
+            "Green: Executed; Red X: Execution Error occurred",
+            "Check Console for logs; view tables or charts"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Add Nodes",
+              "detail": "Drag task-specific nodes from the Node Repository onto the workflow canvas."
+            },
+            {
+              "label": "Connect Nodes",
+              "detail": "Draw connectors from one node's output port to another's input port to establish processing order."
+            },
+            {
+              "label": "Configure Nodes",
+              "detail": "Double-click each node to set parameters, such as pointing File Reader to a sales CSV file and verifying headers and delimiter in the preview."
+            },
+            {
+              "label": "Run Workflow",
+              "detail": "Confirm settings with OK and click Run on the toolbar so KNIME loads and processes the dataset."
+            }
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Stage or Status",
+            "Indicator or Action",
+            "Meaning and Output"
+          ],
+          "rows": [
+            [
+              "Setup and Variables",
+              "Double-click node dialog",
+              "Configure data sources, node parameters, and workflow variables before running"
+            ],
+            [
+              "Not Configured",
+              "Red status light",
+              "Required settings are missing; node cannot execute yet"
+            ],
+            [
+              "Configured",
+              "Yellow status light",
+              "Parameters are valid and the node is ready to run via the Run button"
+            ],
+            [
+              "Executed",
+              "Green status light",
+              "Run succeeded; view or save output data tables and visuals like Stacked Area or Pie Charts"
+            ],
+            [
+              "Error",
+              "Red X status icon",
+              "Execution failed; inspect the Console panel for error feedback and progress logs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "overview": "Reliable analytics starts with accessing diverse data sources, preparing and integrating clean tables, and exporting finished outputs. This chapter examines KNIME's data import nodes, cleaning and reshaping tools, multi-source joins, and export formats.",
+      "cards": [
+        {
+          "title": "Data Source Selection and File Reader",
+          "page": 385,
+          "points": [
+            "Data import begins inside a new or existing workflow by choosing a node matched to your source, spanning CSV files, Excel spreadsheets, relational databases like MySQL and PostgreSQL, and web services. For file-based datasets, the File Reader node lets you configure the file path, delimiter, and header rules.",
+            "Once configured and executed, File Reader converts raw file contents into a structured KNIME data table. Worked example: loading a CSV roster via File Reader lets you preview column types and verify header rows before passing records to cleaning nodes."
+          ]
+        },
+        {
+          "title": "Database Connectors and SQL Retrieval",
+          "page": 386,
+          "points": [
+            "When working with relational databases, add a Database Connector node to establish a live session by configuring the database type, SQL dialect, driver name, JDBC URL, and authentication credentials such as username and password or Kerberos.",
+            "Downstream nodes like DB Query Reader execute SQL queries to pull records into the workflow, and DB Connection Closer releases the session afterward. Recall check: What details must be supplied in Database Connector? Answer: Connection settings such as database URL, driver or dialect details, and authentication credentials like username and password."
+          ]
+        },
+        {
+          "title": "Specialized Imports, Exploration, and Cleaning",
+          "page": 387,
+          "points": [
+            "Beyond files and SQL databases, KNIME provides specialized readers such as REST API GET Request nodes (which can sit inside loops to call endpoints across multiple parameters) for web data and dedicated nodes for image inputs.",
+            "Preparation begins with Data Explorer to inspect summary statistics and visual profiles. Data cleaning then resolves quality defects: the Missing Value node handles blank cells and the Duplicate Row Filter removes repeated records to preserve dataset accuracy."
+          ]
+        },
+        {
+          "title": "Transformation, Aggregation, and Imputation",
+          "page": 388,
+          "points": [
+            "Transformation nodes reshape fields for analysis: Column Filter selects or removes attributes, Math Formula computes new numeric variables, and String Manipulation formats text. Data aggregation summarizes values via the GroupBy node to compute sums, averages, or counts.",
+            "For imputing missing values, analysts rely on the Missing Value node or custom conditional rules in the Rule Engine node. Worked example: a sales analyst uses GroupBy to sum revenue by category and Rule Engine to label missing discount values as zero."
+          ]
+        },
+        {
+          "title": "Integration, Reshaping, Scaling, and NLP",
+          "page": 390,
+          "points": [
+            "Data integration merges multiple tables using nodes such as Joiner (combining datasets on common keys) and Column Appender. Analysts reshape tables between wide and long structures with Pivoting and Unpivoting nodes, and select subsets via Row Sampling.",
+            "Before applying machine learning, Normalizer and Scorer assist with scaling and preparation. KNIME also supports unstructured text workflows through Text Mining and Natural Language Processing nodes including Text Preprocessing and Bag of Words."
+          ]
+        },
+        {
+          "title": "Exporting Tables and Visual Summaries",
+          "page": 391,
+          "points": [
+            "Once data is cleaned and transformed, KNIME exports results to external destinations using format-specific writers such as CSV Writer, Excel Writer, Database Writer, XML Writer, and JSON Writer.",
+            "To present insights visually, KNIME includes visualization nodes such as Bar Chart, Line Plot, Pie Chart, Heatmap, Histogram, Box Plot, and Scatter Plot, allowing charts and visual summaries to be saved as standalone images or reports."
+          ]
+        },
+        {
+          "title": "Model Deployment and Custom Data Reports",
+          "page": 392,
+          "points": [
+            "Beyond exporting raw tables, KNIME allows trained machine learning workflows to be packaged and pushed into production environments using deployment nodes such as Workflow Combiner and Deploy Workflow to Server.",
+            "For structured stakeholder reporting, analysts build customized report layouts and export them via Report PDF Writer or Report HTML Writer. Quick check: Which node exports a cleaned table back into a CSV file? Answer: CSV Writer."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Importing Sources",
+          "lines": [
+            "File Reader loads CSV and Excel datasets",
+            "Database Connector configures URL, dialect, and login",
+            "DB Query Reader runs SQL; REST nodes fetch web data"
+          ]
+        },
+        {
+          "title": "Prepare and Clean",
+          "lines": [
+            "Data Explorer generates summary stats and visuals",
+            "Missing Value imputes blanks; Duplicate Row Filter deduplicates",
+            "Column Filter, Math Formula, String Manipulation refine fields",
+            "GroupBy aggregates; Rule Engine applies conditional logic"
+          ]
+        },
+        {
+          "title": "Integrate and Scale",
+          "lines": [
+            "Joiner combines multiple tables on matching keys",
+            "Pivoting and Unpivoting switch wide and long layouts",
+            "Row Sampling subsets; Normalizer prepares features for ML",
+            "Text Preprocessing and Bag of Words support NLP"
+          ]
+        },
+        {
+          "title": "Export and Share",
+          "lines": [
+            "CSV, Excel, and Database Writers save tabular outputs",
+            "Export charts as images or visual summaries",
+            "Deploy models to server; output PDF or HTML reports"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Add Database Connector",
+              "detail": "Place the Database Connector node and choose the database type, SQL dialect, and driver name."
+            },
+            {
+              "label": "Enter Credentials",
+              "detail": "Supply the JDBC database URL and authentication details such as username and password or Kerberos."
+            },
+            {
+              "label": "Retrieve via SQL",
+              "detail": "Connect DB Query Reader downstream to run SQL queries and import tables into the workflow."
+            },
+            {
+              "label": "Close Session",
+              "detail": "Attach DB Connection Closer at the end of the branch to terminate the database connection cleanly."
+            }
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Preparation Task",
+            "KNIME Nodes",
+            "Purpose and Worked Example"
+          ],
+          "rows": [
+            [
+              "Data Transformation",
+              "Column Filter, Math Formula, String Manipulation",
+              "Select or rename fields, compute derived numeric variables, and standardize text formatting"
+            ],
+            [
+              "Data Aggregation",
+              "GroupBy",
+              "Compute sums, averages, or counts across groups, such as summing monthly sales revenue by category"
+            ],
+            [
+              "Data Imputation",
+              "Missing Value, Rule Engine",
+              "Replace missing entries systematically or apply conditional logic, such as labeling missing discounts as zero"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "points",
+          "items": [
+            "Joining Data: Combine records across multiple tables using Joiner on common keys or Column Appender for side-by-side merging.",
+            "Pivoting and Unpivoting: Reshape tables between wide cross-tab layouts and long transactional structures.",
+            "Data Sampling: Extract a representative subset with Row Sampling for faster exploration and testing.",
+            "Normalization and Scaling: Prepare numeric features for machine learning workflows using Normalizer and Scorer.",
+            "Text Mining and NLP: Convert unstructured documents into analytical features using Text Preprocessing and Bag of Words."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "overview": "KNIME scales data analytics to massive, complex datasets by integrating with distributed storage and compute frameworks. This chapter covers Big Data connectors, memory-safe handling tactics, distributed processing principles, and end-to-end Big Data analytics.",
+      "cards": [
+        {
+          "title": "Connecting to HDFS and Apache Spark",
+          "page": 397,
+          "points": [
+            "KNIME connects directly to the Hadoop Distributed File System (HDFS) using HDFS Connection and HDFS File Picker nodes so teams can read from and write to Hadoop storage without manual file staging.",
+            "For high-speed distributed processing, KNIME integrates with Apache Spark. Analysts initialize a Spark context, bring Spark DataFrames into workflows via Spark Reader, run queries with Spark SQL, train distributed models like Spark k-Means, and return results via Spark to Table. Recall check: Which node queries Spark DataFrames using SQL? Answer: Spark SQL."
+          ]
+        },
+        {
+          "title": "Hive, Big Data Databases, and Cloud Platforms",
+          "page": 398,
+          "points": [
+            "To work with Hadoop's SQL-like data warehouse, KNIME connects to Apache Hive via Hive Connector and Hive Table Selector nodes. Specialized connectors also query Big Data NoSQL stores such as HBase and Cassandra directly from workflows.",
+            "KNIME extends seamlessly to cloud object storage and warehouses including Amazon S3, Amazon Redshift, Google Cloud Storage, Azure Blob Storage, and web APIs. Worked example: linking Google Authentication, Google Cloud Storage Connector, and Create Spark Context streams cloud files straight into a Spark DataFrame."
+          ]
+        },
+        {
+          "title": "Sampling, Distributed Computing, and Chunking",
+          "page": 399,
+          "points": [
+            "Because scanning entire massive tables during initial exploration is often impractical, KNIME supports Data Sampling so analysts can explore patterns and prototype models on a representative subset first.",
+            "For full-scale computation, Distributed Computing delegates parallel jobs to Apache Spark and Hadoop across multiple cores or machines. When a single dataset exceeds available memory, Data Chunking (via Chunk Loop Start and loop end nodes) processes records in smaller batches safely."
+          ]
+        },
+        {
+          "title": "Compression, In-Database, and Parallel Execution",
+          "page": 400,
+          "points": [
+            "Data Compression reduces storage footprints and speeds up network transfers across nodes, while In-Database Processing executes transformations directly inside the database engine (using DB Table Selector and related DB nodes) to minimize costly data movement.",
+            "Within distributed data processing, Parallel Execution distributes operations concurrently across multiple worker nodes or processors—for example, wrapping a Python Script between Parallel Chunk Start and Parallel Chunk End—to dramatically shorten processing time."
+          ]
+        },
+        {
+          "title": "Partitioning, Load Balancing, and Scalability",
+          "page": 401,
+          "points": [
+            "Three distributed capabilities maximize resource utilization: Data Partitioning automatically divides large datasets into smaller chunks for parallel workers, Load Balancing spreads tasks evenly across available CPU and memory, and Scalability supports horizontal growth by adding compute resources for larger workloads.",
+            "Once Big Data infrastructure is configured, analytics begins with Data Exploration (summary statistics and charts) and Data Preprocessing (cleaning records, imputing missing values, and encoding categorical variables)."
+          ]
+        },
+        {
+          "title": "Machine Learning, Text, Image, and Advanced Analytics",
+          "page": 402,
+          "points": [
+            "KNIME brings a broad suite of machine learning methods to Big Data, including classification, regression, clustering, and anomaly detection, as well as deep learning pipelines linking Keras layers to TensorFlow writers.",
+            "To extract value from unstructured sources, Text and Image Analytics nodes (such as Punctuation Erasure, Number Filter, Stop Word Filter, and Snowball Stemmer) structure raw text and media. Advanced Analytics adds time series modeling like ARIMA, network analysis, and geospatial analysis."
+          ]
+        },
+        {
+          "title": "Visualization, Deployment, Maintenance, and Sharing",
+          "page": 403,
+          "points": [
+            "After modeling, teams communicate findings using visualization and reporting nodes, deploy Big Data workflows into production pipelines, and export predictions for downstream business applications.",
+            "Ongoing governance relies on monitoring performance, tuning workflows, updating KNIME extensions, and collaborating through KNIME Server for shared access and scheduled runs. Worked example: an analyst connects via Big Data Connect, inspects a subset in Data Explorer, transforms records in Spark Executor, and builds a Random Forest model."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Big Data Connectors",
+          "lines": [
+            "HDFS Connection and File Picker access Hadoop files",
+            "Spark Reader and Spark SQL power distributed jobs",
+            "Hive Connector, HBase, and Cassandra link data stores",
+            "Cloud nodes connect Amazon S3, GCS, and Azure Blob"
+          ]
+        },
+        {
+          "title": "Large-Scale Tactics",
+          "lines": [
+            "Data Sampling prototypes models on smaller subsets",
+            "Data Chunking loops process data exceeding memory",
+            "Compression cuts storage and network overhead",
+            "In-Database Processing analyzes data without moving it"
+          ]
+        },
+        {
+          "title": "Distributed Principles",
+          "lines": [
+            "Parallel Execution runs tasks concurrently on workers",
+            "Data Partitioning splits work; Load Balancing evens CPU",
+            "Horizontal scalability adds nodes for bigger datasets"
+          ]
+        },
+        {
+          "title": "Big Data Analytics",
+          "lines": [
+            "Explore and preprocess before training ML or deep models",
+            "Apply text, image, ARIMA time series, and GIS analysis",
+            "Deploy, monitor, update, and collaborate via KNIME Server"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Big Data System",
+            "Key KNIME Nodes",
+            "Workflow Capability"
+          ],
+          "rows": [
+            [
+              "Hadoop Distributed File System (HDFS)",
+              "HDFS Connection, HDFS File Picker",
+              "Connects to Hadoop storage to read and write distributed files directly without manual downloads"
+            ],
+            [
+              "Apache Spark",
+              "Create Spark Context, Spark Reader, Spark SQL, Spark k-Means, Spark to Table",
+              "Loads Spark DataFrames, queries data with Spark SQL, trains distributed models, and returns tables to KNIME"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Handling Strategy",
+            "When to Apply",
+            "KNIME Mechanism"
+          ],
+          "rows": [
+            [
+              "Data Sampling",
+              "Full dataset is impractical for fast initial exploration or trial modeling",
+              "Draws a representative subset for quick profiling before full-scale runs"
+            ],
+            [
+              "Distributed Computing",
+              "Large-scale data requires parallel speed across clusters",
+              "Delegates processing to Apache Spark or Hadoop across multiple nodes or cores"
+            ],
+            [
+              "Data Chunking",
+              "Dataset is too large to fit into local machine memory at once",
+              "Uses Chunk Loop Start and loop end nodes to transform manageable batches safely"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 6,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Connect and Sample",
+              "detail": "Establish cluster access with Big Data Connect and explore a sample subset in Data Explorer."
+            },
+            {
+              "label": "Process and Model",
+              "detail": "Run distributed transformations in Spark Executor and train predictive models such as Random Forest."
+            },
+            {
+              "label": "Visualize and Report",
+              "detail": "Generate charts and structured reports to communicate Big Data findings to stakeholders."
+            },
+            {
+              "label": "Deploy and Integrate",
+              "detail": "Publish production workflows and export models or predictions into downstream enterprise pipelines."
+            },
+            {
+              "label": "Monitor and Share",
+              "detail": "Track performance, update KNIME extensions, and use KNIME Server for team collaboration and scheduled runs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "overview": "KNIME bridges raw data preparation and predictive decision-making through statistical testing, machine learning workflows, and data mining nodes. This chapter details statistical methods, model training and evaluation lifecycles, core predictive tasks, and specialized mining techniques.",
+      "cards": [
+        {
+          "title": "Statistical Analysis in KNIME",
+          "page": 408,
+          "points": [
+            "KNIME supports five statistical analysis disciplines: Descriptive Statistics (via Statistics, Data Explorer, and GroupBy to compute central tendency, dispersion, frequency, mode, range, and covariance) and Hypothesis Testing (Group Comparison for comparing means and Chi-Square Test for categorical data).",
+            "Analysts also measure variable associations with Linear and Rank Correlation nodes, evaluate dependent versus independent variable relationships using ANOVA and Regression Analysis, and study temporal patterns through Time Series Analysis for forecasting, trend checks, and seasonal decomposition. Quick check: Which node tests hypotheses on categorical data? Answer: Chi-Square Test."
+          ]
+        },
+        {
+          "title": "Machine Learning Workflow Stages",
+          "page": 409,
+          "points": [
+            "Machine learning workflows follow six structured capabilities: Model Selection identifies relevant inputs via Variable Selection or Feature Selection, Model Training fits algorithms like decision trees, random forests, support vector machines, and neural networks, and Model Evaluation uses the Scorer node to check accuracy, precision, recall, F1-score, and ROC curves.",
+            "To strengthen generalization, Cross-Validation Loop validates across folds, Ensemble Learner blends multiple models, and Parameter Optimization tunes hyperparameters. Worked example: splitting data 80-20 with Partitioning before Simple Regression Tree Learner and Predictor keeps test records separate from model training."
+          ]
+        },
+        {
+          "title": "Classification, Regression, and Clustering",
+          "page": 410,
+          "points": [
+            "Predictive modeling divides into distinct target types. Classification predicts categorical classes using logistic regression, decision trees, or k-nearest neighbours, while Regression predicts continuous numeric outcomes using linear regression or support vector regression.",
+            "Clustering operates without predefined labels to group similar records using algorithms such as k-means, hierarchical clustering, and DBSCAN, paired with Cluster Assigner and Entropy Scorer to assess groupings. Recall check: What is the key difference between classification and regression? Answer: Classification predicts categories or classes, whereas regression predicts numerical quantities."
+          ]
+        },
+        {
+          "title": "Specialized Data Mining Techniques",
+          "page": 411,
+          "points": [
+            "Beyond core supervised and unsupervised models, KNIME includes dedicated nodes for Anomaly Detection (such as Local Outlier Factor to isolate unusual records), Association Rule Mining (to uncover recurring co-occurrence patterns), and Time Series Forecasting (to project future values).",
+            "Analysts can also extract insights from unstructured text via Text Mining and NLP nodes and map location datasets using Geospatial Analysis nodes—such as Lat/Lon to Geometry, Buffer, and Geospatial View—for geographic information system tasks."
+          ]
+        },
+        {
+          "title": "Integrated Analytics Workflow and Class Balance",
+          "page": 412,
+          "points": [
+            "Combining these capabilities in one workflow starts by loading a dataset with File Reader, refining columns via manipulation nodes, and routing clean data into Descriptive Statistics for numeric summaries.",
+            "In parallel, connecting a Decision Tree Learner and Predictor builds and evaluates a predictive classifier, while an Association Rule Learner reveals hidden associations across records. When working with skewed target classes in predictive analytics, oversampling the minority class is a standard technique to handle imbalanced datasets."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Statistical Methods",
+          "lines": [
+            "Statistics and Data Explorer give descriptive summaries",
+            "Group Comparison and Chi-Square perform hypothesis tests",
+            "Correlation, ANOVA, and Regression test variable links",
+            "Time series nodes handle trends and seasonality"
+          ]
+        },
+        {
+          "title": "ML Workflow Lifecycle",
+          "lines": [
+            "Feature Selection chooses predictors; Partition splits data",
+            "Train decision trees, random forests, SVMs, neural nets",
+            "Scorer checks accuracy, precision, recall, F1, ROC",
+            "Cross-Validation, Ensembles, and Parameter Optimization"
+          ]
+        },
+        {
+          "title": "Core Predictive Models",
+          "lines": [
+            "Classification predicts categories (trees, logistic, k-NN)",
+            "Regression predicts numeric outcomes (linear, SVR)",
+            "Clustering groups similar points (k-means, hierarchical, DBSCAN)"
+          ]
+        },
+        {
+          "title": "Specialized Mining",
+          "lines": [
+            "Local Outlier Factor detects anomalies and outliers",
+            "Association Rule Learner discovers frequent patterns",
+            "Text NLP, time series forecasting, and GIS mapping",
+            "Oversample minority class for imbalanced datasets"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Statistical Task",
+            "KNIME Nodes",
+            "Analytical Output"
+          ],
+          "rows": [
+            [
+              "Descriptive Statistics",
+              "Statistics, Data Explorer, GroupBy",
+              "Central tendency, dispersion, frequency distributions, mode, range, and covariance"
+            ],
+            [
+              "Hypothesis Testing",
+              "Group Comparison, Chi-Square Test",
+              "Compares group means and tests statistical associations in categorical data"
+            ],
+            [
+              "Correlation Analysis",
+              "Linear Correlation, Rank Correlation",
+              "Quantifies relationships and dependencies between numeric or ranked variables"
+            ],
+            [
+              "ANOVA and Regression",
+              "ANOVA and regression nodes",
+              "Evaluates how independent predictors influence dependent outcomes"
+            ],
+            [
+              "Time Series Analysis",
+              "Specialized time series nodes",
+              "Performs trend analysis, seasonal decomposition, and forecasting"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Model Selection",
+              "detail": "Filter the most relevant predictors using Variable Selection or Feature Selection nodes."
+            },
+            {
+              "label": "Partition and Train",
+              "detail": "Split data such as 80-20 with Partitioning and train decision trees, random forests, SVMs, or neural networks like Simple Regression Tree Learner."
+            },
+            {
+              "label": "Predict and Evaluate",
+              "detail": "Score held-out records via predictor nodes and check accuracy, precision, recall, F1-score, and ROC curves in Scorer."
+            },
+            {
+              "label": "Cross-Validate",
+              "detail": "Run Cross-Validation Loop across folds to test how well the model generalizes."
+            },
+            {
+              "label": "Ensemble Learning",
+              "detail": "Combine multiple models using Ensemble Learner to improve predictive stability."
+            },
+            {
+              "label": "Tune Hyperparameters",
+              "detail": "Apply Parameter Optimization to locate settings that achieve peak model performance."
+            }
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Predictive Task",
+            "Target Type",
+            "Algorithms and Supporting Nodes"
+          ],
+          "rows": [
+            [
+              "Classification",
+              "Categorical classes or labels",
+              "Logistic regression, decision trees, k-nearest neighbours"
+            ],
+            [
+              "Regression",
+              "Continuous numeric values",
+              "Linear regression, support vector regression"
+            ],
+            [
+              "Clustering",
+              "Unlabeled groups of similar points",
+              "k-means, hierarchical clustering, DBSCAN, Cluster Assigner, Entropy Scorer"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "overview": "Effective analytics culminates in communicating findings clearly, deploying predictive models into live environments, and automating routine reporting. This chapter covers KNIME visualizations, interactive dashboards, deployment options, automation and alerts, and five practical business use cases.",
+      "cards": [
+        {
+          "title": "Visualization Nodes and Interactive Plots",
+          "page": 416,
+          "points": [
+            "KNIME provides an extensive library of visualization nodes—including scatter plots, bar charts, line charts, heatmaps, stacked area charts, and pie charts—to turn tabular data into intuitive visual summaries during exploration and presentation.",
+            "Interactive plots let users explore patterns dynamically through zooming, panning, hover tooltips, and live filtering. Recall check: Which chart type is commonly used in KNIME to display trends over time? Answer: A line chart."
+          ]
+        },
+        {
+          "title": "Customization and Automated Visualization",
+          "page": 417,
+          "points": [
+            "Analysts can refine chart clarity by customizing color schemes, axis labels, and numeric scaling to fit the audience. KNIME also supports data-driven automated visualization, generating series of plots across multiple columns or conditional subsets automatically.",
+            "Worked example: a regression workflow can separate normal points within three standard deviations from extreme outliers, routing each subset into dedicated 2D/3D Scatterplots alongside a Box Plot and Line Chart comparing actual versus predicted values."
+          ]
+        },
+        {
+          "title": "Building Interactive Dashboards",
+          "page": 418,
+          "points": [
+            "Interactive dashboards combine tables, charts, filter widgets, and input controls in a drag-and-drop interface so stakeholders can slice and inspect data dynamically. Linked components respond to one another immediately as filters change.",
+            "Dashboards can refresh in real time when underlying datasets update and support parameterized inputs for customized views, such as an interactive Tag Cloud visualizing the most frequent words in show descriptions."
+          ]
+        },
+        {
+          "title": "Model Deployment and Production Integration",
+          "page": 419,
+          "points": [
+            "KNIME moves machine learning models into real-world applications through four deployment methods: exporting trained models in open formats like PMML for external apps, publishing models as RESTful web services on KNIME Server for real-time predictions, embedding workflows in scheduled batch pipelines, and integrating with databases for in-database scoring.",
+            "Workflows can also persist models locally using Model Writer and reload them with Model Reader to score new datasets. Quick check: How does KNIME Server enable real-time predictions for external apps? Answer: By deploying models as RESTful web services."
+          ]
+        },
+        {
+          "title": "Workflow Automation, Reporting, and Alerts",
+          "page": 420,
+          "points": [
+            "Workflow automation eliminates repetitive manual runs by scheduling pipelines at fixed intervals or triggering them on specific events while integrating with external databases and systems to exchange data seamlessly.",
+            "Customizable reports combine text, tables, and charts either automatically or on demand and export to PDF, Excel, or CSV. Conditional controls like Java IF and Empty Table Switch pair with notifications or Send Email nodes to alert users about workflow status, errors, or key events."
+          ]
+        },
+        {
+          "title": "Use Cases: Budgeting, Decision Trees, and Sales",
+          "page": 425,
+          "points": [
+            "Three applied examples show how KNIME solves everyday problems. The Budget Monitoring Report splits into two branches to calculate annual budgeted amounts and actual spending per project, then outputs allocated, spent, and remaining figures.",
+            "The Decision Tree case uses Ames, Iowa residential property sales from 2006 to 2010, creating a binary rank class (low when overall condition is 5 or less, high otherwise) to train a classifier. The Sales Visualization case filters relevant columns and rows before rendering Stacked Area and Pie or Donut charts."
+          ]
+        },
+        {
+          "title": "Use Cases: ETL Blending and Credit Scoring",
+          "page": 426,
+          "points": [
+            "The Data Blending and ETL use case illustrates Extract, Transform, and Load workflows by merging multiple disparate data sources inside KNIME and using a JavaScript node to plot average age versus product from the unified table.",
+            "The Credit Scoring use case helps lenders decide whether and how much credit to grant borrowers by applying multiple machine learning algorithms to historical credit data and using cross-validation to pick the best-performing model."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Visuals and Dashboards",
+          "lines": [
+            "Charts cover scatter, bar, line, heatmap, area, pie",
+            "Interactive plots add zoom, pan, tooltips, and filters",
+            "Customize colors, labels, scales; automate plot sets",
+            "Drag-and-drop dashboards link real-time parameterized widgets"
+          ]
+        },
+        {
+          "title": "Model Deployment",
+          "lines": [
+            "Export models as PMML or save via Model Writer",
+            "Publish RESTful web services on KNIME Server",
+            "Use batch pipelines or in-database scoring for production"
+          ]
+        },
+        {
+          "title": "Automation and Reports",
+          "lines": [
+            "Schedule workflows by time or triggering events",
+            "Build custom reports and export PDF, Excel, CSV",
+            "Use Java IF checks, notifications, and Send Email"
+          ]
+        },
+        {
+          "title": "Applied Use Cases",
+          "lines": [
+            "Budget Monitoring tracks allocated, spent, remaining funds",
+            "Decision Tree classifies Ames home condition high or low",
+            "Sales Visuals, ETL Blending, and cross-validated Credit Scoring"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "recall",
+          "question": "Which visualization nodes and interactive capabilities does KNIME provide for exploring data, and which chart best displays trends over time?",
+          "answer": "KNIME offers scatter plots, bar charts, line charts, heatmaps, stacked area charts, and pie charts to convert tables into visual summaries. Interactive plots add dynamic zooming, panning, hover tooltips, and live filtering during exploration, and a line chart is the standard choice for showing trends over time."
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Deployment Method",
+            "Tools or Formats",
+            "Operational Benefit"
+          ],
+          "rows": [
+            [
+              "Export Models",
+              "PMML standard format, Model Writer, Model Reader",
+              "Transfer trained models into external web apps, databases, or local scoring workflows"
+            ],
+            [
+              "RESTful Web Services",
+              "KNIME Server REST deployment",
+              "Deliver real-time predictions and integrate smoothly with external applications"
+            ],
+            [
+              "Batch Processing",
+              "Automated KNIME workflow pipelines",
+              "Score new incoming datasets on a recurring schedule"
+            ],
+            [
+              "Database Integration",
+              "In-database scoring nodes",
+              "Run model predictions directly inside the database engine"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 5,
+          "kind": "table",
+          "headers": [
+            "Practical Use Case",
+            "Core Workflow Design",
+            "Analytical Output"
+          ],
+          "rows": [
+            [
+              "Budget Monitoring Report",
+              "Two parallel branches total annual budgeted funds and actual expenditures for each project",
+              "Reports money allocated, spent, and remaining per project each year"
+            ],
+            [
+              "Decision Tree",
+              "Reads 2006 to 2010 Ames, Iowa home sales; assigns rank low when overall condition is 5 or less, otherwise high",
+              "Trains a binary classifier predicting high or low residential property condition"
+            ],
+            [
+              "Visualization of Sales Data",
+              "Filters dataset down to relevant columns and rows included in the analysis",
+              "Displays sales patterns via a Stacked Area Chart and a Pie or Donut Chart"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "overview": "This chapter introduces forensic accounting as an investigative discipline for uncovering financial crimes and suppressed income. It explains the net worth and expenditure theories alongside financial-data and intelligence-based investigation approaches.",
+      "cards": [
+        {
+          "title": "Forensic Accounting and the Investigative Mindset",
+          "page": 3,
+          "points": [
+            "Forensic accounting examines accounting records in depth to uncover potential financial crimes and manipulation at the grassroots level. Its relevance has grown as fraud incidents rise and traditional mechanisms fail to detect or prevent them.",
+            "Unlike a statutory auditor, who acts as a watchdog monitoring financial statements without actively hunting for errors, a forensic accountant operates like a bloodhound. This role requires a proactive, assertive search for hidden facts and evidence."
+          ]
+        },
+        {
+          "title": "Net Worth Theory for Tracing Unreported Income",
+          "page": 4,
+          "points": [
+            "Net worth theory traces tax evasion and unreported income by measuring opening and closing net worth, defined as assets minus liabilities, for a financial year. Personal and family spending is added to the net worth increase to calculate gross income, prior hoarded cash is deducted, and the result is compared against income declared in tax returns.",
+            "Worked example: Suppose a taxpayer has opening net worth of Rs. 20 lakh, closing net worth of Rs. 34 lakh, personal expenses of Rs. 6 lakh, prior hoarded cash of Rs. 2 lakh, and reported income of Rs. 13 lakh. Net worth rose by Rs. 14 lakh, giving gross income of Rs. 20 lakh; subtracting Rs. 2 lakh hoarded cash and Rs. 13 lakh reported income leaves Rs. 5 lakh in unreported income."
+          ]
+        },
+        {
+          "title": "Expenditure Theory and Cash Flow Adjustments",
+          "page": 6,
+          "points": [
+            "Expenditure theory estimates unreported taxable income when books are missing, unmaintained, inadequate, withheld, or assets cannot be identified. Investigators compare total cash uses against total cash sources for a period, treating a substantial excess of spending over known sources as estimated funds from unknown sources.",
+            "Key adjustments track period changes in cash, bank balances using consistent book or bank figures, inventory, credit cards, loans, and other assets. Inter-company transfers are ignored beyond initial investment, exchanges separate payments on behalf of others from reimbursements, sole proprietorships adjust for depreciation, partnerships reflect earnings plus contributions less withdrawals, deferred gains count when recognized, and depreciation or amortization are excluded since no cash moves.",
+            "Worked example: If a person has Rs. 1 lakh opening bank balance and Rs. 9 lakh salary, total sources equal Rs. 10 lakh. If closing bank balance is Rs. 2 lakh and total purchases, card payments, and expenses reach Rs. 15 lakh, total uses of Rs. 17 lakh indicate Rs. 7 lakh from unknown sources."
+          ]
+        },
+        {
+          "title": "Investigation Using Financial Data",
+          "page": 9,
+          "points": [
+            "Financial-data investigations start by searching business and residential premises for physical cash and investment records, then checking municipal or village public records for registered property, life insurance premiums paid from savings, and home improvements such as furniture or appliances.",
+            "Investigators inspect tax returns, Form 26AS, AIS, GST portals, financial statements of entities where the subject holds stakes, and bank statements obtained directly from banks for cash deposits and fixed deposits. Credit card statements expose spending habits, hidden assets, and financial credibility via credit limits, while living expenses, vehicle RC and insurance records, securities data, and property taxes round out the review."
+          ]
+        },
+        {
+          "title": "Investigation Using Intelligence",
+          "page": 12,
+          "points": [
+            "Intelligence methods examine educational and family backgrounds to understand personal attitudes or financial pressures behind fraud. They also trace unrecorded cash commodity purchases like gold, verify corporate directorships for active status and timely filings, and study companions, their social spending venues, mutual friends, and businesses.",
+            "Where justified by national security or public welfare, lawful wiretaps and telephone records can expose critical calls or contacts in tax havens holding hidden assets. Investigators may also seek records from foreign banks such as Swiss or Cayman authorities and interview the party's accountant about undisclosed properties or sister concerns. Quick recall: Which financial document helps gauge a person's credibility through account turnover? Answer: Credit card statements, since financial institutions set credit limits based on account turnover and credits."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Role and Mindset",
+          "lines": [
+            "Auditor acts as watchdog; forensic accountant hunts like bloodhound",
+            "Examines records at grassroots level for financial manipulation",
+            "Addresses rising frauds missed by traditional controls"
+          ]
+        },
+        {
+          "title": "Net Worth Formula",
+          "lines": [
+            "Net Worth equals Total Assets minus Total Liabilities",
+            "Gross Income equals Net Worth increase plus personal spending",
+            "Deduct hoarded cash and reported income for unreported income"
+          ]
+        },
+        {
+          "title": "Expenditure Method",
+          "lines": [
+            "Used when books are absent, withheld, or assets hidden",
+            "Unknown funds equal Total Cash Uses minus Cash Sources",
+            "Ignore depreciation and inter-company transfers; track net cash changes"
+          ]
+        },
+        {
+          "title": "Financial Data vs Intelligence",
+          "lines": [
+            "Financial data covers premises search, 26AS, AIS, bank and card statements",
+            "Check RC copies, insurance, securities, public records, and living costs",
+            "Intelligence checks background, cash gold buys, companions, calls, and accountants"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Compute Opening and Closing Net Worth",
+              "detail": "Subtract total liabilities from total assets at the start and end of the financial year. Example: opening net worth Rs. 20 lakh and closing net worth Rs. 34 lakh."
+            },
+            {
+              "label": "Find Change in Net Worth",
+              "detail": "Subtract opening net worth from closing net worth to measure wealth growth. Example: Rs. 34 lakh minus Rs. 20 lakh equals Rs. 14 lakh."
+            },
+            {
+              "label": "Add Personal and Family Spending",
+              "detail": "Add yearly personal and family expenses to the net worth increase to estimate gross income. Example: Rs. 14 lakh plus Rs. 6 lakh equals Rs. 20 lakh."
+            },
+            {
+              "label": "Deduct Prior Hoarded Cash",
+              "detail": "Subtract verified cash hoarded from earlier years to avoid overstating current income. Example: Rs. 20 lakh minus Rs. 2 lakh leaves Rs. 18 lakh."
+            },
+            {
+              "label": "Compare with Tax Return Income",
+              "detail": "Subtract income declared in Income Tax Returns to identify unreported income and potential tax evasion. Example: Rs. 18 lakh minus Rs. 13 lakh reported leaves Rs. 5 lakh unreported."
+            }
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Area or Rule",
+            "Expenditure Theory Treatment",
+            "Key Detail or Example"
+          ],
+          "rows": [
+            [
+              "When Suitable",
+              "Applied when books are absent, unmaintained, inadequate, withheld, or assets cannot be identified",
+              "Compares Total Cash Uses against Total Cash Sources; excess spending indicates estimated funds from unknown sources"
+            ],
+            [
+              "Cash and Bank Balances",
+              "Tracks period increase or decrease in cash in hand and bank balances, with hoarded cash adjustments",
+              "Choose either book or bank balance and apply that same basis consistently in subsequent years"
+            ],
+            [
+              "Inventory, Cards, Loans, Other Assets",
+              "Records closing minus opening inventory, net credit card and asset shifts, borrowed receipts, and loan payments",
+              "Income and personal expenses are taken on an actual disbursement basis"
+            ],
+            [
+              "Businesses and Exchanges",
+              "Sole proprietorships show net asset and liability shifts adjusted for depreciation; partnerships show earnings or losses plus contributions minus withdrawals",
+              "Exchanges classify payments made on behalf of others as expenditures and reimbursements as sources of funds"
+            ],
+            [
+              "Ignored or Deferred Items",
+              "Inter-company transfers are ignored beyond initial investment; depreciation and amortization are excluded since they involve no fund outflow",
+              "Deferred gains are recorded only when recognized"
+            ],
+            [
+              "Worked Example",
+              "Sources Rs. 10 lakh (Rs. 1 lakh opening bank plus Rs. 9 lakh salary) versus Uses Rs. 17 lakh",
+              "Rs. 2 lakh closing bank plus Rs. 15 lakh purchases, card payments, and expenses reveals Rs. 7 lakh from unknown sources"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "points",
+          "items": [
+            "Premises Search: Visit business and residential locations to uncover actual cash in hand, bank statements, and investment records.",
+            "Public Records and Property Taxes: Inspect municipal corporation and village office records for registered property and verify property tax payment records.",
+            "Life Insurance and Home Improvements: Track life insurance premiums typically paid from savings alongside purchases of furniture, fixtures, cabinets, paintings, and electronic appliances.",
+            "Tax Portals and Entity Stakes: Examine individual ITRs, Form 26AS, AIS, GST portals, and financial statements of entities where stakes are held for shareholdings, dividends, loans, deposits, and related-party transactions.",
+            "Bank and Credit Card Statements: Obtain statements directly from banks to review cash deposits and new fixed deposits; analyze credit card statements for spending nature, hidden assets, and credit limits reflecting account turnover and credibility.",
+            "Living Costs, Vehicles, and Securities: Review utilities, insurance, and donations; inspect vehicle RC copies and insurance for true ownership and hypothecation; verify securities via AIS, bank dividends, and depository participant maintenance charges."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "overview": "This chapter reviews Indian statutes empowering forensic accountants and summarizes all twenty Forensic Accounting and Investigation Standards (FAIS) governing professional conduct across engagement stages.",
+      "cards": [
+        {
+          "title": "Indian Statutes Empowering Forensic Accountants",
+          "page": 15,
+          "points": [
+            "Companies Act Section 447 punishes fraud and connects with Sections 7(5), 36, 75, 206(4), 213, 229, 251(1), 339(3), and 448 covering company registration fraud, inducing investments, deceptive deposits, defrauding creditors, document destruction, deceptive name removal, and false statements. SEBI Regulation 11C and Insurance Act Section 33 empower investigations into intermediaries and insurers.",
+            "IT Act Sections 43 and 44 penalize unauthorized data access, copying, malicious programs, system damage, and denial of authorized access. PMLA Section 3 criminalizes dealing with proceeds of crime, Income Tax Sections 68, 69, 69A, and 69C tax unexplained credits, investments, valuables, and expenses, while the Indian Penal Code punishes bribery, misappropriation, criminal breach of trust, cheating, forgery, and illegal trading by public servants."
+          ]
+        },
+        {
+          "title": "Foundational Standards: FAIS 110 to 140",
+          "page": 19,
+          "points": [
+            "FAIS 110 clarifies engagement nature, mandate, scope, and required skills, distinguishing forensic accounting aimed at presenting evidence to a competent authority from pure investigation aimed only at uncovering fraud. FAIS 120 maps vulnerable areas, red flags in expenses, vendor onboarding, and loans, and applies the Fraud Triangle.",
+            "FAIS 130 distinguishes direct-impact statutes like the Evidence Act and PMLA from engagement-specific laws like Insolvency and Bankruptcy. FAIS 140 structures case hypotheses around what occurred, who acted, when, how, possible concealment, and evidence sources, verifying debtors via confirmations, site visits, and public domain checks."
+          ]
+        },
+        {
+          "title": "Engagement Management: FAIS 210 to 250",
+          "page": 21,
+          "points": [
+            "FAIS 210 aligns scope, legal context, and outcomes in the acceptance letter, while FAIS 220 mandates due diligence, risk evaluation, written scope changes, and stakeholder mapping. FAIS 230 permits relying on experts for specialized tasks while keeping ultimate accountability with the forensic accountant, who must vet qualifications, define confidentiality, and review assumptions and conflicts.",
+            "FAIS 240 applies to agency-appointed engagements and requires disclosure under FAIS 510 whenever the agency controls evidence gathering. FAIS 250 governs continuous, confidential two-way stakeholder communication using a dynamic list updated whenever primary stakeholders are implicated in fraud."
+          ]
+        },
+        {
+          "title": "Planning, Evidence, and Interviews: FAIS 310 to 340",
+          "page": 23,
+          "points": [
+            "FAIS 310 requires specific, dynamic, scope-aligned planning with checklists and risk-based resource allocation. FAIS 320 classifies evidence into primary originals versus secondary certified copies; oral, documentary, or electronic; and technical device output versus camera images, mandating verified sealed originals, preservation until legal closure, and reporting non-cooperation.",
+            "FAIS 330 phases work into Phase 1 data and evidence collection followed by Phase 2 stakeholder interviews, building event timelines and reviewing red flags. FAIS 340 conducts one-on-one interviews after pertinent data gathering in private business-hours venues using clear team roles, questionnaires, and mock practice."
+          ]
+        },
+        {
+          "title": "Supervision, Testimony, and Specialized Areas: FAIS 350 to 430",
+          "page": 26,
+          "points": [
+            "FAIS 350 scales review and supervision to company size, assignment complexity, team skill, and data volume to confirm factual outputs. Under FAIS 360, a testifying professional owes paramount duty to the competent authority or court rather than the appointing stakeholder, giving impartial testimony restricted strictly to gathered facts.",
+            "FAIS 410 outlines a Data Analysis Plan from acquisition and validation to court-ready preservation using structured or unstructured data and tools such as KNIME, ACL, IDEA, SQL, SAS, or Python. FAIS 420 guides judicially admissible digital evidence gathering across email, ERP, CRM, and MIS under cyber and evidence laws, while FAIS 430 investigates disputed loans using sanction letters and regulatory filings."
+          ]
+        },
+        {
+          "title": "Reporting Results and Quality Control: FAIS 510 and 610",
+          "page": 28,
+          "points": [
+            "FAIS 510 requires a structured written report containing a covering letter, executive summary, distribution list, scope, approach, expert and FAIS references, detailed findings, disclaimers, and conclusions. Every report must be unbiased, factual, clear, transparent, chronological, objective-driven, and restricted in circulation.",
+            "FAIS 610 enforces independence checks, continuous monitoring, plan revisions, independent peer review before closure, and safe working-paper filing and retrieval. Quick recall: Under FAIS 360, to whom does a testifying forensic accountant owe primary duty? Answer: To the competent authority or court, not the appointing stakeholder."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Key Indian Statutes",
+          "lines": [
+            "Companies Act Sec 447 punishes fraud across corporate filings",
+            "SEBI Reg 11C, Insurance Sec 33, PMLA Sec 3 empower probes",
+            "IT Act 43-44, Income Tax 68-69C, IPC cover cyber and money offenses"
+          ]
+        },
+        {
+          "title": "FAIS 100 and 200 Series",
+          "lines": [
+            "110 splits court-ready forensic work from simple investigation",
+            "120-140 cover fraud risk, laws, and case hypotheses",
+            "210-250 cover scope, due diligence, experts, agencies, communication"
+          ]
+        },
+        {
+          "title": "FAIS 300 Series Execution",
+          "lines": [
+            "310-320 govern dynamic planning and preserved original evidence",
+            "330-340 gather data before private one-on-one interviews",
+            "350-360 scale supervision; court duty overrides client duty"
+          ]
+        },
+        {
+          "title": "FAIS 400 to 600 Series",
+          "lines": [
+            "410-430 guide data analytics, digital evidence, and loans",
+            "510 mandates factual, unbiased, chronological, restricted reports",
+            "610 ensures independence, peer review, and safe storage"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Indian Statute",
+            "Key Sections or Regulations",
+            "Empowering Scope and Offenses"
+          ],
+          "rows": [
+            [
+              "Companies Act, 2013",
+              "Section 447 linked with Sections 7(5), 36, 75, 206(4), 213, 229, 251(1), 339(3), and 448",
+              "Punishes fraud in company registration, inducing investments, deceptive deposits, unlawful business, defrauding creditors, document mutilation or destruction, deceptive name removal, and false statements in filings"
+            ],
+            [
+              "SEBI Act, 1992",
+              "Regulation 11C",
+              "Empowers SEBI to direct investigations into intermediaries or brokers acting against investor interests"
+            ],
+            [
+              "Information Technology Act, 2000",
+              "Sections 43 and 44",
+              "Penalizes unauthorized access, copying, downloading, introducing viruses or malicious programs, assisting unauthorized access, damaging computer systems or networks, and denying access to authorized users"
+            ],
+            [
+              "Insurance Act, 1938",
+              "Section 33",
+              "Empowers IRDAI to order investigations into the affairs of any insurer"
+            ],
+            [
+              "Prevention of Money Laundering Act, 2002",
+              "Section 3",
+              "Criminalizes directly or indirectly attempting, assisting, or engaging in activities connected with proceeds of crime"
+            ],
+            [
+              "Income Tax Act, 1961",
+              "Sections 68, 69, 69A, and 69C",
+              "Deems unexplained cash credits, unrecorded investments, unexplained money, bullion, jewellery, or valuables, and unexplained expenditure to be taxable income"
+            ],
+            [
+              "Indian Penal Code",
+              "Sections 168, 171B, 403, 405, 417, and 463",
+              "Covers public servant engaging in trade, bribery, dishonest misappropriation of property, criminal breach of trust, cheating, and forgery"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "FAIS 310: Plan the Assignment",
+              "detail": "Develop a process-driven, specific, and dynamic plan aligned with scope, fraud risks, stakeholder familiarity, checklists, and engagement resource needs."
+            },
+            {
+              "label": "FAIS 320: Classify Evidence",
+              "detail": "Distinguish primary originals versus secondary certified copies; oral, documentary, or electronic records; and technical device output versus camera photographs."
+            },
+            {
+              "label": "FAIS 320: Safeguard and Preserve",
+              "detail": "Verify original records, keep originals under seal or lock and key, preserve all evidence until legal proceedings conclude, apply FAIS 230 safeguards with experts, and report stakeholder non-cooperation."
+            },
+            {
+              "label": "FAIS 330: Run Phased Work Procedures",
+              "detail": "Work meticulously in Phase 1 focusing on data collection, timelines, financial analysis, and red flags before Phase 2 stakeholder interviews and interactions."
+            },
+            {
+              "label": "FAIS 340: Conduct Structured Interviews",
+              "detail": "Interview one person at a time after pertinent data gathering to validate facts or seek new details, using defined team roles, questionnaires, mock prep, interpreters where needed, and private business-hours venues."
+            }
+          ]
+        },
+        {
+          "cardIndex": 5,
+          "kind": "points",
+          "items": [
+            "FAIS 510 Report Elements: Mandates a structured written report containing a covering letter, executive summary, title and distribution list, scope and objectives, approach and broad work procedures, references to experts and FAIS, detailed findings, assumptions and disclaimers, and conclusions.",
+            "FAIS 510 Required Attributes: Reports must be free from bias, factual, clear and unambiguous, transparent, chronological, aligned with engagement objectives, and kept under restricted circulation.",
+            "FAIS 610 Quality Controls: Requires basic checks including independence reviews of past and current relationships, continuous monitoring, plan revisions as needed, field studies or market surveys, independent internal or peer review before closure, and safe working-paper filing and retrieval.",
+            "Testimony Duty Check (FAIS 360): When testifying before a competent authority or court, the forensic accountant's primary duty lies with the authority rather than the appointing stakeholder."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "overview": "This chapter covers financial statement fraud motives, manipulation schemes, red flags, and controls, alongside Ponzi, pyramid, digital, money laundering, market, and banking frauds.",
+      "cards": [
+        {
+          "title": "Financial Statement Fraud Motives and Time Manipulation",
+          "page": 32,
+          "points": [
+            "Financial statements summarize period results, financial position, cash flows, and material disclosures. Upper management typically commits financial statement fraud either to inflate performance and attract loans or investors, or to understate earnings and lower taxes.",
+            "Time manipulation shifts results across periods via early revenue recognition, such as booking pending or consignment sales, taking full activation fees without amortization, or recognizing undelivered multi-element contracts, and expense postponement via cash-basis recording, capitalizing large revenue expenses, or stretching amortization and useful asset lives."
+          ]
+        },
+        {
+          "title": "Entry Falsification and Disclosure Failures",
+          "page": 34,
+          "points": [
+            "Entry falsification fabricates sales to existing or fictitious customers or misclassifies insurance claims, fixed asset sales, or purchase returns as revenue. It also distorts liabilities, expenses, and assets by swapping debt terms, omitting unpaid costs, adjusting costs against reserves, inflating inventory price or quantity, ignoring investment drops, or mislabeling sister-company investments as advances.",
+            "Improper disclosure hides loan covenants, contingent liabilities, post-balance-sheet court judgments, management frauds, accounting changes, or non-arm's-length related-party self-dealing. Concrete example: Purchasing raw materials cheaply from one sister company and selling finished goods at inflated rates to another sister entity manufactures artificial profit."
+          ]
+        },
+        {
+          "title": "Red Flags in Financial Statements",
+          "page": 35,
+          "points": [
+            "Warning signs include single-person management dominance, weak communication, recurring negative cash flows, restricted auditor access, rapid peer-beating profit spikes, complex period-end deals, irregular related-party transactions, and unexplained branches or accounts in tax-holiday zones.",
+            "Investigators also flag past legal violations, attempts to justify improper accounting, unusual growth in receivables days, direct sales booked at non-selling headquarters, frequent misclassifications, abnormal financial ratios, and liabilities consistently exceeding assets."
+          ]
+        },
+        {
+          "title": "Investment, Laundering, Market, and Banking Fraud Schemes",
+          "page": 36,
+          "points": [
+            "Ponzi schemes promise high fixed returns without real investment, paying older investors from new deposits until inflows cease, as in Anubhav Plantations, Saradha, and Sanjivani. Pyramid schemes pass initiation fees upward from newly recruited layers until recruiting stalls, illustrated by Speak Asia and allegations against Amway.",
+            "Digital banking and card frauds involve phishing, identity theft, and stolen card misuse, while money laundering disguises illicit funds as legitimate income, illustrated by alleged quid pro quo loan-and-investment deals in ICICI-Videocon and Yes Bank-DHFL. Stock market manipulation uses price rigging, false news, insider trading, or falsified financials like Satyam, while bank frauds span insider staff misconduct and even fake branches like the Panruti SBI case."
+          ]
+        },
+        {
+          "title": "Detecting and Preventing Financial Statement Fraud",
+          "page": 37,
+          "points": [
+            "Effective prevention relies on strong ethical leadership, skeptical board directors, and an active whistleblower program. Organizations should question results always matching targets, auditor changes, extraordinary transactions, revenue-to-cash mismatches, asset or liability swings, and receivables anomalies using relative size factor analysis.",
+            "Quick recall: How do Ponzi and pyramid schemes differ? Answer: Ponzi schemes use fresh investor deposits directly to pay promised returns to earlier investors, whereas pyramid schemes rely on multi-tier recruitment where each layer pays initiation fees upward."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Statement Fraud Basics",
+          "lines": [
+            "Usually perpetrated by upper management to mislead users",
+            "Inflate results for loans/investors or deflate to cut taxes",
+            "Time shifts book revenue early or postpone expenses"
+          ]
+        },
+        {
+          "title": "Falsification and Disclosure",
+          "lines": [
+            "Fabricate sales or misclassify claims and asset sales as revenue",
+            "Distort inventory, debt terms, reserves, and unpaid liabilities",
+            "Conceal contingent liabilities, court rulings, and non-arm's-length sister deals"
+          ]
+        },
+        {
+          "title": "Red Flags and Controls",
+          "lines": [
+            "Watch single-person dominance, negative cash flows, and auditor limits",
+            "Check complex period-end deals, receivables spikes, and odd ratios",
+            "Use ethical tone, whistleblowers, skeptical boards, and cash-revenue checks"
+          ]
+        },
+        {
+          "title": "Wider Fraud Schemes",
+          "lines": [
+            "Ponzi pays old investors via new funds; pyramid charges recruit fees",
+            "Money laundering masks illicit cash; market fraud rigs share prices",
+            "Bank and digital frauds span stolen cards, insiders, and fake branches"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "table",
+          "headers": [
+            "Fraud Category",
+            "Specific Manipulation Tactics",
+            "Illustrative Example"
+          ],
+          "rows": [
+            [
+              "Fictitious Revenues",
+              "Manufacture fake sales to existing or fictitious customers; misclassify insurance claims, fixed asset sales, or purchase returns as sales",
+              "Booking an insurance claim receipt or equipment disposal as revenue"
+            ],
+            [
+              "Liabilities and Expenses",
+              "Swap short-term and long-term debt, capitalize current expenses, keep old book debts, write liabilities into income, offset expenses against reserves, omit unpaid incurred expenses",
+              "Leaving incurred but unpaid supplier bills unrecorded at year end"
+            ],
+            [
+              "Asset Valuations",
+              "Inflate inventory price or quantity, classify long-term investments as short-term, ignore declines in investment value, capitalize revenue costs, record sister-company investments as advances",
+              "Overstating physical stock quantity at the true unit rate"
+            ],
+            [
+              "Non-Disclosure or Improper Disclosure",
+              "Hide loan covenants, contingent liabilities, post-balance-sheet court rulings, management frauds, accounting changes, or self-dealing related-party transactions not at arm's length",
+              "Buying raw materials cheaply from one sister company and selling finished goods at inflated prices to another to manufacture profit"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "points",
+          "items": [
+            "Management and Oversight Risks: Single-person dominance in management, ineffective communication, history of legal violations, and restrictions on auditor access to people or information.",
+            "Cash Flow and Profit Signals: Recurring negative cash flows despite reported profits, unusually rapid profit growth compared with peers, and attempts to justify improper accounting.",
+            "Suspicious Transaction Patterns: Highly complex transactions near period end, major related-party deals outside ordinary business, and significant bank accounts or branches in tax-holiday zones lacking clear business purpose.",
+            "Reporting Anomalies: Unusual growth in receivables days, direct sales recorded at headquarters that do not conduct direct sales, frequent misclassifications, unusual financial ratios, and liabilities consistently exceeding assets."
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Fraud Scheme",
+            "Operating Mechanism",
+            "Cases Mentioned in Source"
+          ],
+          "rows": [
+            [
+              "Ponzi Scheme",
+              "Promises high fixed returns with no genuine investment; pays earlier investors from new investors' funds until inflows dry up and collapse occurs",
+              "Anubhav Plantations, Saradha Chit Fund, Sanjivani Credit Cooperative Society"
+            ],
+            [
+              "Pyramid Scheme",
+              "Promises unrealistic returns and collects initiation fees from each new recruited tier, passing portions upward until recruiting stops",
+              "Speak Asia Online Limited, accusations against Amway"
+            ],
+            [
+              "Digital Banking and Credit Card Fraud",
+              "Uses phishing, identity theft, and unauthorized transactions involving stolen card details",
+              "Prevalent online banking and stolen payment card frauds"
+            ],
+            [
+              "Money Laundering",
+              "Illegally hides the origin of illicit funds and converts them to appear as legitimate income",
+              "ICICI Bank-Videocon loan and investment case, Yes Bank-DHFL debenture and loan case"
+            ],
+            [
+              "Stock Market Manipulation",
+              "Distorts share prices through price rigging, spreading false information, insider trading, or falsifying financial statements",
+              "Satyam Computers financial statement manipulation"
+            ],
+            [
+              "Bank Frauds",
+              "Perpetrated by internal bank staff or external customers, including operating entirely counterfeit bank premises",
+              "Fake State Bank of India branch in Panruti operating nearly three months"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "overview": "This chapter introduces forensic accounting software, credit bureau reports, and public online databases such as the MCA and GST portals, along with ratio analysis and record verification techniques for uncovering corporate frauds.",
+      "cards": [
+        {
+          "title": "Forensic Software and Credit Information Reports",
+          "page": 39,
+          "points": [
+            "Forensic professionals commonly use specialized software including ScanWriter, CaseWare IDEA, Ocrolus, Fraudfindr, Nuix Investigate, Valid8, and Strongbox to examine financial records and flag anomalies.",
+            "Online Credit Information Reports from bureaus like CIBIL, CRIF, and Fitch help evaluate creditworthiness, verify net worth, support statutory audits, and predict loan performance by showing whether accounts are standard or substandard. A commercial CRIF report lists borrower details, PAN, UDYAM, GSTIN, credit score with risk description, past-year account status, and full history of both active and closed loans."
+          ]
+        },
+        {
+          "title": "Investigating Companies on the MCA Portal",
+          "page": 41,
+          "points": [
+            "The Ministry of Corporate Affairs portal provides free public access to Company and LLP Master Data without user registration or knowing the exact CIN, since entities can be searched by partial name. Master Data reveals whether a company is active, complies with filings, has borrowings or charges registered, and lists directors with their DINs.",
+            "Clicking a director's DIN exposes every directorship held, helping investigators detect conflicts of interest such as a director earning turnover commissions from a supplier selling heavily to another company they direct. Registered users can also download filings for a nominal fee and check director disqualifications. Quick recall: Is registration required on the MCA portal to view Company Master Data? Answer: No, guest users can access it freely."
+          ]
+        },
+        {
+          "title": "Verifying Taxpayers Through the GST Portal",
+          "page": 44,
+          "points": [
+            "Guest users can search the GST portal using either a taxpayer's PAN or full GSTIN without holding GST registration themselves. Results show legal and trade names, registration date, constitution, administrative jurisdiction, core business activities, HSN goods or services dealt in, and whether the GSTIN is active, inactive, or cancelled.",
+            "Confirming GSTIN status catches forged GST papers submitted to banks or fake registration numbers added to inflate billing. The Return Filing Table and Frequency sections display GSTR-3B, GSTR-1, and GSTR-9 histories; chronic late filings serve as red flags and indicate whether collected tax is remitted to the government rather than hoarded."
+          ]
+        },
+        {
+          "title": "Ratio Analysis, Google Searches, and Zauba Corp",
+          "page": 46,
+          "points": [
+            "Ratio analysis flags manipulation whenever accounting figures contradict real-world trade norms. Worked example: If a retail jeweller reports Rs. 40 crore in annual revenue and Rs. 32 crore in trade receivables, the 80 percent receivables-to-sales ratio is implausible in a cash-heavy trade, pointing to fictitious sales parked in receivables or unrealistic credit periods.",
+            "Searching an organization on Google reveals autocomplete hints such as complaints or fake warnings, and combining the name with terms like dispute, case, or fraud aids due diligence before actions such as CSR spending. Zauba Corp similarly provides commercial insights, financial performance details, and director or trademark data to help creditors and investigators vet customers, suppliers, and competitors."
+          ]
+        },
+        {
+          "title": "Detecting Ghost Employees, Land Forgeries, and Vehicle Frauds",
+          "page": 49,
+          "points": [
+            "Organizations may pad payroll with ghost employees, including deceased staff, resigned workers left on books, or wholly nonexistent profiles. A common scheme retains copies of certificates and ID proofs from rejected job applicants, creates payroll profiles for them, and pays salaries in cash; scrutinizing Provident Fund records helps uncover the truth.",
+            "Fake immovable property documents are tested against official land records and property tax payment portals that display genuine owner details. Vehicle-related frauds are uncovered by verifying Registration Certificates alongside the Ministry of Road Transport and Highways Vahan Portal for registered vehicle and owner records."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Software and Credit Bureaus",
+          "lines": [
+            "Tools: CaseWare IDEA, ScanWriter, Ocrolus, Fraudfindr, Nuix, Valid8, Strongbox",
+            "CIBIL, CRIF, Fitch reports reveal creditworthiness and loan health",
+            "CRIF lists PAN, GSTIN, risk score, and loan history"
+          ]
+        },
+        {
+          "title": "MCA and GST Portals",
+          "lines": [
+            "Guest users access MCA and GST portals without registration",
+            "MCA reveals active status, borrowings, charges, and DIN links",
+            "GST lookup by PAN/GSTIN spots cancelled numbers and late filings"
+          ]
+        },
+        {
+          "title": "Analytics and Open Web",
+          "lines": [
+            "Abnormal ratios like high retail receivables signal fictitious sales",
+            "Google autocomplete plus dispute/fraud terms expose hidden complaints",
+            "Zauba Corp offers commercial insights on firms and directors"
+          ]
+        },
+        {
+          "title": "Operational Record Frauds",
+          "lines": [
+            "Ghost payroll reuses deceased, resigned, or rejected-applicant IDs",
+            "Provident Fund checks expose cash-paid ghost employees",
+            "Check land via tax/land portals; verify vehicles on Vahan"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "points",
+          "items": [
+            "Forensic Accounting Software: Commonly used tools include ScanWriter, CaseWare IDEA, Ocrolus, Fraudfindr, Nuix Investigate, Valid8, and Strongbox.",
+            "Role of Credit Information Reports: Reports from CIBIL, CRIF, and Fitch help evaluate creditworthiness, verify net worth, support statutory audits, and predict loan account health by showing Standard or Substandard classification.",
+            "CRIF Commercial Report Data: Lists customer name, constitution, class of activity, PAN, UDYAM registration, GSTIN, credit score with risk and past delinquency description, past-year account status, and full credit history covering both active and closed loans."
+          ]
+        },
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Open Public Guest Search",
+              "detail": "Access the MCA portal without user registration or knowing the exact CIN by searching with even partial letters of a company's name."
+            },
+            {
+              "label": "Inspect Company Master Data",
+              "detail": "Check whether the company is active, regular in filing returns, and what borrowings or charges are registered against its assets."
+            },
+            {
+              "label": "Trace Director DINs",
+              "detail": "Click each director's DIN to view all directorships held across entities and verify whether any director is disqualified."
+            },
+            {
+              "label": "Detect Conflicts of Interest",
+              "detail": "Identify overlapping directorships that expose hidden self-dealing, such as a director earning turnover commission from a supplier selling heavily to another company they direct."
+            },
+            {
+              "label": "Retrieve Detailed Filings",
+              "detail": "Registered users can pay a nominal fee to obtain full filed documents, while guest access alone is sufficient for Company Master Data."
+            }
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "table",
+          "headers": [
+            "Corporate Fraud Type",
+            "How It Is Carried Out",
+            "Forensic Verification Source"
+          ],
+          "rows": [
+            [
+              "Ghost Employees",
+              "Retain deceased or resigned staff on payroll, or collect certificates and ID proofs from rejected job applicants to build fake profiles paid in cash",
+              "Scrutinize Provident Fund records to expose nonexistent workers on payroll"
+            ],
+            [
+              "Fake Land Documents",
+              "Submit forged title documents to claim false ownership of immovable property",
+              "Verify authenticity against official land records and property tax payment portals showing owner details"
+            ],
+            [
+              "Vehicle-Related Frauds",
+              "Misrepresent ownership or details of registered vehicles",
+              "Cross-check Registration Certificates against the Ministry of Road Transport and Highways Vahan Portal"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "overview": "This chapter explains the behavioral drivers behind fraud through the Fraud Triangle and Fraud Diamond models and outlines proactive organizational controls for fraud prevention and deterrence.",
+      "cards": [
+        {
+          "title": "The Fraud Triangle: Three Necessary Elements",
+          "page": 52,
+          "points": [
+            "Organizations implement prevention controls to minimize conditions that allow fraud. The Fraud Triangle states that three factors must coexist for fraud to happen: opportunity, meaning conducive conditions like weak controls or unmonitored settings; incentive, meaning financial or situational pressure driving the act; and rationalisation, meaning mental justification that convinces the person the act is acceptable.",
+            "If even one factor is missing, fraud does not occur. A pressured individual who justifies theft will not act without an opportunity, an ethical person with opportunity and pressure refrains because it feels wrong, and a financially satisfied person lacks the incentive to steal."
+          ]
+        },
+        {
+          "title": "Personal and Corporate Fraud Incentives",
+          "page": 53,
+          "points": [
+            "Personal fraud incentives often arise from urgent crises such as hospital expenses exceeding regular earnings, combined with unmonitored surroundings and beliefs that a wealthy target will suffer little harm.",
+            "In listed companies, prior intimation of quarterly results prompts analysts to publish profit growth forecasts that move share prices. When actual profit growth falls far below analyst expectations, directors fearing a sharp share price drop and damaged credibility face intense pressure to manipulate published numbers and often rationalise it as common industry practice."
+          ]
+        },
+        {
+          "title": "The Fraud Diamond and Capability",
+          "page": 54,
+          "points": [
+            "The Fraud Diamond introduces capability as a fourth required dimension. Capability includes holding the right organizational position to commit the fraud, having technical expertise to execute it effectively, coping with the ongoing stress and sleeplessness of fearing discovery, and being skilled at telling consistent lies to cover tracks.",
+            "In corporate earnings manipulation, for example, a lower-level employee or supervisor cannot alter quarterly statements; only top management holds the authority, technical know-how, stress resilience, and deceptive skill required."
+          ]
+        },
+        {
+          "title": "Proactive Prevention and Deterrence Measures",
+          "page": 55,
+          "points": [
+            "Deterrence relies on a proper tone at the top enforcing internal control policies, continuous monitoring and evaluation of plans and controls, and an independent internal audit mechanism acting as a third eye. Organizations should also monitor employee living standards and whereabouts, segregate duties, and rotate staff periodically, prioritizing proactive prevention over reactive damage control.",
+            "Quick recall: Which Fraud Diamond dimension is directly blocked by segregating duties among employees? Answer: Opportunity, because dividing tasks and rotating roles removes the unmonitored conditions needed to commit and hide fraud."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Fraud Triangle Core",
+          "lines": [
+            "All three factors must coexist for fraud to occur",
+            "Opportunity equals conducive conditions or weak internal controls",
+            "Incentive drives the act; rationalisation justifies it mentally"
+          ]
+        },
+        {
+          "title": "Pressure Scenarios",
+          "lines": [
+            "Personal crises like urgent hospital costs create financial incentive",
+            "Listed firms face analyst forecasts between announcement and results",
+            "Management may manipulate low growth and call it common practice"
+          ]
+        },
+        {
+          "title": "Fraud Diamond Capability",
+          "lines": [
+            "Adds Capability as fourth dimension beyond the Fraud Triangle",
+            "Requires right organizational authority and technical execution expertise",
+            "Demands stress tolerance under fear and consistent lying skill"
+          ]
+        },
+        {
+          "title": "Deterrence Controls",
+          "lines": [
+            "Set ethical tone at top with continuous control monitoring",
+            "Deploy internal audit and check employee living standards",
+            "Use duty segregation and staff rotation to curb opportunity"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Fraud Triangle Element",
+            "Core Meaning",
+            "Outcome When This Element Is Absent"
+          ],
+          "rows": [
+            [
+              "Opportunity",
+              "Conducive conditions such as weak internal controls, crowds, or lack of monitoring that enable misconduct",
+              "Even a pressured person who justifies fraud will not act if no viable opening exists"
+            ],
+            [
+              "Incentive",
+              "Financial or situational pressures that instigate a person to commit fraud",
+              "A financially comfortable person with opportunity and rationalisation lacks motivation to steal"
+            ],
+            [
+              "Rationalisation",
+              "Mental self-justification convincing the perpetrator that the fraudulent act is acceptable",
+              "An individual with opportunity and pressure will still refrain if personal ethics label the act wrong"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "recall",
+          "question": "What fourth dimension does the Fraud Diamond add to the Fraud Triangle, what four traits define it, and why is it decisive in corporate earnings manipulation?",
+          "answer": "It adds Capability, which requires holding the right organizational position, possessing technical expertise to execute the scheme, enduring the ongoing stress and sleeplessness of fearing discovery, and being skilled at telling consistent lies to cover tracks. In corporate earnings manipulation, lower-level staff or supervisors cannot alter quarterly results; only top management holds the authority, know-how, stress resilience, and deceptive skill required."
+        },
+        {
+          "cardIndex": 3,
+          "kind": "points",
+          "items": [
+            "Proper Tone at the Top: Management establishes clear ethical policies and internal control procedures.",
+            "Continuous Monitoring and Evaluation: Regular oversight keeps plans and controls effective as fraudsters attempt to override them.",
+            "Internal Audit Mechanism: Independent third-eye oversight continuously evaluates operations and controls.",
+            "Thorough Employee Checks: Reviewing employee living standards and whereabouts helps spot unexplained wealth early.",
+            "Segregation of Duties and Staff Rotation: Dividing tasks and rotating personnel periodically directly blocks Opportunity in the Fraud Diamond, reinforcing proactive prevention over reactive response."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,961 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "overview": "This chapter introduces enterprise resource planning and the Microsoft Dynamics 365 finance and operations suite. It covers core ERP applications, Business Central distinctions, deployment choices, and essential user interface tools.",
+      "cards": [
+        {
+          "title": "ERP Foundations and Dynamics 365 Suite",
+          "page": 289,
+          "points": [
+            "Enterprise resource planning software unifies a company's core operations—financials, supply chain, manufacturing, reporting, and human resources—inside one central database. By automating back-office tasks such as procurement, inventory control, and assembly, ERP systems provide real-time visibility and transactional analysis that improve organizational efficiency.",
+            "Microsoft Dynamics 365 brings customer relationship management and ERP together in the cloud. Customer engagement apps handle sales, marketing, customer service, and field service, while finance and operations apps manage ERP functions. The suite connects seamlessly with Microsoft Power Platform and Microsoft Dataverse for analytics and workflow connectivity."
+          ]
+        },
+        {
+          "title": "Core Finance and Operations Applications",
+          "page": 290,
+          "points": [
+            "Dynamics 365 Finance modernizes global financial management through real-time performance tracking, forecasting, and automated processes that lower operating costs. Dynamics 365 Supply Chain Management unites inventory, warehousing, manufacturing, and logistics using predictive analytics to optimize scheduling, accuracy, and delivery times.",
+            "Dynamics 365 Commerce connects back-office, in-store, call center, and digital channels to personalize customer engagement and boost revenue. Dynamics 365 Human Resources centralizes workforce records and employee self-service, while Dynamics 365 Project Operations links sales, resourcing, project delivery, and finance in one project-centric application."
+          ]
+        },
+        {
+          "title": "Business Central Versus Finance and Operations Apps",
+          "page": 291,
+          "points": [
+            "Dynamics 365 Business Central serves small and mid-sized organizations as an all-in-one solution covering finance, manufacturing, sales, shipping, projects, and services. Finance and operations apps target complex enterprise organizations that require scalable, modular functionality.",
+            "Key structural differences guide selection: Business Central starts at a single user and includes built-in CRM features, whereas finance and operations apps require at least 20 users, allow selective module adoption, and integrate with customer engagement apps for CRM. Recall check: What is the minimum user requirement for implementing finance and operations apps? Answer: Twenty users, compared with a single user for Business Central."
+          ]
+        },
+        {
+          "title": "Adoption Drivers and Deployment Models",
+          "page": 292,
+          "points": [
+            "Organizations upgrade to Dynamics 365 when legacy ERP systems show three major limits: lack of capacity during business expansion, lack of insights caused by disconnected departmental silos, and high operating expenses. A modern ERP scales smoothly across new markets while embedding business intelligence and artificial intelligence.",
+            "Finance and operations apps support cloud or on-premises deployment. In the cloud, Microsoft acts as data trustee and fully manages datacenters, application lifecycle management, high availability, and disaster recovery. On-premises deployments run inside local customer datacenters for local data residency, with the customer or partner managing infrastructure, disaster recovery, and cloud-assisted Lifecycle Services telemetry."
+          ]
+        },
+        {
+          "title": "Navigation, User Options, and Personalization",
+          "page": 293,
+          "points": [
+            "The leftmost navigation pane grants access to Home, Favorites for frequent pages, Recent history, personalized Workspaces, and all Modules. The top navigation bar includes the Office 365 waffle launcher, page Search with navigation paths, Company picker to switch legal entities, Show messages for the Action center, and Settings.",
+            "Under Settings, User options provides four tabs: Visual for color themes and element sizing; Preferences with five Fast Tabs (Startup, Language and country/region, Miscellaneous document handling, Accessibility, and Task management); Account for email credentials and electronic signatures; and Workflow for notification emails and approval delegation. Personalize lets individuals add, require, or reposition fields strictly in their own view."
+          ]
+        },
+        {
+          "title": "Task Recorder, Action Pane, Filters, and Workspaces",
+          "page": 298,
+          "points": [
+            "Task recorder captures business steps for guided tours, Word documentation, playback, and testing. Recordings save locally as .axtr files, directly to Lifecycle Services Business Process Modeler for Azure DevOps and Regression Suite Automation Tool (RSAT) testing, as Word manuals, or as developer XML for unit and load testing. Worked example: A finance lead records an invoice workflow and saves it to Lifecycle Services so RSAT automatically re-runs user acceptance tests using decoupled Excel test data.",
+            "Pages include an Action Pane for New, Edit, Delete, and context buttons, alongside four filtering options: Quick filter, sliding Filter pane, Grid-column filter, and multi-column Advanced filter or sort. Standard workspaces consolidate data and tasks, Analytical workspaces embed interactive Power BI reports, and Mobile workspaces run processes offline and sync automatically upon reconnection."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "ERP and F&O Apps",
+          "lines": [
+            "ERP centralizes finance, supply chain, manufacturing, and HR in one database.",
+            "Dynamics 365 unites cloud CRM customer engagement with ERP finance and operations.",
+            "Five core F&O apps: Finance, SCM, Commerce, Human Resources, Project Operations."
+          ]
+        },
+        {
+          "title": "Business Central vs F&O",
+          "lines": [
+            "Business Central fits small-to-midsize firms; F&O targets complex enterprises.",
+            "Minimum users: 1 user for Business Central versus 20 users for F&O apps.",
+            "Business Central is all-in-one with built-in CRM; F&O is modular and integrates CRM."
+          ]
+        },
+        {
+          "title": "Use Cases and Deployment",
+          "lines": [
+            "Upgrade triggers: limited capacity, siloed data lacking insights, high ERP costs.",
+            "Cloud deployment: Microsoft-managed datacenters, ALM, high availability, data trustee.",
+            "On-premises deployment: local datacenter residency, customer-managed infrastructure and DR."
+          ]
+        },
+        {
+          "title": "UI, Tools and Workspaces",
+          "lines": [
+            "Navigation pane (Favorites, Recent, Workspaces, Modules) and bar (Company picker, Settings).",
+            "User options tabs: Visual, Preferences, Account, Workflow; Personalize affects only creator.",
+            "Task recorder powers Word guides and RSAT tests; workspaces span Standard, Power BI, Mobile."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "table",
+          "headers": [
+            "Application",
+            "Core Operational Scope",
+            "Key Business Outcome"
+          ],
+          "rows": [
+            [
+              "Dynamics 365 Finance",
+              "Global financial management, real-time performance tracking, and forecasting",
+              "Automates complex accounting and lowers operational expenses"
+            ],
+            [
+              "Dynamics 365 Supply Chain Management",
+              "Unified inventory, warehousing, manufacturing, service, and logistics with predictive analytics",
+              "Optimizes scheduling, improves accuracy, and cuts delivery time and costs"
+            ],
+            [
+              "Dynamics 365 Commerce",
+              "Back-office, in-store, call center, and digital retail channels",
+              "Personalizes customer engagement, builds loyalty, and boosts revenue"
+            ],
+            [
+              "Dynamics 365 Human Resources",
+              "Centralized workforce records, HR programs, and employee self-service",
+              "Delivers workforce insights and improves organizational agility"
+            ],
+            [
+              "Dynamics 365 Project Operations",
+              "Sales, resourcing, project management, delivery, and project finance in one app",
+              "Wins more deals, speeds delivery, and maximizes project profitability"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Comparison Factor",
+            "Dynamics 365 Business Central",
+            "Finance and Operations Apps"
+          ],
+          "rows": [
+            [
+              "Target Organizations",
+              "Small and mid-sized businesses",
+              "Complex enterprise organizations"
+            ],
+            [
+              "Minimum Users",
+              "Can be implemented for a single user",
+              "Requires a minimum of 20 users for implementation"
+            ],
+            [
+              "Solution Design",
+              "All-in-one package covering finance, manufacturing, sales, shipping, projects, and services",
+              "Modular enterprise suite allowing selective addition of required functionalities"
+            ],
+            [
+              "CRM Capabilities",
+              "Includes built-in customer relationship management features",
+              "Requires integration with Dynamics 365 customer engagement apps for CRM"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 5,
+          "kind": "points",
+          "items": [
+            "Task recorder captures business workflows for guided tours, Word manuals, automatic playback, and regression testing, saving locally as .axtr files, directly to Lifecycle Services BPM, as Word documents, or as developer XML for unit and load tests.",
+            "Worked example: Saving an invoice recording to Lifecycle Services turns it into an Azure DevOps test case that the Regression Suite Automation Tool (RSAT) re-runs automatically with decoupled Excel test data during user acceptance testing.",
+            "The Action Pane at the top of each page provides New, Edit, Delete, Save, and page-specific action buttons such as customer balance or bank accounts.",
+            "Four filtering methods narrow page data: Quick filter (fast single column), Filter pane (sliding multi-criteria pane), Grid-column filter (column header dialog with sorting), and Advanced filter or sort (multi-column via Action Pane Options).",
+            "Three workspace types drive productivity: Standard workspaces consolidate tasks and data, Analytical workspaces embed interactive Power BI reports, and Mobile workspaces run processes offline and sync automatically when reconnected."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "overview": "This chapter explains built-in reporting tools and external integration capabilities in Dynamics 365 finance and operations apps. It covers SSRS, Power BI, Microsoft Office 365, Power Platform services, and JSON-based business events.",
+      "cards": [
+        {
+          "title": "SSRS and Built-In Financial Reporting",
+          "page": 307,
+          "points": [
+            "Finance and operations apps ship with SQL Server Reporting Services (SSRS) reports supporting screen, printer, file, or email output, drill-down views, embedded page hyperlinks, and scheduled batch runs. Developers build custom SSRS reports in Visual Studio using auto or precision designs and deploy them after choosing a data set.",
+            "SSRS uses four data source types: Query (reuses AOT queries for fast SQL filtering with minimal X++), Business logic (external data where the class name matches a single report), Report data provider (X++ class handling dynamic filters and UI parameters), and AX enum provider (binds to enumeration values). Built-in Financial reporting creates scheduled financial statements with immediate dimension support."
+          ]
+        },
+        {
+          "title": "Power BI Analytics and Data Filtering",
+          "page": 310,
+          "points": [
+            "Power BI embeds interactive visuals into workspaces and blends multiple cloud and on-premises sources via standard or custom connectors. Components include Power BI Desktop, Power Query Editor for shaping data, Power BI SaaS, mobile apps, Report Builder for paginated reports, and on-premises Report Server. AppSource certified visuals pass code checks confirming they do not access external services.",
+            "Buttons add app-like navigation, while the Filters pane offers four scopes: Report, Page, Visual, and Drill through. Filtering only changes the visual view without modifying source data. Recall check: Can you apply interactive filters directly to a Power BI dashboard? Answer: No, Power BI filtering applies only to reports, not to dashboards."
+          ]
+        },
+        {
+          "title": "Office 365, SharePoint, and Email Integration",
+          "page": 314,
+          "points": [
+            "Export to Excel downloads visible grid columns (including personalized fields) or runs via custom command buttons. For live two-way edits, Open in Excel uses the Microsoft Dynamics Office Add-in and Excel Data Connector over OAuth and OData endpoints exposed when a data entity sets Enable public API to Yes. Published changes pass entity logic validation, and Copy Environment Data moves configurations safely across environments.",
+            "Export to Word uses prebuilt or custom templates created from the Excel workbook designer and uploaded under Document templates. SharePoint integration attaches files to any record once enabled by an administrator with a Microsoft 365 subscription. Email integration combines admin settings (batch provider, attachment limits, SMTP port 587, SSL, Send As permissions) with user provider choices."
+          ]
+        },
+        {
+          "title": "Dataverse Integration: Dual-Write and Virtual Entities",
+          "page": 322,
+          "points": [
+            "Because finance and operations apps run on Azure and store data in Azure SQL, they integrate easily with Azure products, on-premises systems via gateways, and Microsoft Dataverse. Dataverse stores Power Platform business data in tabular relational tables and connects to finance and operations data entities using two primary mechanisms.",
+            "Dual-write delivers tightly coupled, near-real-time, bidirectional integration between Dataverse and finance and operations apps using a low-code mapping framework that supports online and offline modes. Virtual entities represent external OData entities as Dataverse tables without duplicating data, enabling full create, read, update, and delete (CRUD) operations directly from model-driven apps."
+          ]
+        },
+        {
+          "title": "Power Apps Canvas Apps and Power Automate",
+          "page": 324,
+          "points": [
+            "Power Apps canvas apps provide no-code mobile and tablet interfaces that integrate in two ways. First, users can embed a canvas app directly inside a finance and operations page by supplying its Name, App ID, an optional Input context field parameter, and Thin or Wide sizing. Second, canvas apps can connect directly to OData entities as a backend using the Fin & Ops Apps connector.",
+            "Power Automate orchestrates cross-application workflows using triggers and actions. Its Fin & Ops Apps connector provides a single trigger—When a Business Event occurs—and seven actions: Create record, List items present in table (cross-company), Get a record, Update a record, Delete record, Get list of entities, and Execute action."
+          ]
+        },
+        {
+          "title": "Business Events Integration Capabilities",
+          "page": 328,
+          "points": [
+            "Business events notify external applications whenever activities such as workflow triggers, purchase order confirmations, journal postings, or table changes occur. Found under System administration, both standard and custom code-developed events expose a downloadable JSON schema and support role-based access via a Security tab.",
+            "Supported endpoints include Azure Service Bus Queue, Azure Service Bus Topic, Azure Event Grid, Azure Event Hubs, HTTPS, Azure Blob Storage, and Power Automate. Worked example: When a buyer confirms a purchase order, the Purchase order confirmed business event emits a JSON payload to a Power Automate flow configured with Instance URL, Category, Business event name, and Legal entity to alert an external warehouse system."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "SSRS and Financial Reports",
+          "lines": [
+            "SSRS handles compliance documents, drill-downs, batch schedules, and Visual Studio customization.",
+            "Four SSRS data sources: Query, Business logic, RDP (X++), and AX enum provider.",
+            "Financial reporting builds scheduled statements with built-in financial dimension support."
+          ]
+        },
+        {
+          "title": "Power BI Analytics",
+          "lines": [
+            "Embeds interactive multi-source visuals; LCS asset library offers ready-made reports.",
+            "Filters (Report, Page, Visual, Drill through) apply only to reports, not dashboards.",
+            "Certified AppSource visuals prohibit external calls; Power Query Editor shapes data."
+          ]
+        },
+        {
+          "title": "Office 365 and Email",
+          "lines": [
+            "Office Add-in enforces OAuth security; Excel Data Connector syncs OData entities live.",
+            "Word templates support lightweight reports; SharePoint stores record attachments.",
+            "Email relies on admin SMTP (port 587/SSL) or Exchange Online plus user choices."
+          ]
+        },
+        {
+          "title": "Power Platform and Events",
+          "lines": [
+            "Dual-write gives real-time bidirectional sync; Virtual entities enable CRUD without replication.",
+            "Canvas apps embed via App ID or connect via Fin & Ops connector.",
+            "Business events send JSON schemas to Power Automate, Service Bus, Event Grid, HTTPS, Blob."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Reporting Element",
+            "Mechanism and Configuration",
+            "Primary Use Case"
+          ],
+          "rows": [
+            [
+              "Pre-generated SSRS Reports",
+              "Outputs to screen, printer, file, or email; supports drill-down, page hyperlinks, and batch schedules",
+              "Standard operational reporting and precise local regulatory compliance documents"
+            ],
+            [
+              "Custom SSRS Design",
+              "Built in Visual Studio with X++, using Auto design (simple) or Precision design (custom), then deployed",
+              "Organization-specific document layouts beyond out-of-the-box reports"
+            ],
+            [
+              "Query Data Source",
+              "Reuses an existing Application Object Tree (AOT) query with minimal X++ (display methods only)",
+              "Fast SQL-level data filtering to generate reports quickly"
+            ],
+            [
+              "Business Logic Data Source",
+              "Connects to data outside finance and operations apps; class name must match the single report name",
+              "Single custom reports pulling external data sources"
+            ],
+            [
+              "Report Data Provider (RDP)",
+              "Uses an X++ class to process advanced filter criteria and UI report parameters",
+              "Complex reports requiring added business logic and dynamic filters"
+            ],
+            [
+              "AX Enum Provider",
+              "Binds a dataset to a specific enumeration collection",
+              "Filtering report views when a parameter is an enumeration type"
+            ],
+            [
+              "Built-In Financial Reporting",
+              "Includes immediate account segment and dimension support with daily, weekly, monthly, or annual schedules",
+              "Creating, maintaining, deploying, and viewing recurring financial statements"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Integration Aspect",
+            "Dual-Write",
+            "Virtual Entities"
+          ],
+          "rows": [
+            [
+              "Architecture Context",
+              "Connects Azure-hosted F&O apps (Azure SQL) with Dataverse tabular storage; on-premises links use a gateway",
+              "Exposes F&O OData entities directly inside Dataverse and Microsoft Power Platform"
+            ],
+            [
+              "Data Synchronization",
+              "Tightly coupled, near-real-time, bidirectional sync across documents, master, and reference data",
+              "Represents external F&O data as Dataverse tables with zero data replication"
+            ],
+            [
+              "Operations and Modes",
+              "Low-code table mapping supporting both online and offline operational modes",
+              "Enables full create, read, update, and delete (CRUD) operations directly from model-driven apps"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 5,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Activity Triggers Event",
+              "detail": "A business process—such as confirming a purchase order, posting a journal, triggering a workflow, or changing a table—raises a standard or custom business event under System administration."
+            },
+            {
+              "label": "Schema and Security Setup",
+              "detail": "Download the event JSON schema for external parsing and define role-based access permissions on the Business events Security tab."
+            },
+            {
+              "label": "Activate Delivery Endpoint",
+              "detail": "Select and configure an endpoint: Azure Service Bus Queue or Topic, Azure Event Grid, Azure Event Hubs, HTTPS, Azure Blob Storage, or Power Automate."
+            },
+            {
+              "label": "Consume JSON Payload",
+              "detail": "Worked example: Confirming a purchase order sends a JSON payload to a Power Automate trigger configured with Instance URL, Category, Business event, and Legal entity to automate external actions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "overview": "This chapter covers the core capabilities of Microsoft Dynamics 365 Finance for multi-company, multi-currency enterprises. It details key financial modules, legal entities, number sequences, sales tax rules, and managerial cost accounting.",
+      "cards": [
+        {
+          "title": "Core Accounting Modules: GL, AR, AP, and Costing",
+          "page": 336,
+          "points": [
+            "General ledger is the foundational module configured first to manage a legal entity's debits and credits. Setup follows a sequence: configure the fiscal year, chart of accounts, main accounts, dimensions, dimension sets, and accounting structures, then link them on the ledger with a default currency and exchange rate.",
+            "Accounts receivable tracks customer invoices (sales orders, packing slips, or free text) and incoming payments as current assets. Accounts payable manages supplier liabilities through manual or electronic vendor invoices, invoice matching, and approval workflows. Cost accounting classifies, allocates, and controls operational expenses across cost centers and legal entities."
+          ]
+        },
+        {
+          "title": "Budgeting, Cash, Fixed Assets, and Expenses",
+          "page": 339,
+          "points": [
+            "The Budgeting module divides into three stages: budget planning aligned with organizational policy, budget entry mapping lines to ledger accounts, and optional budget control validating transactions against available funds. Cash and bank management maintains bank accounts and instruments, imports bank statements for automatic reconciliation, and forecasts cash flows using AP and AR data.",
+            "Fixed assets manages purchase records, current valuations, and depreciation profiles for both tangible assets (buildings, vehicles, equipment) and intangible assets (copyrights, brands, goodwill). Expense management automates credit card imports, policy enforcement, travel reimbursements, and cross-legal-entity project expense entries."
+          ]
+        },
+        {
+          "title": "Regulatory, Leasing, Revenue, and Credit Modules",
+          "page": 340,
+          "points": [
+            "Regulatory features activate localized compliance rules based on a legal entity's primary address and deliver legislative updates as hotfixes (HF) or release Previews, such as India GST electronic invoicing. Asset leasing automates lease lifecycle accounting from recognition through monthly amortization to termination, while Credit and collection management governs credit limits, order posting rules, reminders, and interest.",
+            "Revenue recognition breaks multi-element orders into components to allocate fair revenue prices and defer recognition over contractual periods. Worked example: When a company sells a television with next-month installation and an annual maintenance contract, product revenue is recognized immediately, installation revenue next month upon completion, and maintenance revenue at one-twelfth each month for twelve months."
+          ]
+        },
+        {
+          "title": "Legal Entities and Number Sequences",
+          "page": 343,
+          "points": [
+            "Creating a legal entity—a registered legal structure that signs contracts and reports financials—is the first implementation phase. In Finance, companies are the only legal entity type, each tied to a permanent four-alphanumeric Company ID, primary-address localization, and unified Registration IDs (such as EIN, TIN, or EU VAT ID) by registration category.",
+            "Number sequences generate formatted unique identifiers for master and transaction records across scopes: Shared (for cross-company tables like products), Company (bound to dataAreaId), Legal entity (bound to a secondary legal entity field such as cross-entity Travel Expense), fiscal calendar period combinations, Operating unit type, and Operating unit. Continuous sequences recycle canceled numbers but cause performance overhead compared to noncontinuous sequences."
+          ]
+        },
+        {
+          "title": "Sales Tax Configuration and Reporting",
+          "page": 346,
+          "points": [
+            "Sales tax groups bundle tax codes assigned to parties (customers, vendors, or direct ledger accounts) based on geography and trade agreements. Item sales tax groups bundle tax codes attached to resources such as products or procurement categories. This same tax engine serves Finance, Supply Chain Management, and Commerce.",
+            "Sales tax calculates only when both a sales tax group and an item sales tax group are present, applying the tax codes shared by both groups. Sales tax reporting codes map amounts to regional report layouts for periodic settlement on the Settle and post sales tax page, posting balances to a bank or vendor account. Recall check: Which tax codes apply to a transaction? Answer: Only the sales tax codes included in both the sales tax group and the item sales tax group."
+          ]
+        },
+        {
+          "title": "Cost Accounting Concepts and Cost Control",
+          "page": 349,
+          "points": [
+            "Cost accounting is a managerial discipline that captures variable production step costs and fixed expenses to measure efficiency and highlight actual-versus-budget variances. By analyzing positive and negative trends across cost element hierarchies, managers identify root causes and take corrective action.",
+            "The Cost control workspace is a page where managers view published reports for selected fiscal calendar periods and customize personal column layouts. Access-level security lets users browse the cost object dimension hierarchy while restricting balance visibility to authorized executives. Selecting View details and then Cost entries lets managers drill down into individual allocations such as distributed rent."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Core Finance Modules",
+          "lines": [
+            "GL setup order: fiscal year, COA, dimensions, accounting structure, ledger.",
+            "AR tracks current-asset customer receivables; AP manages vendor invoice liabilities.",
+            "Budgeting spans planning, entry, and control; Cash reconciles statements and forecasts flow."
+          ]
+        },
+        {
+          "title": "Specialized Modules",
+          "lines": [
+            "Fixed assets track tangible/intangible valuations; Expense handles cross-entity travel.",
+            "Regulatory updates arrive as HF or Preview based on primary address localization.",
+            "Asset leasing automates lease entries; Revenue recognition allocates and defers multi-element sales."
+          ]
+        },
+        {
+          "title": "Entities and Sequences",
+          "lines": [
+            "Companies are the sole legal entity type; 4-character Company ID cannot change.",
+            "Registration IDs unify EIN, TIN, and EU VAT ID compliance.",
+            "Scopes: Shared, Company, Legal entity, Fiscal periods, Operating units; continuous hurts performance."
+          ]
+        },
+        {
+          "title": "Tax and Cost Accounting",
+          "lines": [
+            "Tax requires intersection of Sales tax group (party) and Item sales tax group (item).",
+            "Sales tax reporting codes summarize amounts for periodic Settle and post runs.",
+            "Cost control workspace tracks actual vs. budget variances with drill-down to Cost entries."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "table",
+          "headers": [
+            "Core Module",
+            "Setup and Processing Mechanism",
+            "Financial Accounting Role"
+          ],
+          "rows": [
+            [
+              "General Ledger",
+              "Configured first in order: fiscal year, chart of accounts and main accounts, dimensions and sets, accounting structures, then ledger with default currency and exchange rate",
+              "Registers all debit and credit entries governing every legal entity transaction"
+            ],
+            [
+              "Accounts Receivable",
+              "Generates sales order, packing slip, or free text invoices; accepts cash, checks, cards, bills of exchange, and electronic payments",
+              "Tracks customer invoices and incoming payments as balance-sheet current assets"
+            ],
+            [
+              "Accounts Payable",
+              "Enters vendor invoices manually or electronically; automates review via invoice matching, policies, and approval workflows",
+              "Tracks supplier liabilities, payment terms, cash discounts, and vendor settlements"
+            ],
+            [
+              "Cost Accounting",
+              "Uses allocation bases, cost accounting ledgers, cost entries, classification, and cost behavior across legal entities",
+              "Measures resource utilization and guides operational cost control across cost centers"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "recall",
+          "question": "How does Dynamics 365 Finance determine which sales tax codes apply to a transaction, and how are collected taxes reported and settled?",
+          "answer": "Sales tax groups attach tax codes to parties (customers, vendors, or direct ledger accounts) based on location and trade agreements, while Item sales tax groups attach tax codes to products or procurement categories. Tax calculates only when both groups are selected, applying solely the tax codes present in both—a configuration shared across Finance, Supply Chain Management, and Commerce. Sales tax reporting codes map amounts onto regional report layouts for periodic settlement on the Settle and post sales tax page, offsetting balances against a bank account or an open vendor invoice for the tax authority."
+        },
+        {
+          "cardIndex": 5,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Capture Production and Fixed Costs",
+              "detail": "Managerial cost accounting records variable costs across production steps alongside fixed expenses such as lease payments."
+            },
+            {
+              "label": "Highlight Budget Variances",
+              "detail": "Analysis compares actual costs against budgeted costs to alert managers to positive or negative operational trends."
+            },
+            {
+              "label": "Review Cost Control Workspace",
+              "detail": "Managers open the Cost control page, select a fiscal calendar period, customize personal report columns, and view published reports protected by access-level hierarchy security."
+            },
+            {
+              "label": "Drill Down to Cost Entries",
+              "detail": "Selecting a cost element node, clicking View details, and opening Cost entries reveals underlying calculations such as rent distributed to a cost center."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "overview": "This chapter explains General Ledger functionality in Dynamics 365 Finance. It covers chart of accounts and ledger rules, financial dimensions, period and year-end closing workflows, consolidations, and major journal types.",
+      "cards": [
+        {
+          "title": "Chart of Accounts, Ledgers, and Interunit Balancing",
+          "page": 357,
+          "points": [
+            "A chart of accounts (COA) is an organized index of all financial accounts in a company's general ledger, breaking transactions into structured subcategories. Every legal entity maintains exactly one ledger linked to one COA and one or more account structures, while multiple legal entities may share a single COA.",
+            "When an organization requires balance sheets per financial dimension—known as interunit accounting—administrators select a balancing financial dimension on the Ledger page. Every general ledger entry must then balance both in total and per value of that dimension; if it does not, Finance automatically creates balancing entries."
+          ]
+        },
+        {
+          "title": "Journal Setup, Approval, and Posting Layers",
+          "page": 358,
+          "points": [
+            "Finance distinguishes system-generated subledger journals (from AP and AR) from manual journals (such as recurring insurance or revenue redistributions). Before posting, manual journals pass through Changed, Reviewed, Approved, or Deleted states, and voucher number sequences must exist beforehand. A journal name cannot use both manual approval and workflow approval simultaneously.",
+            "Posting layers separate Current (default), Operations, and Tax reporting entries. The Detail level field chooses between Details (posting every line separately) and Summary (combining lines sharing date, voucher, account, dimension, and currency), though summarization never occurs on sales tax lines. Recall check: Can you enable both manual approval and workflow approval on the same journal name? Answer: No, only one approval mechanism can be used per journal name."
+          ]
+        },
+        {
+          "title": "Financial Dimensions and Dimension Sets",
+          "page": 360,
+          "points": [
+            "Financial dimensions add reporting segments to accounts in two types: Custom dimensions (shared across legal entities, user-maintained, supporting format masks such as CC-### where # is a digit and & is a letter) and Entity-backed dimensions (drawing values from system entities like Projects or Customers). Dimensions must be activated before inclusion in account structures and support translations plus legal entity overrides.",
+            "Although custom dimensions can mimic legal entities in non-finance scenarios, they cannot support sales tax functionality and may require report modifications. Financial dimension sets always include the main account, control report sort order, and can be paired as primary and secondary sets for multi-level transaction analysis."
+          ]
+        },
+        {
+          "title": "Periodic Close Preparation and Workspace",
+          "page": 362,
+          "points": [
+            "Period-end closing prepares the ledger for a new day, month, or year. Key preparatory tasks include settling invoices and payments, confirming all journals are posted, running foreign currency revaluation for GL, AP, and AR, reconciling subledgers, posting adjustments, and generating financial statements. As a best practice, set finished periods to On hold rather than Permanently closed, because permanently closed periods can never be reopened.",
+            "The Financial period close workspace (under General ledger Workspaces) coordinates closing tasks across legal entities, areas, and staff. After choosing a closing schedule, users see either all tasks or assigned tasks based on security roles, guided by summary tiles displaying past-due, due-today, dependency-blocked, and remaining tasks."
+          ]
+        },
+        {
+          "title": "Year-End Close, 1099 Reporting, and Consolidations",
+          "page": 364,
+          "points": [
+            "For US tax compliance, Finance tracks vendor payments across 1099-MISC, 1099-DIV, 1099-INT, 1099-S, and 1099-G forms using invoice line 1099 fields. Before year-end close, Closing period adjustments (closing sheets) let accountants transfer balances in regular or closing periods—never the Opening period—after temporarily opening the closing period.",
+            "Running year-end close always generates an Opening transaction (carrying balance sheet accounts forward and moving profit-and-loss totals to retained earnings) and optionally creates a Closing transaction to zero out P&L accounts. Financial consolidation combines subsidiary data online or from external databases into a dedicated consolidation company (not used for daily entries), while elimination rules remove intercompany transactions. Worked example: A parent company sells goods to its subsidiary; during consolidation, predefined elimination rules post an elimination journal removing that internal sale from group statements."
+          ]
+        },
+        {
+          "title": "Journaling Concepts and Major Journal Types",
+          "page": 367,
+          "points": [
+            "Journal names govern data entry and reporting by configuring workflow approval limits, default offset accounts, currencies, dimensions, and journal control restrictions on companies, account types, and segments. General journals always post to general ledger accounts (via posting groups for subledger accounts) and handle intercompany and cross-currency transactions.",
+            "Specialized journals accelerate daily accounting: Global General journal lets accountants post across multiple legal entities without switching companies; Budget, Fixed asset, Periodic, Process allocation, and Project expense journals handle targeted postings; Customer payment, Vendor payment, Invoice register, Invoice approval, Vendor invoice pool, Remittance, Check/Payment reversal, Deposit slip cancellation, Elimination, and Reporting currency adjustment journals address specific operational events."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "COA and Ledger Rules",
+          "lines": [
+            "COA indexes GL accounts; multiple legal entities can share one COA.",
+            "Balancing financial dimension enforces interunit accounting with auto-balancing entries.",
+            "Posting layers: Current, Operations, Tax; Summary posting excludes sales tax lines."
+          ]
+        },
+        {
+          "title": "Financial Dimensions",
+          "lines": [
+            "Custom dimensions (shared, format masks like CC-###) vs. Entity-backed dimensions.",
+            "Dimensions require activation before use and do not support sales tax functionality.",
+            "Dimension sets always include main account and support primary-secondary report pairs."
+          ]
+        },
+        {
+          "title": "Period and Year-End Close",
+          "lines": [
+            "Use On hold status after closing; avoid Permanently closed (cannot reopen).",
+            "Closing workspace tracks past-due, blocked, and remaining tasks by closing schedule.",
+            "Year-end close always creates Opening transaction; Closing transaction is optional."
+          ]
+        },
+        {
+          "title": "Consolidations and Journals",
+          "lines": [
+            "1099 tracks MISC, DIV, INT, S, and G vendor payments at year end.",
+            "Consolidation company merges subsidiaries; elimination rules strip intercompany transactions.",
+            "Global General journal posts across legal entities without switching companies."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "points",
+          "items": [
+            "Finance separates system-generated subledger journals (from AP and AR) from manual journals (such as recurring insurance or revenue redistributions), requiring voucher number sequences to be configured before journal creation.",
+            "Manual journal entries do not post immediately; they transition through Changed, Reviewed, Approved, or Deleted states before posting.",
+            "Journal approval is optional, and you cannot enable both the manual approval system and the workflow approval system on the same journal name.",
+            "Three posting layers segregate entries: Current (default accounting layer), Operations (transaction entry), and Tax (transactions affecting tax reporting).",
+            "Detail level controls line summarization: Details posts each account line separately, while Summary combines lines sharing date, voucher, account, dimension, and currency—except on sales tax transactions, which are never summarized."
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Dimension Concept",
+            "Configuration and Behavior",
+            "Key Rules and Reporting Use"
+          ],
+          "rows": [
+            [
+              "Custom Dimensions",
+              "User-defined, shared across legal entities, supporting format masks such as CC-### (# for digit, & for letter)",
+              "Creates segments for entities not built into Finance; cannot replace legal entities for sales tax and may need report modifications"
+            ],
+            [
+              "Entity-Backed Dimensions",
+              "Values populate automatically from system entities like Projects, Customers, or Stores (shared or company-specific)",
+              "Keeps reporting segments synchronized with existing operational master records"
+            ],
+            [
+              "Activation and Overrides",
+              "Values can be entered early, but Activate must be selected before adding a dimension to an account structure",
+              "Supports multilingual text translations and Legal entity overrides to suspend dimensions or restrict active dates and owners"
+            ],
+            [
+              "Financial Dimension Sets",
+              "Always includes the main account, alone or combined with other financial dimensions in a chosen sequence",
+              "Controls report sorting and pairs primary and secondary sets to drill into deeper balance detail"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Track Year-End 1099 Payments",
+              "detail": "Record US vendor amounts on invoice lines throughout the year to generate 1099-MISC, 1099-DIV, 1099-INT, 1099-S, and 1099-G statements."
+            },
+            {
+              "label": "Post Closing Period Adjustments",
+              "detail": "Temporarily open the closing period to transfer balances via closing sheets in regular or closing periods—never the Opening period—then return the period to On hold."
+            },
+            {
+              "label": "Run Year-End Close",
+              "detail": "Generates a mandatory Opening transaction (transferring balance sheet balances and P&L net to retained earnings) and an optional Closing transaction zeroing P&L accounts."
+            },
+            {
+              "label": "Consolidate and Eliminate",
+              "detail": "Merge subsidiary data online or from external databases into a consolidation company (not used for daily entries). Worked example: Predefined elimination rules remove an internal sale from a parent company to its subsidiary during group reporting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "overview": "This chapter details Accounts Payable and Accounts Receivable processes in Dynamics 365 Finance. It covers vendor invoicing, three-way matching, payments, customer billing, credit and collections, revenue recognition, and subscription billing.",
+      "cards": [
+        {
+          "title": "Core Accounts Payable: Vendors, Invoices, and POs",
+          "page": 375,
+          "points": [
+            "Accounts payable tracks short-term liabilities owed to suppliers. Entering complete vendor base data on the Vendors page supplies accurate defaults for invoices, payments, and reports. The AP lifecycle progresses from purchase requisitions, purchase agreements, and purchase orders to invoice entry, vendor payment generation, and settlement.",
+            "Purchase orders toggle between Header view (single-entry vendor details) and Lines view (item lines), supported by preparation and receipt follow-up workspaces while warehouse teams handle physical receipt pages. Vendor invoices—either PO-linked or standalone for recurring bills like utilities—are entered manually or electronically via the invoice register plus approval journal, vendor invoice journal, invoice pool, or open and pending invoice pages."
+          ]
+        },
+        {
+          "title": "Two-Way and Three-Way Matching Policies",
+          "page": 378,
+          "points": [
+            "Invoice matching prevents improper payments by validating supplier bills against agreed tolerances. Two-way matching compares invoice net unit prices and price totals against purchase order lines, while three-way matching additionally confirms that invoiced quantities match received quantities on product receipts. Organizations can set a legal-entity default (such as two-way) and override it to stricter three-way matching per item-vendor pair or purchase order line.",
+            "Worked example: Under a 2% unit price tolerance and 10% total tolerance, a wireless mouse ordered at 40.00 but invoiced at 41.00 before posting the product receipt fails both quantity matching and net unit price matching (a 2.5% variance). If discrepancy approval is mandatory, an authorized user must enable Approve posting with matching discrepancies before posting."
+          ]
+        },
+        {
+          "title": "Vendor Payments, Prepayments, and Settlements",
+          "page": 380,
+          "points": [
+            "Managed under Accounts payable Payment journals, vendor payments can be created manually, as prepayments, or via payment proposals. Payment proposals filter eligible invoices over a chosen date range using three options: Cash discount (capturing unexpired discounts), Per due date (selecting invoices due in range), or Due date and cash discount combined.",
+            "Vendor prepayments use two approaches: prepayment invoicing (linked directly to a purchase order for close tracking) or prepayment journal vouchers (unlinked journal entries later marked for PO settlement). Settlement applies payments to invoices; when AP parameters permit, partial payments made within the discount window earn proportional cash discounts until the remaining balance settles to zero."
+          ]
+        },
+        {
+          "title": "Core Accounts Receivable and Customer Invoices",
+          "page": 384,
+          "points": [
+            "Accounts receivable tracks customer obligations as balance-sheet assets, accepting payments via cash, checks, cards, bills of exchange, and electronic transfers, including centralized payments across multiple legal entities. Project management and sales order processes feed into the AR collection cycle from customer prepayments and invoicing through payment settlement and overdue collections.",
+            "Finance provides three customer invoice types: Sales order invoices referencing item numbers, Free text invoices unrelated to sales orders (using ledger accounts, descriptions, and tax details without item numbers), and Pro forma invoices printed as unposted estimates. On free text invoices, Distribute amounts edits accounting distributions while View distributions is read-only. Recall check: Can you enter an inventory item number on a free text invoice? Answer: No, free text invoices use ledger accounts and free-text descriptions rather than item numbers."
+          ]
+        },
+        {
+          "title": "Credit Management and Collections Processes",
+          "page": 386,
+          "points": [
+            "Credit management protects cash flow by setting permanent or temporary credit limits, recording insurance and guarantees, grouping related customers under one shared credit limit, and assigning risk scores that auto-generate limits. Configurable blocking rules place risky or overdue sales orders on hold during posting until reviewed and released through approval workflows.",
+            "Collections management centralizes overdue account activity on the Collections page. Teams rely on point-in-time customer aging snapshots, organized customer pools assigned to individual collection agents, and list pages for cases and activities. From one screen, agents can waive, reinstate, or reverse interest and fees, record write-offs, and process nonsufficient funds (NSF) payments in a single step."
+          ]
+        },
+        {
+          "title": "Revenue Recognition and Subscription Billing",
+          "page": 387,
+          "points": [
+            "Revenue recognition splits multi-element product, service, and subscription sales into lines recognized over defined schedules. Revenue prices defined on released products may differ from sale prices and are previewed upon sales order confirmation; deferred amounts post to a designated general ledger account and are released periodically through a manually verified Revenue journal.",
+            "Enabled in Feature management, Subscription billing streamlines recurring revenue via three independent or combined modules: Recurring contract billing (pricing, renewals, consolidated invoicing), Revenue and expense deferrals (real-time monthly recurring revenue tracking), and Multi-element revenue allocation (compliance across bundled items). Subscription billing and revenue recognition cannot operate simultaneously; revenue recognition must be disabled first."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "AP and Matching Policies",
+          "lines": [
+            "AP records short-term supplier liabilities from POs through invoice entry and approval.",
+            "Two-way matches invoice to PO prices; Three-way adds product receipt quantity matching.",
+            "Stricter matching overrides apply per item-vendor or PO line; discrepancies need approval."
+          ]
+        },
+        {
+          "title": "Payments and Settlements",
+          "lines": [
+            "Payment proposals select invoices by Cash discount, Per due date, or Both.",
+            "Prepayment invoicing tracks against a PO; prepayment journal vouchers do not.",
+            "Settlement applies payments to invoices, supporting partial payments with cash discounts."
+          ]
+        },
+        {
+          "title": "AR and Customer Invoices",
+          "lines": [
+            "AR tracks customer assets and supports centralized payments across legal entities.",
+            "Three invoice types: Sales order (with items), Free text (no items), Pro forma (estimate).",
+            "Distribute amounts edits free text distributions; View distributions is read-only."
+          ]
+        },
+        {
+          "title": "Credit, Collections, Revenue",
+          "lines": [
+            "Credit management uses risk scores, shared credit groups, blocking rules, and release workflows.",
+            "Collections page uses aging snapshots, pools, and one-step write-offs, waivers, and NSF.",
+            "Revenue recognition (Revenue journal) and Subscription billing (3 modules) are mutually exclusive."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Maintain Vendor Master Data",
+              "detail": "Record comprehensive supplier details on the Vendors page so defaults populate invoices, payments, and reports for short-term AP liabilities."
+            },
+            {
+              "label": "Create Requisitions and POs",
+              "detail": "Progress from purchase requisitions and agreements to purchase orders edited via Header view and Lines view, tracked in preparation and receipt follow-up workspaces while warehouses post physical receipts."
+            },
+            {
+              "label": "Enter and Approve Invoices",
+              "detail": "Capture PO-linked or standalone ongoing utility bills manually or electronically using the invoice register plus approval journal, vendor invoice journal, invoice pool, or open and pending invoice pages."
+            },
+            {
+              "label": "Pay and Settle Vendors",
+              "detail": "Generate supplier payments in the Vendor payments workspace and settle posted invoices against outgoing disbursements."
+            }
+          ]
+        },
+        {
+          "cardIndex": 1,
+          "kind": "table",
+          "headers": [
+            "Policy Aspect",
+            "Two-Way Matching",
+            "Three-Way Matching"
+          ],
+          "rows": [
+            [
+              "Documents Compared",
+              "Supplier invoice matched against purchase order lines only",
+              "Supplier invoice matched against both purchase order lines and product receipts"
+            ],
+            [
+              "Price Tolerance Checks",
+              "Verifies net unit price and price totals against configured tolerance percentages or amounts",
+              "Verifies net unit price and price totals against the same configured tolerance rules"
+            ],
+            [
+              "Quantity Verification",
+              "Product receipt quantity match column stays blank",
+              "Confirms invoiced quantity matches received quantity on the posted product receipt"
+            ],
+            [
+              "Override Hierarchy and Example",
+              "Set as legal entity default (e.g., 2% unit price and 10% total tolerance)",
+              "Overridden per item-vendor or PO line; e.g., a 40.00 PO mouse invoiced at 41.00 (2.5% over) without a receipt fails both price and quantity matching, needing Approve posting with matching discrepancies if approval is enforced"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 5,
+          "kind": "recall",
+          "question": "How do Revenue recognition and Subscription billing differ in Dynamics 365 Finance, and can both features be used together?",
+          "answer": "Revenue recognition splits multi-element product, service, and subscription sales into scheduled lines, calculating a revenue price that may differ from sale price (previewed on sales order confirmation), deferring amounts to a designated general ledger account, and releasing earned revenue periodically via a manually verified Revenue journal. Enabled in Feature management, Subscription billing manages complex recurring revenue through three independent or combined modules: Recurring contract billing, Revenue and expense deferrals, and Multi-element revenue allocation. They cannot run simultaneously; revenue recognition must be disabled before enabling subscription billing."
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "overview": "This chapter explores Cash and Bank Management, Expense Management, Fixed Asset Management, and Budgeting in Dynamics 365 Finance. It emphasizes bank controls, travel policies, asset depreciation structures, and budget enforcement.",
+      "cards": [
+        {
+          "title": "Cash and Bank Management Processes",
+          "page": 394,
+          "points": [
+            "Cash and bank management links closely with AP and AR to maintain bank accounts and financial instruments—deposit slips, checks, bills of exchange, and promissory notes. Its four core processes are depositing bank funds, reconciling bank accounts, transferring bank funds, and managing non-transferable letters of guarantee (tracking bank guarantor obligations, balances, and expiration dates).",
+            "Strict controls protect bank accuracy: a deposit slip payment cannot be canceled after it has been reconciled on a bank statement, and a bank statement cannot be reconciled while any listed check or deposit slip holds Pending cancellation status. Single-company and cross-company settlements handle invoices, payments, credit memos, fees, cash discounts, realized and unrealized currency revaluations, penny differences, and overpayments or underpayments."
+          ]
+        },
+        {
+          "title": "Expense Management, Per Diems, and Policies",
+          "page": 396,
+          "points": [
+            "Expense management automates credit card imports, expense policies, and travel reimbursements. Enabling Expense reports reimagined in Feature management streamlines form visibility (required, optional, or hidden fields), delegate tracking, header-level receipt matching, expanded read-only grids, and inline policy guidance that reduces submission downtime.",
+            "Pre-deployment planning aligns rules with organizational hierarchy, tax laws, payment methods (cash, corporate card, or reimbursable personal card), and per diems covering meals and lodging—configuring first/last day minimums, complimentary meal reductions, rounding, and location tiers. Recall check: Can an expense category be shared between Expense and Production? Answer: No, categories can be shared between Project and Expense or Project and Production, but never between Expense and Production."
+          ]
+        },
+        {
+          "title": "Fixed Assets Versus Current Assets and Lifecycle",
+          "page": 401,
+          "points": [
+            "Balance sheet classification depends on the purpose of ownership rather than physical traits. Current assets (cash, receivables, prepaid expenses, inventory) deplete within one year or business cycle, whereas fixed assets (buildings, machinery, vehicles, computers, intangible copyrights) support multi-year operations without resale intent. Worked example: At an automobile dealership, vehicles held for sale are current inventory assets, whereas a manager's company car is a fixed asset.",
+            "Fixed assets are capitalized upon acquisition and expensed over their useful life through depreciation—such as straight-line depreciation dividing acquisition cost by expected service life under local legislation. Net book values should be reviewed at least annually for extraordinary market write-downs or write-ups (where allowed); upon sale or scrap disposal, acquisition cost and accumulated depreciation reverse and the resulting gain or loss posts to profit and loss."
+          ]
+        },
+        {
+          "title": "Fixed Asset Configuration Architecture",
+          "page": 404,
+          "points": [
+            "Four interrelated entities structure fixed asset accounting in Finance. Administrators first configure Depreciation profiles, which specify the depreciation calculation method, the calendar or fiscal depreciation year, and posting frequency.",
+            "Next, Fixed asset groups categorize assets and supply default attributes, while Books assigned to those groups track each asset's financial value over time using the linked depreciation profiles. Finally, Posting profiles—defined at the book, book-and-group, or individual asset book level—map acquisition, depreciation, and disposal entries to default General Ledger accounts."
+          ]
+        },
+        {
+          "title": "Budget Planning, Integrated Tools, and Methodologies",
+          "page": 405,
+          "points": [
+            "Before configuring basic budgeting, teams compile target financial dimensions and main accounts, currency exchange rates, budget codes, approval workflows, budget models, budget cycles, allocations, recurring amounts, and cash flow forecast models. Finance also integrates ledger budgets with specialized tools: Workforce budgets, Fixed assets budgets, Project budgets, Inventory budgets, and historical Demand forecasting.",
+            "Organizations define budgets using two primary methodologies. Zero-based budgeting requires justifying every expense from scratch based on needs and benefits, encouraging cost-effective operations and exposing inflated budgets. Historical (incremental) budgeting adds adjustments onto prior budgets or actuals, delivering gradual change, operational consistency, and simpler administration."
+          ]
+        },
+        {
+          "title": "Basic Budgeting Entries and Budget Control",
+          "page": 407,
+          "points": [
+            "Budget register entries are created four ways: manual entry, Open in Excel templates, bulk import via the Budget Account Entries data entity (with Set based processing enabled), or the Generate budget register entry periodic job from budget planning. Budget control verifies funds before spending based on five configuration factors: financial dimensions, time frame, source documents, funds-available formulas (optionally including purchase requisition pre-encumbrances and PO encumbrances), warning thresholds (such as 80% usage), and override permissions.",
+            "Worked example: When a purchasing agent adds a fourth line to a purchase order that exceeds a dimension's budget without override rights, the agent saves the PO in Draft state and notifies the budget manager. The authorized manager confirms the order and later executes a budget transfer to cover the overage."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Cash and Bank Controls",
+          "lines": [
+            "Four processes: deposit funds, reconcile accounts, transfer funds, letters of guarantee.",
+            "Cannot cancel reconciled deposit slips or reconcile statements with Pending cancellation items.",
+            "Settlements handle cash discounts, FX revaluations, penny differences, and over/underpayments."
+          ]
+        },
+        {
+          "title": "Expense Management",
+          "lines": [
+            "Expense reports reimagined simplifies fields, receipt matching, delegate views, and alerts.",
+            "Per diems configure first/last day minimums, free-meal deductions, rounding, and locations.",
+            "Categories share across Project-Expense or Project-Production, never Expense-Production."
+          ]
+        },
+        {
+          "title": "Fixed Asset Management",
+          "lines": [
+            "Classification follows ownership purpose (dealer cars for sale = inventory; company car = fixed).",
+            "Capitalized assets depreciate over useful life, face annual value reviews, and reverse on disposal.",
+            "Setup links Depreciation profiles -> Books & Asset groups -> Posting profiles -> GL."
+          ]
+        },
+        {
+          "title": "Budgeting and Control",
+          "lines": [
+            "Integrates Workforce, Fixed assets, Project, Inventory budgets, and Demand forecasting.",
+            "Zero-based justifies from scratch to catch inflation; Historical builds gradually on prior base.",
+            "Budget control tracks dimensions, periods, encumbrances, thresholds, and manager overrides."
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "points",
+          "items": [
+            "Cash and bank management links closely with AP and AR to maintain legal entity bank accounts and four financial instruments: deposit slips, checks, bills of exchange, and promissory notes.",
+            "Four core processes govern daily bank operations: depositing bank funds, reconciling bank accounts against statements, transferring bank funds, and managing non-transferable letters of guarantee (tracking obligations, balances, and expirations).",
+            "Two strict integrity controls apply: reconciled deposit slip payments cannot be canceled, and bank statements cannot be reconciled while any listed check or deposit slip holds Pending cancellation status.",
+            "Single-company and cross-company settlements apply payments across invoices, credit memos, and fees while handling cash discounts, realized and unrealized foreign currency revaluations, penny differences, and overpayments or underpayments."
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Configure Depreciation Profiles",
+              "detail": "Set up first to define the depreciation calculation method, calendar or fiscal depreciation year, and posting frequency."
+            },
+            {
+              "label": "Create Fixed Asset Groups",
+              "detail": "Group similar assets together to apply consistent default attributes across every assigned fixed asset."
+            },
+            {
+              "label": "Assign Books to Groups",
+              "detail": "Link books to fixed asset groups so each book tracks an asset's financial value over time using its assigned depreciation profile."
+            },
+            {
+              "label": "Define Posting Profiles",
+              "detail": "Configure by book, book-and-group combination, or individual asset book to map acquisitions, depreciation, and disposals to General Ledger accounts."
+            }
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "table",
+          "headers": [
+            "Budgeting Component",
+            "Key Inputs or Integrated Scope",
+            "Planning Purpose and Advantages"
+          ],
+          "rows": [
+            [
+              "Basic Budgeting Setup",
+              "Financial dimensions, main accounts, exchange rates, budget codes, workflows, budget models, cycles, allocations, recurring amounts, and cash flow forecast models",
+              "Establishes the foundational structure before creating budget entries or enabling control"
+            ],
+            [
+              "Integrated Budgeting Tools",
+              "Workforce budgets, Fixed assets budgets, Project budgets, Inventory budgets, and historical Demand forecasting",
+              "Connects operational plans directly into general ledger budgets"
+            ],
+            [
+              "Zero-Based Budgeting",
+              "Reverses incremental habits by justifying every expense from scratch based on needs and benefits",
+              "Allocates resources efficiently, drives cost-effective improvements, and detects inflated budgets"
+            ],
+            [
+              "Historical (Incremental) Budgeting",
+              "Uses prior-period budgets or actual performance as a base and adds incremental changes",
+              "Provides gradual budget stability, consistent departmental operations, and simpler administration"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

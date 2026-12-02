@@ -1,0 +1,836 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "overview": "Chapter 1 introduces Microsoft Power BI as an integrated business intelligence suite that transforms disparate data into interactive insights. It outlines core architectural building blocks, basic dashboard creation, role-based workflows, and essential Power BI service capabilities.",
+      "cards": [
+        {
+          "title": "Power BI Purpose and Core Components",
+          "page": 4,
+          "points": [
+            "Power BI combines software services, apps, and connectors to convert unrelated data from spreadsheets, cloud platforms, and hybrid warehouses into coherent visual insights. Users can clean, model, and visualize records without modifying the original source files.",
+            "The platform comprises three main elements: Power BI Desktop, a Windows application for authoring reports; Power BI service, an online SaaS environment for publishing and collaborating; and Power BI Mobile apps for viewing and interacting with insights on phones and tablets."
+          ]
+        },
+        {
+          "title": "Capacities, Workspaces, and Apps",
+          "page": 5,
+          "points": [
+            "Capacities represent the computing resources that host and deliver Power BI content. Shared capacities divide resources across multiple Microsoft customers and serve as the default for new workspaces, whereas dedicated capacities require a subscription and reserve resources exclusively for one customer.",
+            "Workspaces act as containers for datasets, reports, dashboards, and dataflows. My workspace supports individual work, while collaborative workspaces let team members typically holding Pro licenses co-author content and publish interactive, non-editable apps for broader audiences who may not need Pro licenses."
+          ]
+        },
+        {
+          "title": "Datasets, Reports, Dashboards, and Template Apps",
+          "page": 6,
+          "points": [
+            "Datasets gather imported or connected data, and standardized shared datasets establish a single source of truth across an organization. Reports contain one or more visualization pages built from a single underlying dataset, opening in Reading view by default and switching to Editing view for permitted editors.",
+            "Dashboards offer a single canvas of pinned tiles sourced from one or multiple reports or Q&A to monitor vital metrics at a glance. Template apps allow Power BI partners to publish ready-made content packages with minimal coding so customers can connect their own accounts.",
+            "Recall check: Why would a manager rely on a dashboard rather than a report? Answer: A dashboard consolidates key tiles from multiple reports and data sources onto one single-page canvas for quick monitoring, whereas a report spans multiple pages tied to only one dataset."
+          ]
+        },
+        {
+          "title": "Desktop Views and Data Preparation",
+          "page": 8,
+          "points": [
+            "Data arriving from multiple systems, such as CRM tables and IoT device logs, rarely shares a uniform format. Power BI Desktop provides three views to organize solutions: Report view for building visuals, Data view for inspecting model tables and adding measures or columns, and Model view for managing relationships graphically.",
+            "Built directly into Desktop, Power Query Editor cleans and shapes non-columnar inputs such as spreadsheets with multi-column headers. Users open it via Edit in the Navigator window or Transform Data on the Home ribbon to remove or duplicate columns, replace values, and correct data types."
+          ]
+        },
+        {
+          "title": "Building and Sharing a Basic Dashboard",
+          "page": 11,
+          "points": [
+            "Creating a basic dashboard follows four steps: prepare flat tabular data with headers and no total rows, build a report with interactive visuals such as charts, maps, or embedded Power Apps, pin selected visuals to a dashboard, and share a link with colleagues.",
+            "Worked example: A sales analyst verifies an Excel sheet has Product, Date, Units Sold, and Manufacturing Price columns with accurate data types, uploads it to My workspace, adds bar charts and regional maps, pins the Profit by Date visual to a dashboard, and shares it so colleagues can interact without saving edits."
+          ]
+        },
+        {
+          "title": "Role Workflows, Tiles, and Service Features",
+          "page": 21,
+          "points": [
+            "Power BI usage varies by role, yet the common workflow starts in Desktop to ingest data and design reports, publishes to the service to assemble dashboards and apps, and delivers views to mobile devices. Dashboard tiles hold individual visuals that creators can resize and rearrange, whereas consumers can only interact with them.",
+            "Within the service, users can import built-in sample bundles from the Learning Center into My workspace, explore template apps where clicking one visual cross-filters the rest, and keep data current using on-demand or scheduled refreshes of at least up to eight times daily."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Three Core Parts",
+          "lines": [
+            "Desktop: Windows report authoring and modeling",
+            "Service: Cloud publishing, dashboards, and apps",
+            "Mobile: On-the-go viewing and interaction"
+          ]
+        },
+        {
+          "title": "Key Building Blocks",
+          "lines": [
+            "Capacities: Shared default vs dedicated subscription",
+            "Workspaces: Personal My workspace vs team collaboration",
+            "Reports: Multi-page visuals from one dataset",
+            "Dashboards: Single canvas of tiles from many reports"
+          ]
+        },
+        {
+          "title": "Desktop and Prep",
+          "lines": [
+            "Three views: Report, Data, and Model",
+            "Power Query cleans non-columnar headers and types",
+            "Prepare flat tables with headers and no totals"
+          ]
+        },
+        {
+          "title": "Workflow and Service",
+          "lines": [
+            "Flow: Desktop report to service dashboard to mobile",
+            "Reading view consumes; Editing view modifies reports",
+            "Apps bundle content cleanly for target audiences",
+            "Schedule at least eight daily dataset refreshes"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "table",
+          "headers": [
+            "Component",
+            "Key Distinction",
+            "Licensing and Use"
+          ],
+          "rows": [
+            [
+              "Shared Capacity",
+              "Hosting resources split across multiple Microsoft customers",
+              "Default capacity for new workspaces without a dedicated subscription"
+            ],
+            [
+              "Dedicated Capacity",
+              "Hosting resources reserved exclusively for one customer",
+              "Requires a subscription to host and deliver dedicated Power BI content"
+            ],
+            [
+              "My Workspace",
+              "Personal container for datasets, reports, dashboards, and dataflows",
+              "Accessible only to you for individual work and direct report or dashboard sharing"
+            ],
+            [
+              "Collaborative Workspace",
+              "Team container for shared datasets, reports, dashboards, and dataflows",
+              "Members typically need Pro licenses; serves as the staging area for creating and managing apps"
+            ],
+            [
+              "Power BI App",
+              "Bundled collection of dashboards and reports for broad delivery",
+              "Interactive for consumers without edit rights; app consumers do not necessarily need Pro licenses"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "points",
+          "items": [
+            "Disparate systems such as CRM databases and IoT logs often deliver unevenly structured data that requires cleaning in Power BI Desktop before visualization.",
+            "Report view creates and arranges interactive visualizations that you can share with others.",
+            "Data view displays tables in data model format so you can add measures, create columns, and manage relationships.",
+            "Model view provides a graphical diagram of table relationships for easy management and modification.",
+            "Power Query Editor launches via Edit in Navigator or Transform Data on the Home ribbon to reshape non-columnar inputs like multi-column Excel headers by removing or duplicating columns, replacing values, and changing data types."
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Prepare Flat Data",
+              "detail": "Ensure sources such as Excel use flat tables with a header row, no total rows, and accurate column types like Product, Date, Units Sold, and Manufacturing Price."
+            },
+            {
+              "label": "Upload and Build Report",
+              "detail": "Upload the dataset to My workspace and design visuals such as bar charts, regional maps, or embedded Power Apps in Editing view."
+            },
+            {
+              "label": "Pin Visuals to Dashboard",
+              "detail": "Click the Pin icon on selected report visuals such as Profit by Date to place them on a single-page dashboard."
+            },
+            {
+              "label": "Share Dashboard Link",
+              "detail": "Share the dashboard and underlying report with Power BI colleagues so they can interact with the data without saving changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "overview": "Chapter 2 explains how to install and navigate Power BI Desktop, connect to local, database, and cloud data sources, and bring Excel files into the service. It also introduces Power Query Editor for transforming, combining, and cleaning raw tables.",
+      "cards": [
+        {
+          "title": "Desktop Setup and Report View Interface",
+          "page": 36,
+          "points": [
+            "Power BI Desktop is a free PC application downloaded from the web or Microsoft Store, paired with a Power BI service account registered at app.powerbi.com for publishing and sharing finished analytics.",
+            "Report authoring takes place in Report view across five areas: the Ribbon for common commands, the canvas where visuals are arranged alongside left-hand view icons, the bottom Pages tab for switching sheets, the Visualizations pane for chart types and filters, and the Fields pane listing tables and columns. Side panes collapse for extra workspace."
+          ]
+        },
+        {
+          "title": "Creating Visuals, Publishing, and Pinning",
+          "page": 38,
+          "points": [
+            "Dragging a field from the Fields pane onto the report canvas immediately generates a visualization. For example, dropping a Country field triggers an automatic map visual because Power BI Desktop recognizes geolocation attributes.",
+            "Selecting Publish on the Home ribbon uploads the report to the Power BI service after sign-in. Once opened online, clicking the Pin icon at the top of a visual attaches it to an existing or newly created dashboard."
+          ]
+        },
+        {
+          "title": "Connecting to Data Sources and Navigator",
+          "page": 40,
+          "points": [
+            "Choosing Get Data on the Home tab establishes connections to on-premises databases, Excel workbooks, roughly sixty cloud connectors such as GitHub and Marketo, generic formats including XML, CSV, text, and ODBC, and tabular web pages accessed by URL.",
+            "After authenticating, the Navigator window lists available tables and previews their contents. Users check desired tables and click Load for direct import, or select Transform Data to filter and clean records before bringing them into the model."
+          ]
+        },
+        {
+          "title": "Bringing Excel Data into Power BI Service",
+          "page": 43,
+          "points": [
+            "In the Power BI service, selecting Get Data, Files, and Local File connects to spreadsheets on a computer, though saving workbooks in OneDrive or SharePoint Team Sites is preferable. Power BI can also import advanced Excel models built with Power Query, Power Pivot, or Power View.",
+            "Recall check: What is the difference between Import and Upload for a local Excel file in the service? Answer: Import creates a Power BI dataset from the workbook data for reports and dashboards, whereas Upload brings the file in to interact with as in Excel Online."
+          ]
+        },
+        {
+          "title": "Shaping and Combining in Power Query Editor",
+          "page": 46,
+          "points": [
+            "Power Query Editor contains four areas: the Ribbon, the left Queries list, the center data preview, and the right Query Settings pane logging Applied Steps. Right-clicking columns supports removing or duplicating fields, replacing values, splitting text by delimiters, and changing types before saving with Close and Apply.",
+            "Connecting to a folder ingests multiple Excel or CSV files together, Append Queries stacks tables, and Add Custom Column writes M expressions. Filtering inside Power Query excludes data before loading, whereas filters applied in Data or Report view only alter what visuals display."
+          ]
+        },
+        {
+          "title": "Cleaning Multi-Header Tables",
+          "page": 50,
+          "points": [
+            "Power BI modeling and visualization tools perform best on clean columnar structures, whereas human-oriented spreadsheets frequently use multi-column headers that complicate automated queries.",
+            "Worked example: Given an Excel sheet where city headers span product categories over yearly rows, an analyst opens Power Query Editor, applies Transpose to swap rows and columns, uses Fill to replace nulls, promotes rows to headers, and runs Unpivot Columns. Clicking the X in Applied Steps undoes any unwanted step."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Desktop Interface",
+          "lines": [
+            "Five areas: Ribbon, Canvas, Pages, Visualizations, Fields",
+            "Collapse side panes to expand canvas space",
+            "Drag geolocation fields to auto-create maps",
+            "Publish from Home ribbon, then pin online"
+          ]
+        },
+        {
+          "title": "Getting Data",
+          "lines": [
+            "Get Data connects files, databases, URLs, cloud apps",
+            "Navigator previews tables before Load or Transform",
+            "Excel Import creates datasets; Upload mimics Excel Online",
+            "Store Excel in OneDrive or SharePoint when possible"
+          ]
+        },
+        {
+          "title": "Power Query Tools",
+          "lines": [
+            "Four zones: Ribbon, Queries, Data grid, Applied Steps",
+            "Query filters cut loaded rows; visual filters hide only",
+            "Use Folder source and Append Queries to combine",
+            "Write custom M logic via Add Custom Column"
+          ]
+        },
+        {
+          "title": "Cleaning Columns",
+          "lines": [
+            "Reshape multi-header sheets into flat columnar tables",
+            "Use Transpose, Fill, Promote Headers, and Unpivot",
+            "Undo via X icon; save with Close and Apply"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "points",
+          "items": [
+            "Setup: Download free Power BI Desktop from the web or Microsoft Store and sign up for a Power BI service account at app.powerbi.com to publish and share reports.",
+            "Ribbon: Holds common commands for connecting data, creating visuals, and publishing.",
+            "Report view canvas: Central workspace for building and arranging visuals, paired with left-column icons to switch among Report, Data, and Model views.",
+            "Pages tab: Bottom strip used to select existing report pages or add new pages.",
+            "Visualizations and Fields panes: Right-side panels for selecting chart types, customizing axes or colors, applying filters, and dragging fields; collapse either pane with its arrow for extra canvas space."
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "recall",
+          "question": "In the Power BI service, how do you connect a local Excel workbook, how does Import differ from Upload, where is it better to store Excel files, and which advanced Excel BI assets can Power BI import?",
+          "answer": "Go to Get Data, Files, and Local File, although saving workbooks on OneDrive or SharePoint Team Sites is preferable. Import connects to the workbook data to build a Power BI dataset for reports and dashboards, whereas Upload brings the Excel file in so you interact with it like Excel Online. Power BI also imports advanced Excel work built with Power Query, Power Pivot, and Power View."
+        },
+        {
+          "cardIndex": 5,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Spot Non-Columnar Layout",
+              "detail": "Identify spreadsheets formatted for human eyes, such as city headers spanning product categories over yearly rows, which hinder Power BI modeling."
+            },
+            {
+              "label": "Transpose Rows and Columns",
+              "detail": "Open Power Query Editor and choose Transpose to swap rows into columns for structured alignment."
+            },
+            {
+              "label": "Fill and Promote Headers",
+              "detail": "Apply Fill to replace empty null cells and promote the descriptive row into column headers."
+            },
+            {
+              "label": "Unpivot Columns",
+              "detail": "Run Unpivot Columns to convert wide matrix columns into clean flat columns ready for analysis."
+            },
+            {
+              "label": "Undo Mistakes Safely",
+              "detail": "Check the Applied Steps list and click the X beside any step to undo transformations that did not work as intended."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "overview": "Chapter 3 explains how to ingest data from files, relational databases, NoSQL stores, online services, and Analysis Services, while optimizing queries, resolving import errors, shaping tables, profiling quality, and editing M code.",
+      "cards": [
+        {
+          "title": "Flat Files and Source Path Management",
+          "page": 58,
+          "points": [
+            "Flat files such as CSV, delimited TXT, and fixed-width files hold a single non-hierarchical table alongside Excel workbooks. Local imports create static snapshots, whereas OneDrive for Business, OneDrive Personal, and SharePoint Team Sites automatically keep datasets, reports, and dashboards synchronized when files change.",
+            "When a source file moves, update its path via Data source settings, Query settings, or the Advanced Editor. Always reconnect to a file with the same column structure, because deleted or renamed columns break the reporting model."
+          ]
+        },
+        {
+          "title": "Relational Databases, SQL, and Dynamic Parameters",
+          "page": 63,
+          "points": [
+            "SQL Server connections support Windows, Database, and Microsoft account authentication, plus custom SQL under Advanced options. Specify exact columns without wildcard asterisks, filter rows with WHERE, and prefer database views over embedded SQL to preserve query folding.",
+            "Dynamic reports use parameters to filter a single reusable report. Pass single values by inserting an ampersand before the parameter name in Advanced Editor, or handle multiple values by connecting an Excel list, converting the base query into a function, disabling its load, and invoking that custom function per row."
+          ]
+        },
+        {
+          "title": "NoSQL Databases and Online Services",
+          "page": 78,
+          "points": [
+            "NoSQL repositories like Azure Cosmos DB store flexible, nested JSON documents instead of tables. After connecting with the account endpoint URL and read-only primary key, Power BI displays Record items; clicking the Expander icon in Power Query normalizes fields into relational rows and columns.",
+            "Online Services connect applications such as SharePoint, Dynamics 365, and Google Analytics. When connecting to a SharePoint Online List, enter only the site root URL rather than the full list path, authenticate with a Microsoft account, and pick the target list in Navigator."
+          ]
+        },
+        {
+          "title": "Storage Modes and Azure Analysis Services",
+          "page": 82,
+          "points": [
+            "Model view Properties provide three storage modes: Import caches a local copy enabling full service features, DirectQuery queries the underlying source live to meet strict security rules or massive data sizes with current results, and Dual combines both per table so Power BI selects the fastest retrieval path.",
+            "Azure Analysis Services offers PaaS tabular semantic models with prebuilt calculations queried through DAX or MDX rather than T-SQL. Choosing Connect live leaves data and DAX measures in Analysis Services so reports update immediately upon service refresh."
+          ]
+        },
+        {
+          "title": "Performance Optimization and Import Errors",
+          "page": 85,
+          "points": [
+            "Query Folding pushes Power Query transformations back to the source as native SQL, verifiable via View Native Query, though index columns, data type changes, and cross-source merges break it. Use Performance Analyzer, Query Diagnostics, source-side processing, and separated date-time columns to boost speed and compression.",
+            "Common import errors have direct remedies: resolve Query timeout expired by pulling smaller chunks and merging in Power Query, fix unformatted Excel table errors with Ctrl+T, repair missing file errors via the Source gear icon, and cast SQL data types to eliminate blank columns."
+          ]
+        },
+        {
+          "title": "Shaping, Simplifying, and Typing Data",
+          "page": 101,
+          "points": [
+            "Initial shaping promotes headers, removes excess top rows and unnecessary columns early, unpivots wide period columns into Attribute and Value pairs for DAX slicing, and pivots flat rows into aggregated summaries. Simplifying renames cryptic queries, replaces misspellings or nulls with zero for accurate averages, and removes duplicates.",
+            "Recall check: Why should column data types be verified in Power Query before loading? Answer: Desktop scans only the first 1,000 rows by default; if a date loads as Text, time-intelligence measures like TOTALYTD fail and date hierarchies cannot be generated."
+          ]
+        },
+        {
+          "title": "Combining Tables, Data Profiling, and M Code",
+          "page": 115,
+          "points": [
+            "Append Queries stacks rows vertically from tables sharing identical column headers, while Merge Queries joins columns horizontally on a common key using Left Outer, Full Outer, or Inner joins.",
+            "Worked example: Before building visuals, an analyst checks Model view, then enables Column Quality, Column Distribution, and Column Profile under View, switching the status bar from 1,000 rows to the entire dataset to inspect distinct versus unique counts and Value Distribution outliers. Every step generates top-down M code editable in Advanced Editor, ending with the in statement."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Sources and Modes",
+          "lines": [
+            "OneDrive and SharePoint sync; local files stay static",
+            "Prefer SQL views; avoid SELECT asterisks",
+            "Expand JSON records; use SharePoint root URL",
+            "Modes: Import, DirectQuery, Dual, and Connect live"
+          ]
+        },
+        {
+          "title": "Parameters and Speed",
+          "lines": [
+            "Ampersand passes single parameters; functions handle lists",
+            "Query Folding pushes SQL back to source",
+            "Use Query Diagnostics and split date-time columns",
+            "Fixes: Ctrl+T tables, chunk timeouts, SQL CAST"
+          ]
+        },
+        {
+          "title": "Clean and Shape",
+          "lines": [
+            "Promote headers; drop top rows and unused columns early",
+            "Unpivot wide columns; Pivot rows to aggregate",
+            "Replace nulls with zero; remove duplicates",
+            "Verify column types before loading to protect DAX"
+          ]
+        },
+        {
+          "title": "Combine and Profile",
+          "lines": [
+            "Append stacks rows; Merge joins on keys",
+            "Use Column Quality, Distribution, and Profile views",
+            "Edit top-down M code in Advanced Editor"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Authenticate to SQL Server",
+              "detail": "Connect through Get Data using Windows, Database, or Microsoft account credentials along with server and database details."
+            },
+            {
+              "label": "Query Efficiently",
+              "detail": "Use Advanced options or preferably a database view, specifying exact columns without wildcard asterisks and filtering rows with WHERE to preserve query folding."
+            },
+            {
+              "label": "Add Single-Value Parameter",
+              "detail": "Create a parameter in Power Query Editor and reference it in Advanced Editor with an ampersand before the parameter name to filter one reusable dynamic report."
+            },
+            {
+              "label": "Scale to Multiple Values",
+              "detail": "Connect an Excel list of values, convert the base query into a function, disable Enable load on the base query, and invoke the custom function per row."
+            }
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "table",
+          "headers": [
+            "Mode or Service",
+            "Storage and Query Method",
+            "Best Use and Benefits"
+          ],
+          "rows": [
+            [
+              "Import Mode",
+              "Caches a local copy of datasets in the Power BI file; configured in Model view Properties",
+              "Default option supporting all Power BI service features including Q&A, Quick Insights, and scheduled refreshes"
+            ],
+            [
+              "DirectQuery Mode",
+              "Queries the underlying source directly without local caching; configured in Model view Properties",
+              "Suited for strict security requirements or massive datasets while always displaying the most recent data"
+            ],
+            [
+              "Dual Composite Mode",
+              "Combines Import and DirectQuery per table in Model view Properties",
+              "Allows Power BI to choose the most efficient retrieval method automatically for each query"
+            ],
+            [
+              "Azure Analysis Services",
+              "Cloud PaaS tabular semantic models with prebuilt calculations queried via DAX or MDX rather than T-SQL",
+              "Supports Import or Connect live, keeping data and DAX at the source so reports update immediately upon service refresh"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "table",
+          "headers": [
+            "Scenario or Error",
+            "Mechanism or Cause",
+            "Recommended Action"
+          ],
+          "rows": [
+            [
+              "Query Folding",
+              "Pushes Power Query steps back to the source as native SQL; check View Native Query",
+              "Avoid folding breakers such as adding index columns, changing column data types, or merging distinct sources"
+            ],
+            [
+              "General Performance Tuning",
+              "Slow report visuals, heavy query steps, or combined date-time columns",
+              "Use Performance Analyzer and Query Diagnostics, process data at the source, and separate date and time columns for better compression"
+            ],
+            [
+              "Query Timeout Expired",
+              "Query exceeds relational database timeout limits due to volume or complexity",
+              "Pull fewer rows or columns in smaller query chunks and merge them together in Power Query"
+            ],
+            [
+              "No Data Formatted as a Table",
+              "Imported Excel range is not formatted as a table",
+              "Highlight the target range in Excel and press Ctrl+T before importing again"
+            ],
+            [
+              "Could Not Find File",
+              "Source file moved to a different path or file permissions changed",
+              "Select the failing query in Power Query, click the gear icon next to Source, and update the file location"
+            ],
+            [
+              "Blank SQL Columns",
+              "Power BI misinterprets the source column data type during import",
+              "Explicitly convert the column type at the source using SQL CAST in the query"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "overview": "Chapter 4 covers creating and formatting Power BI visuals, organizing report layouts, applying custom themes, accessibility, and performance tools, and executing the data extraction workflow.",
+      "cards": [
+        {
+          "title": "Simple Visuals, Combination Charts, and Slicers",
+          "page": 130,
+          "points": [
+            "Build visuals by dragging fields onto the canvas for a default table or selecting a blank placeholder in the Visualizations pane. Resize via handles, switch visual types, check tooltips, and use the paintbrush icon for cosmetic formatting. Combination charts display differently scaled measures like revenue and units together, with Column Series splitting bars.",
+            "Slicers act as on-canvas page filters supporting Single Select, Select All, or horizontal selection bars. Recall check: why pair revenue and units in a combination chart? Answer: it plots distinct axis scales in one visual."
+          ]
+        },
+        {
+          "title": "Map Visuals, Tables, and Matrices",
+          "page": 135,
+          "points": [
+            "Bubble maps place sized circles over locations, whereas Filled Maps shade geographic outlines by Size intensity. Fix ambiguous location warnings, such as Washington, by renaming the column or assigning a Data Category under Column tools.",
+            "Tables order columns by the Values bucket, show bottom numerical totals, and sort via column headers. Matrices add separate row and column category headers with automatic totals along the bottom and right edges."
+          ]
+        },
+        {
+          "title": "Scatter, Waterfall, and Funnel Charts",
+          "page": 138,
+          "points": [
+            "Scatter charts compare two measures on the X and Y axes. Add a field to Details to prevent aggregation into one bubble, Legend for colors, Size for scaling, and Play Axis for time animations.",
+            "Waterfall charts track value changes over time using Category and Y Axis buckets, defaulting to green increases and red decreases, while funnel charts show process stages like sales pipelines. Example: place Year in Category and variance in Y Axis on a waterfall chart to show annual gains and drops."
+          ]
+        },
+        {
+          "title": "Colors, Analytics Lines, and Page Layout",
+          "page": 142,
+          "points": [
+            "Under the paintbrush icon, set Default color, toggle Show all for individual bar colors, or use the formula icon for conditional formatting gradients and rules. The Analytics pane adds Min, Max, Average, Median, and Percentile lines alongside borders.",
+            "Adjust scaling via View tab Page View using Fit To Page, Fit To Width, or Actual Size, and change Page Size from 16:9 when no visual is selected. Add static text boxes, images, or shapes, control overlap z-order via Format tab layering buttons, and right-click tabs to Duplicate Page."
+          ]
+        },
+        {
+          "title": "Custom Themes and Personalized Visuals",
+          "page": 152,
+          "points": [
+            "Custom themes maintain organizational branding and accessibility. From the View tab Themes menu, edit colors, text, visuals, page elements, and filter panes, then export a JSON file or share a PBIT template to import into other reports.",
+            "Personalized visuals let viewers change visual types, swap measures or dimensions, edit legends, or adjust aggregations, saving personal bookmarks or resetting to default. Enable per report in Desktop Options or Power BI service Settings."
+          ]
+        },
+        {
+          "title": "Accessibility, Script Visuals, and Performance",
+          "page": 155,
+          "points": [
+            "Design accessible reports with colorblind-safe palettes, plain language, captions, and static or DAX dynamic alt text via the Fx button. Set keyboard Tab order in the View tab Selection pane, hiding decorative items via the eye icon. Local R or Python installations also enable custom script visuals.",
+            "Use View tab Performance Analyzer to record actions and spot slow visuals. Boost speed by limiting visuals per page, removing unneeded data, verifying data types, and applying restrictive filters. Recall check: when should optimization occur? Answer: before sharing with users and regularly once live."
+          ]
+        },
+        {
+          "title": "Data Extraction, Modeling, and Security",
+          "page": 158,
+          "points": [
+            "Use Home tab Get Data in Desktop to connect to databases, files like Excel or CSV, cloud services, or web sources. Select Edit to launch Power Query Editor for filtering, column removal, merging, and calculated columns.",
+            "Model data using relationships, measures, and hierarchies, schedule automatic refreshes, and save work in a PBIX file. Publish to Power BI Service for cloud sharing while enforcing row-level security and data encryption."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Core Visuals and Maps",
+          "lines": [
+            "Drag fields for tables or choose blank placeholders",
+            "Combination charts pair scales; slicers filter pages",
+            "Fix map ambiguity via Column tools Data Category",
+            "Matrices total rows and columns automatically"
+          ]
+        },
+        {
+          "title": "Charts, Colors, and Layout",
+          "lines": [
+            "Scatter splits bubbles via Details; Play Axis animates",
+            "Waterfalls track time shifts; funnels track stages",
+            "Formula box sets conditional colors; Analytics adds lines",
+            "Manage Page View, Page Size, z-order, Duplicate Page"
+          ]
+        },
+        {
+          "title": "Themes and Accessibility",
+          "lines": [
+            "Export custom themes as JSON or PBIT templates",
+            "Personalized visuals let viewers swap charts and bookmark",
+            "Set Fx alt text and Selection tab order"
+          ]
+        },
+        {
+          "title": "Scripts, Speed, and Extraction",
+          "lines": [
+            "Local R or Python enables script visuals",
+            "Performance Analyzer times visuals; limit visuals per page",
+            "Get Data, transform in Power Query, model, save PBIX",
+            "Schedule refresh, publish, apply row-level security"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Chart Type",
+            "Primary Use",
+            "Buckets and Key Behavior"
+          ],
+          "rows": [
+            [
+              "Scatter chart",
+              "Compare two measures across X and Y axes",
+              "Add a category to Details to prevent default aggregation into one bubble; use Legend for color coding, Size for bubble scale, and Play Axis with a time field for animated path traces"
+            ],
+            [
+              "Waterfall chart",
+              "Track value changes over time such as annual gains and drops",
+              "Uses two buckets, Category (for example, Year) and Y Axis (for example, variance); increases appear green and decreases appear red by default"
+            ],
+            [
+              "Funnel chart",
+              "Show progressive changes across a process such as a sales pipeline or website retention",
+              "Displays sequential stage values that can be sliced and customized"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 3,
+          "kind": "points",
+          "items": [
+            "Bar colors via paintbrush icon: change Default color for all bars, toggle Show all to color individual elements, or select the formula box next to Default color for conditional formatting gradients and value rules.",
+            "Analytics and borders: add Constant, Min, Max, Average, Median, or Percentile lines from the Analytics pane, and place custom-colored borders around individual visuals.",
+            "Page scaling and size: choose Fit To Page (default), Fit To Width, or Actual Size under View tab Page View; with no visual selected, switch Page Size from 16:9 to 4:3, Letter, Dynamic, Custom, or Cortana.",
+            "Static elements and z-order: insert Text Box, Image, or Shapes from the Home tab, and manage layer overlap (z-order) using Bring forward and Send backward on the Format tab.",
+            "Reusing layouts: right-click a report page tab and choose Duplicate Page to copy complex visuals, interactions, and formatting onto a new page."
+          ]
+        },
+        {
+          "cardIndex": 6,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Get Data and Connect",
+              "detail": "Open Power BI Desktop, select Home tab Get Data, choose a database, file (Excel or CSV), online service, or web source, and supply connection details such as credentials, paths, or URLs."
+            },
+            {
+              "label": "Transform in Power Query",
+              "detail": "Load directly or click Edit to open Power Query Editor for filtering rows, removing columns, merging tables, and creating calculated columns."
+            },
+            {
+              "label": "Model the Data",
+              "detail": "Define table relationships, build measures, and organize fields into hierarchies to support accurate reporting."
+            },
+            {
+              "label": "Refresh and Save PBIX",
+              "detail": "Schedule automatic data refresh frequencies to keep reports current and save connections, transformations, and designs in a PBIX file."
+            },
+            {
+              "label": "Build and Publish",
+              "detail": "Create visualizations, reports, and dashboards from the modeled data, then publish to Power BI Service for cloud access and collaboration."
+            },
+            {
+              "label": "Enforce Data Security",
+              "detail": "Safeguard sensitive data and manage access controls using row-level security and data encryption."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "overview": "Chapter 5 covers connecting, shaping, profiling, and troubleshooting data in Power BI Desktop with Power Query and the M language, before sharing reports through flexible output options.",
+      "cards": [
+        {
+          "title": "Power BI Desktop and Query Editor",
+          "page": 168,
+          "points": [
+            "Power BI Desktop connects to sources, shapes models, and authors .pbix reports. Its three views are Report view for visuals, Data view for tables and measures, and Model view for relationships.",
+            "Transform data launches Power Query Editor with its ribbon, Queries pane, Data pane, and Query Settings pane. Steps record sequentially under Applied Steps without altering sources, while Advanced Editor shows M code before Close and Apply loads changes."
+          ]
+        },
+        {
+          "title": "Combining Binary Files from Folders",
+          "page": 184,
+          "points": [
+            "The Folder connector consolidates identically structured files across folders and subfolders into one table. Combine Files detects formats, extracts a sample object, and creates linked exemplar and function queries applied to every binary row.",
+            "Power Query Online requires an on-premises data gateway and authentication selection. Recall: How do you exclude mismatched files before combining? Answer: Choose Transform Data instead of Combine, filter the file table first, and then combine."
+          ]
+        },
+        {
+          "title": "Grouping, Aggregation, and Fuzzy Matching",
+          "page": 196,
+          "points": [
+            "Found on the Home tab, Transform tab, or right-click menu, Group by supports Basic single-column or Advanced multi-column grouping. Column operations compute Sum, Average, Median, Min, Max, Percentile, and Count distinct values, while Row operations cover Count rows, Count distinct rows, and All rows.",
+            "Worked example: Group with All rows into a Products table, add a custom column using Table.Max([Products], \"Units\") to isolate the top-selling record, and expand its fields. Fuzzy grouping uses Jaccard similarity and hierarchical clustering with similarity thresholds, case options, scores, and From-To transformation tables."
+          ]
+        },
+        {
+          "title": "Parameters and Custom Functions",
+          "page": 212,
+          "points": [
+            "Custom functions encapsulate reusable M logic mapping inputs to one output. Built from a sample binary query, Binary parameter, and referenced query via Create Function, sample edits propagate automatically unless function code is manually modified.",
+            "Invoke Custom Function in the Add Column tab applies logic per row into expandable tables. Adding another parameter like a market filter updates the function signature, causing invocation errors until the new argument is supplied."
+          ]
+        },
+        {
+          "title": "Error Handling and Data Profiling",
+          "page": 228,
+          "points": [
+            "Step-level errors halt loading and show reason, message, and detail for missing sources, renamed columns, or Formula.Firewall conflicts. Cell-level errors load with Error cells from conversion, operation, or nested-value failures, handled by removing, replacing, or keeping errors.",
+            "Enabled via the View tab, profiling tools include Column quality (Valid, Error, Empty, Unknown, Unexpected error percentages), Column distribution (descending frequencies with distinct and unique counts), and Column profile (summary statistics plus interactive value filtering, copying, and grouping such as by text length)."
+          ]
+        },
+        {
+          "title": "M Language, Table, and List Functions",
+          "page": 253,
+          "points": [
+            "M is a dynamically typed, partially lazy functional language used in Excel, Power BI, Analysis Services, and Dataverse. Expressions evaluate into primitives, lists, records, tables, or functions using dependency order, metadata records, let-in, if-else, and try-otherwise error handling.",
+            "Table functions use numeric or function parameters for naming columns, comparison and equation criteria, row counts or conditions, sort order, extra values, and missing fields. List functions compare compatible types including Number, Duration, DateTime, Text, Logical, and Null, using Occurrence modes and old-new replacement pairs."
+          ]
+        },
+        {
+          "title": "Shaping, Merging, and Output Options",
+          "page": 284,
+          "points": [
+            "Applied Steps run strictly in sequence, so deleting an earlier step affects downstream outcomes. Merging joins columns via matching keys and a reversible Expand step, whereas appending adds rows. Recall: What risk accompanies Publish to web? Answer: Anyone on the internet can view the report publicly.",
+            "Power BI outputs include Power BI Service for collaboration and refresh, PDF snapshots, PowerPoint slides, Export data to Excel or CSV, Analyze in Excel, email subscriptions, printing, Power BI Embedded using Azure, and shared .pbix files."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Desktop and Folder Combine",
+          "lines": [
+            "Three views: Report, Data, Model; save as .pbix",
+            "Applied Steps record non-destructive shaping in order",
+            "Combine Files links exemplar and function queries",
+            "Online folder access needs an on-premises gateway"
+          ]
+        },
+        {
+          "title": "Grouping and Functions",
+          "lines": [
+            "Group by covers column aggregates and row operations",
+            "Use All rows with Table.Max for top records",
+            "Fuzzy grouping uses Jaccard similarity and From-To tables",
+            "Update invoked steps after adding new parameters"
+          ]
+        },
+        {
+          "title": "Errors, Profiling, and M",
+          "lines": [
+            "Step errors halt load; cell errors show Error",
+            "Profiling shows Column quality, distribution, and profile",
+            "M features lazy evaluation, metadata, let, if, try-otherwise",
+            "Table/list parameters control order, extras, missing fields"
+          ]
+        },
+        {
+          "title": "Shaping and Outputs",
+          "lines": [
+            "Merge joins columns; append stacks extra rows",
+            "Power BI Service supports sharing and scheduled refresh",
+            "Export to PDF, PowerPoint, Excel, CSV, or print",
+            "Publish to web is public; Embedded requires Azure"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 3,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Isolate Sample Binary",
+              "detail": "Connect to a folder, add one binary entry as a Sample File query, and create a Binary parameter pointing to it."
+            },
+            {
+              "label": "Create Linked Function",
+              "detail": "Reference the parameter in a Transform Sample file query, select Create Function, and apply reusable M steps that propagate automatically unless the function code is manually edited."
+            },
+            {
+              "label": "Invoke Across Rows",
+              "detail": "Select Invoke Custom Function on the Add Column tab, pass the Content column as the argument, and expand the resulting Output Table column."
+            },
+            {
+              "label": "Update New Parameters",
+              "detail": "Adding another parameter such as a market filter updates the function signature and causes invocation errors until you supply the extra argument in Applied Steps."
+            }
+          ]
+        },
+        {
+          "cardIndex": 4,
+          "kind": "table",
+          "headers": [
+            "Feature",
+            "Scope and Indicators",
+            "Key Causes and Actions"
+          ],
+          "rows": [
+            [
+              "Step-level errors",
+              "Halt query loading; yellow pane displays error reason, message, and detail",
+              "Stem from DataSource.Error path issues, missing renamed columns, or Formula.Firewall conflicts; use Go to error to inspect the first failing step"
+            ],
+            [
+              "Cell-level errors",
+              "Allow query loading; display Error inside individual cells",
+              "Result from conversion, operation, or nested-value failures; handle using Remove errors, Replace errors, or Keep errors for auditing"
+            ],
+            [
+              "Column quality",
+              "Enabled via View tab; shows percentages for Valid, Error, Empty, Unknown, and Unexpected error",
+              "Hover for numerical counts or select the ellipsis menu for quick cleaning commands"
+            ],
+            [
+              "Column distribution",
+              "Visual frequency bars beneath headers sorted in descending order",
+              "Reports distinct counts and unique values alongside quick transformation options"
+            ],
+            [
+              "Column profile",
+              "Detailed pane below preview pairing summary statistics with a value distribution chart",
+              "Supports interactive filtering by value, copying stats via the ellipsis button, and grouping values such as by text length"
+            ]
+          ]
+        },
+        {
+          "cardIndex": 6,
+          "kind": "points",
+          "items": [
+            "Applied Steps order: Shaping steps execute strictly in sequence without altering the original source, so removing an earlier step can change downstream results.",
+            "Merging versus appending: Merge queries to add columns from another source via matching keys and a reversible Expand step, or append queries to stack additional rows.",
+            "Collaborative and scheduled distribution: Publish to Power BI Service for browser interactivity, sharing, automatic data refresh, and email subscriptions, or distribute .pbix files for collaborative Desktop work.",
+            "Static and analytical exports: Export reports to PDF snapshots, PowerPoint slide decks, or printed copies; use Export data for underlying Excel or CSV data and Analyze in Excel for summarized visual data.",
+            "Public web versus custom app embedding: Publish to web makes a report accessible to anyone on the internet and requires caution, whereas Power BI Embedded integrates reports into custom applications using development and Azure resources."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -31,3 +31,16 @@ export const liveUnits = units.filter(unit => unit.content)
 export function getUnit(moduleId?: string, unitId?: string) {
   return units.find(unit => unit.moduleId === moduleId && unit.id === unitId)
 }
+
+const unitOpeningPages: Record<string, number> = {
+  'forensic-accounting': 1,
+  'digital-forensics': 57,
+  'robotic-process-automation': 205,
+  'oracle-fusion': 223,
+  'dynamics-365': 287,
+  'power-bi': 1,
+  python: 299,
+  knime: 366,
+}
+
+export const unitOpeningPage = (unit: Unit) => unitOpeningPages[unit.id]

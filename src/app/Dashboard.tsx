@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bookmark, BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FlaskConical, Gamepad2, Layers3, LockKeyhole, Zap } from 'lucide-react'
+import { Bookmark, BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FileText, Gamepad2, Layers3, LockKeyhole, NotebookPen, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { chapterKey, liveUnits, modules, unitPath, units } from '../data/syllabus-registry'
@@ -13,16 +13,52 @@ const trainingDays = Array.from({ length: 15 }, (_, index) => index + 1)
 
 function DayGrid() {
   const { progress, toggleDay } = useProgress()
+  const [entryDay, setEntryDay] = useState<number>()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const title = useId()
+  const entryDone = entryDay !== undefined && progress.days.includes(entryDay)
   const current = trainingDays.find(day => !progress.days.includes(day))
+
+  useLayoutEffect(() => {
+    if (entryDay !== undefined) dialog.current?.showModal()
+  }, [entryDay])
+
   return <>
     <div className="day-grid" aria-label="Training days">
       {trainingDays.map(day => {
         const done = progress.days.includes(day)
-        return <button type="button" key={day} className={done ? 'is-done' : day === current ? 'is-current' : ''} aria-label={`Day ${day}${day === current ? ', next training day' : ''}`} aria-pressed={done} onClick={() => toggleDay(day)}>{done && <Check size={12} aria-hidden="true" />}{String(day).padStart(2, '0')}</button>
+        const hasEntry = Boolean(progress.dayBook[day])
+        return <button type="button" key={day} className={done ? 'is-done' : day === current ? 'is-current' : ''}
+          aria-label={`Day ${day}${done && hasEntry ? ', complete' : ''}${day === current ? ', next training day' : ''}${hasEntry ? ', view day-book entry' : ''}`}
+          aria-pressed={hasEntry ? undefined : done}
+          aria-haspopup={hasEntry ? 'dialog' : undefined}
+          onClick={() => {
+            if (hasEntry) {
+              setEntryDay(day)
+            } else {
+              toggleDay(day)
+            }
+          }}>
+          {done && <Check size={12} aria-hidden="true" />}{String(day).padStart(2, '0')}{hasEntry && <NotebookPen size={12} aria-hidden="true" />}
+        </button>
       })}
     </div>
     <div className="day-caption" aria-live="polite"><span>{progress.days.length} of 15 days complete</span><span>{progress.days.length === 15 ? 'Complete' : `Day ${current} is next`}</span></div>
     <progress className="progress-line" value={progress.days.length} max={15} aria-label="Training days completed" />
+    <dialog className="day-entry-dialog" ref={dialog} aria-labelledby={title}
+      onClose={() => setEntryDay(undefined)}
+      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
+      {entryDay !== undefined && <div className="day-entry-card">
+        <header>
+          <div><p className="eyebrow">Day book</p><h2 id={title}>Day {entryDay}</h2></div>
+          <button type="button" className="icon-button" aria-label="Close day-book entry" onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>
+        </header>
+        <p className="day-entry-text">{progress.dayBook[entryDay] || 'No saved entry for this day.'}</p>
+        <button type="button" className="button secondary" aria-pressed={entryDone} onClick={() => toggleDay(entryDay)}>
+          <Check size={16} aria-hidden="true" />{entryDone ? 'Undo completion' : 'Mark day complete'}
+        </button>
+      </div>}
+    </dialog>
   </>
 }
 
@@ -62,7 +98,7 @@ export function Dashboard() {
   return <>
     <motion.section className="hero" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .22 }}>
       <div className="hero-art" aria-hidden="true" />
-      <div className="hero-copy"><p className="eyebrow hero-kicker"><span /> CA FINAL / ICAI AICITSS</p><h1>Advanced ITT<br /><em>Study Desk</em></h1><p className="hero-description">Work through hands-on labs, revisit key rules and practise for the Advanced ITT exam.</p><Link className="button hero-button" to={chapter ? `${path}?chapter=${chapter.id}` : path}><FlaskConical size={17} aria-hidden="true" />{chapter ? 'Resume study' : unit ? 'Start studying' : 'Browse syllabus'}</Link></div>
+      <div className="hero-copy"><p className="eyebrow hero-kicker"><span /> CA FINAL / ICAI AICITSS</p><h1>Advanced ITT<br /><em>Study Desk</em></h1><p className="hero-description">Study with chapter summaries, try a hands-on lab and practise for the Advanced ITT exam.</p><Link className="button hero-button" to={chapter ? `${path}?chapter=${chapter.id}` : path}><BookOpen size={17} aria-hidden="true" />{chapter ? 'Resume study' : unit ? 'Start studying' : 'Browse syllabus'}</Link></div>
     </motion.section>
     <div className="stat-strip" aria-label="Study progress">
       <div><span className="stat-icon"><BookOpen size={18} aria-hidden="true" /></span><span><strong>{reviewed}<small> / {totalChapters}</small></strong><span>Chapters reviewed</span></span></div>
@@ -70,9 +106,9 @@ export function Dashboard() {
       <div><span className="stat-icon"><Bookmark size={18} aria-hidden="true" /></span><span><strong>{progress.bookmarks.length + progress.savedItems.length}</strong><span>Saved notes and links</span></span></div>
     </div>
     <div className="dashboard-grid"><ModuleList /><aside className="dashboard-side" aria-label="Study tools">
-      <section className="panel days-panel"><div className="panel-heading"><div><p className="eyebrow"><CalendarDays size={14} aria-hidden="true" /> Training tracker</p><h2>15-day journey</h2></div></div><p className="muted panel-copy">Select a day to mark it complete.</p><DayGrid /></section>
+      <section className="panel days-panel"><div className="panel-heading"><div><p className="eyebrow"><CalendarDays size={14} aria-hidden="true" /> Training tracker</p><h2>15-day journey</h2></div></div><p className="muted panel-copy">Select a day to mark it complete or open its saved entry.</p><DayGrid /></section>
       <section className="panel shortcuts"><div className="panel-heading"><div><h2>Practice tools</h2></div></div>
-        {unit && <Link to={`${path}/rapid-revision`}><span className="shortcut-icon"><Zap size={18} aria-hidden="true" /></span><span><strong>Rapid revision</strong><small>Memory hooks and flashcards</small></span><ChevronRight size={15} aria-hidden="true" /></Link>}
+        {unit && <Link to={`${path}/cheat-sheet${chapter ? `?chapter=${chapter.id}` : ''}`}><span className="shortcut-icon"><FileText size={18} aria-hidden="true" /></span><span><strong>Chapter cheat sheet</strong><small>One-page revision notes</small></span><ChevronRight size={15} aria-hidden="true" /></Link>}
         <Link to="/mcq-arena"><span className="shortcut-icon quiz-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>MCQ Arena</strong><small>Browse questions from every unit</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
         <Link to="/python-lab"><span className="shortcut-icon quiz-icon"><CodeXml size={18} aria-hidden="true" /></span><span><strong>Python playground</strong><small>Run code and solve audit challenges</small></span><ChevronRight size={15} aria-hidden="true" /></Link>
         <Link to="/duel"><span className="shortcut-icon"><Gamepad2 size={18} aria-hidden="true" /></span><span><strong>Study Duel</strong><small>Play a classmate in five questions</small></span><ChevronRight size={15} aria-hidden="true" /></Link>

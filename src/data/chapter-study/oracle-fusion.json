@@ -1,0 +1,454 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "overview": "Chapter 1 explains why automated Procure-to-Pay cycles in Oracle Fusion ERP still require structured auditing. It walks through every stage from purchase requisition to supplier payment, drilldowns, and payables reporting.",
+      "cards": [
+        {
+          "title": "Why P2P Cycles Require Audit",
+          "page": 225,
+          "points": [
+            "Procurement involves substantial cash outflows across multiple departments and users, making control gaps costly even when ERP workflows automate routine tasks. Because digital records replace traditional paper trails, auditors must perform walkthroughs and transaction testing directly within Oracle Cloud Fusion.",
+            "Primary audit exposures include purchasing from unauthorized suppliers, bypassing purchase orders, leaving invoices unmatched to orders or goods receipts, paying without delivery, omitting approvals, and accumulating late or unpaid invoices. Recall question: Why is ERP automation not enough to eliminate P2P audit risk? Answer: Automation does not by itself stop unauthorized vendor purchases, missing approvals, or unmatched payments."
+          ]
+        },
+        {
+          "title": "Creating Purchase Requisitions",
+          "page": 226,
+          "points": [
+            "A Purchase Requisition is the official starting document when an employee requests goods or services on behalf of the company under Procurement and Purchase Requisitions. For items outside standard catalogs, the user chooses Request Noncatalog Item from More Tasks and enters the item type, description, category, quantity, unit of measure, price, and currency before adding it to the cart.",
+            "The requester then opens the cart, clicks Review to verify requisition line details, and submits the document for approval. Auditing requisition status confirms that internal authorization occurred before any external purchase order was raised."
+          ]
+        },
+        {
+          "title": "Building and Approving Purchase Orders",
+          "page": 229,
+          "points": [
+            "A Purchase Order is a binding legal document that defines sale terms, pricing, quantities, need-by dates, ship-to locations, supplier details, and distribution accounts across a PO header and PO lines. Purchasing teams can pull quotation details from the Supplier Item Catalogue or generate orders directly from approved requisitions.",
+            "Through the Process Requisitions task, a buyer searches for the approved requisition, adds the line to the Document Builder, and clicks Create to generate an order number. After verifying details such as supplier and site, submitting the order routes it for manager approval until its status becomes Open."
+          ]
+        },
+        {
+          "title": "Recording Goods Receipts",
+          "page": 234,
+          "points": [
+            "After a supplier dispatches ordered items, receiving personnel confirm delivery at the warehouse or designated site through Procurement and My Receipts. Searching by requisition or purchase order number lets the user select the open line, enter the approved received quantity, and submit the form to generate a receipt number.",
+            "Worked example: If a company orders 20 laptops on PO 410 and only 18 units arrive at the receiving dock, recording a receipt quantity of 18 ensures payables staff cannot match and settle the full 20-unit invoice without flagging the shortage."
+          ]
+        },
+        {
+          "title": "Payable Invoices and Validation",
+          "page": 236,
+          "points": [
+            "Once goods receipt is recorded, payables staff create an invoice under Payables and Invoices by selecting Create Invoice, entering the Identifying PO, invoice number, amount, and payment terms, and choosing Match Invoice Lines. Selecting and applying the matched purchase order line automatically populates the invoice lines.",
+            "Next, the user selects Validate from Invoice Actions to run system checks before payment. Using Manage Invoices, auditors can search by invoice number to inspect validation status, accounting status, and whether the invoice has been paid."
+          ]
+        },
+        {
+          "title": "Supplier Payments and Drilldown",
+          "page": 241,
+          "points": [
+            "The final P2P stage occurs under Payables and Payments through Create Payment, where mandatory details such as business unit, supplier, disbursement bank account, payment method, and payment process profile are entered. Searching for the validated invoice, applying it, and saving confirms the payment and issues a payment number.",
+            "Selecting View Accounting from Actions reveals the resulting accounting lines, such as debiting liability and crediting cash clearing. Through Manage Payments, auditors search by payment number or supplier name and click Paid Invoices to drill down directly to invoice details and accounting distributions."
+          ]
+        },
+        {
+          "title": "P2P Audit Reports",
+          "page": 247,
+          "points": [
+            "Oracle Fusion provides scheduled reports to evaluate payables balances and invoice populations. The Supplier Balance Aging Report breaks down unpaid supplier balances across configured overdue aging buckets as of a selected date, helping auditors spot overdue liabilities and unallocated amounts.",
+            "The Payables Invoice Register produces detailed invoice information filtered by invoice group, date range, accounting period, or status such as validated or canceled, including line and account distribution breakdowns. Recall question: Which P2P report categorizes unpaid vendor balances across overdue time buckets? Answer: The Supplier Balance Aging Report."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "P2P Audit Risks",
+          "lines": [
+            "Unauthorized suppliers and non-PO spending",
+            "Invoices unmatched to PO or receipt",
+            "Payments made without goods delivery",
+            "Missing approvals and overdue bills"
+          ]
+        },
+        {
+          "title": "Order to Receipt",
+          "lines": [
+            "PR initiates request via cart review",
+            "Document Builder converts PR to PO",
+            "Manager approval changes PO to Open",
+            "My Receipts logs delivered quantity"
+          ]
+        },
+        {
+          "title": "Invoice to Payment",
+          "lines": [
+            "Match invoice lines to Identifying PO",
+            "Run Validate via Invoice Actions",
+            "Create Payment applies validated invoice",
+            "View Accounting checks debit credit lines"
+          ]
+        },
+        {
+          "title": "Audit Checks and Reports",
+          "lines": [
+            "Manage Invoices checks validation and paid status",
+            "Manage Payments drills to Paid Invoices",
+            "Supplier Aging splits balances by overdue buckets",
+            "Invoice Register filters validated or canceled items"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "points",
+          "items": [
+            "High cash outflows across multiple departments and users make procurement control failures costly even when ERP workflows automate routine tasks.",
+            "Because digital records replace paper trails, auditors must perform walkthroughs and evidence testing directly inside Oracle Cloud Fusion.",
+            "Core vendor and ordering risks include purchasing from unauthorized suppliers, bypassing purchase orders, and executing transactions without proper approval.",
+            "Core matching and settlement risks include invoices unmatched to purchase orders or goods receipts, payments made without goods delivery, and late or unpaid invoices.",
+            "ERP automation alone does not prevent unauthorized vendors, missing approvals, or unmatched disbursements without targeted audit checks."
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Understand PO Scope",
+              "detail": "A Purchase Order is a binding legal document split into PO header and PO lines covering terms, pricing, quantity, need-by date, ship-to address, supplier details, and distribution accounts, using Supplier Item Catalogue quotes or approved requisitions."
+            },
+            {
+              "label": "Search Approved PR",
+              "detail": "Open the Process Requisitions task under Purchase Orders and search for the approved requisition line."
+            },
+            {
+              "label": "Add to Document Builder",
+              "detail": "Select the requisition line, click Add to Document Builder, confirm with OK, and click Create to generate the order number."
+            },
+            {
+              "label": "Verify Order Details",
+              "detail": "Review the generated Purchase Order header and line fields, confirming accurate supplier, site, pricing, and delivery details."
+            },
+            {
+              "label": "Submit for Approval",
+              "detail": "Click Submit to route the order for manager approval until the Purchase Order status changes to Open."
+            }
+          ]
+        },
+        {
+          "cardIndex": 6,
+          "kind": "table",
+          "headers": [
+            "Scheduled Report",
+            "Parameters and Scope",
+            "Audit Evidence Provided"
+          ],
+          "rows": [
+            [
+              "Supplier Balance Aging Report",
+              "Run as of a specified balance date using configured overdue aging periods and business unit or ledger filters.",
+              "Breaks down unpaid supplier balances across overdue time buckets to highlight delinquent liabilities and unallocated amounts."
+            ],
+            [
+              "Payables Invoice Register",
+              "Filtered by specific invoice group, date range, accounting period, or invoice status such as validated or canceled.",
+              "Lists detailed invoice headers, line types, amounts, accounting dates, and account distributions for complete population testing."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "overview": "Chapter 2 covers the Order-to-Cash process in Oracle Fusion ERP, which governs revenue inflow from customer order entry to cash collection. It details fulfillment controls, receivables billing, receipts, collections reporting, and ledger inquiries.",
+      "cards": [
+        {
+          "title": "O2C Audit Scope and Sales Orders",
+          "page": 250,
+          "points": [
+            "The Order-to-Cash process spans every step from customer order placement through physical fulfillment and cash collection. Auditing this cycle is vital because it controls the completeness, accuracy, and timing of revenue flowing into the business.",
+            "In Order Management, staff click Create Order, enter customer details and order type, search and select the item, assign a warehouse under the Supply tab, and specify payment terms and bill-to address under Billing and Payment Details. Submitting changes the order status to Processing, and clicking Refresh advances the order line status to Awaiting Shipping."
+          ]
+        },
+        {
+          "title": "Warehouse Pick Wave and Pick Confirmation",
+          "page": 254,
+          "points": [
+            "When an order line reaches Awaiting Shipping, warehouse execution starts under Supply Chain Execution and Inventory Management. Selecting Create Pick Wave from the Picks task, choosing the organization, entering the order number, and clicking Release Now generates a pick wave number and automatically schedules the Print Pick Slip Report.",
+            "Republishing the Print Pick Slip Report displays the pick slip and shipment numbers needed for subsequent tracking. Warehouse personnel then open Confirm Pick Slips, search by order number, open the pick slip, select the line, and click Confirm."
+          ]
+        },
+        {
+          "title": "Ship Confirmation and Autoinvoice",
+          "page": 259,
+          "points": [
+            "Under Inventory Management and Manage Shipments, searching the shipment number from the pick slip reveals that the line status is Staged and the integration status is Ready to Interface. Entering a shipping method, selecting the line, and clicking Ship Confirm updates the shipment line to Interfaced and transitions the sales order line to Awaiting Billing.",
+            "Staff run the Print Packing Slip Report to check dispatch records, then schedule Import Receivables Transactions Using Autoinvoice and review the Execution and Validation Report for any rejected lines. Recall question: What order line status confirms ship confirmation has interfaced for billing? Answer: Awaiting Billing."
+          ]
+        },
+        {
+          "title": "Verifying Invoices and Ledger Posting",
+          "page": 266,
+          "points": [
+            "To inspect billed invoices, auditors navigate to Receivables and Billing, open Manage Transactions, and search by transaction source, customer name, or transaction number. They verify that the invoice shows Complete status and that quantities, prices, and sales order references match shipment records.",
+            "From the Actions menu, View Balance Details confirms original amounts, receipts, credits, and remaining dues. Running Post to Ledger generates accounting entries, and View Accounting displays the Receivable debit and Revenue credit lines."
+          ]
+        },
+        {
+          "title": "Customer Receipts and Application",
+          "page": 270,
+          "points": [
+            "Customer payments are recorded under Receivables and Accounts Receivables by selecting Create Receipt and entering the receipt method, a unique receipt number, and the received amount. Clicking Add Open Receivables lets staff search by transaction number or customer name, add the open invoice, choose Submit and Apply Manually, and save.",
+            "Running Post to Ledger and View Accounting confirms that Cash is debited and Receivable is credited. Worked example: Applying a 500 USD customer receipt to an open 500 USD standard invoice reduces the unpaid receivable balance to zero."
+          ]
+        },
+        {
+          "title": "Collections Aging 4 Bucket Report",
+          "page": 276,
+          "points": [
+            "The Collections Aging 4 Bucket Report lists open customer transactions across four defined aging intervals: Current, 1 to 30 days past due, 31 to 60 days past due, and 61 or more days past due.",
+            "Auditors and credit teams rely on this output to evaluate overdue concentrations, monitor receipts at risk, assess collectability, and design prioritized follow-up tasks for delinquent customer balances."
+          ]
+        },
+        {
+          "title": "Inquiring on Detail Ledger Balances",
+          "page": 277,
+          "points": [
+            "To verify how subledger activity flows into general ledger accounts, auditors open Inquire on Detail Balances from the General Accounting Dashboard or the Period Close work area. Users filter by ledger, accounting period range, currency, and account segment values before searching.",
+            "Clicking the period activity amount for a given month drills down to underlying journal lines and subledger transactions. Auditors can also export these detail balances directly to Excel for independent reconciliation."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Sales Order Entry",
+          "lines": [
+            "O2C tracks revenue from order to cash",
+            "Enter customer, item, warehouse, payment terms",
+            "Submit order and refresh line status",
+            "Line moves to Awaiting Shipping"
+          ]
+        },
+        {
+          "title": "Pick and Ship Confirm",
+          "lines": [
+            "Create Pick Wave generates Pick Slip Report",
+            "Confirm Pick Slips stages the shipment",
+            "Ship Confirm shifts line to Awaiting Billing",
+            "Run Packing Slip and Autoinvoice import"
+          ]
+        },
+        {
+          "title": "Billing and Receipts",
+          "lines": [
+            "Manage Transactions checks Complete status",
+            "View Balance Details reviews open dues",
+            "Create Receipt applies Add Open Receivables",
+            "Post to Ledger and View Accounting"
+          ]
+        },
+        {
+          "title": "Aging and GL Inquiry",
+          "lines": [
+            "Collections Aging uses four overdue buckets",
+            "Identifies past due customer balances",
+            "Inquire on Detail Balances filters segments",
+            "Drill to journal lines or export Excel"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 1,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Confirm Picking Readiness",
+              "detail": "Verify that the sales order line status has updated to Awaiting Shipping before starting warehouse execution."
+            },
+            {
+              "label": "Create Pick Wave",
+              "detail": "Navigate to Supply Chain Execution, Inventory Management, Picks task, and Create Pick Wave; select the organization, enter the order number, and click Release Now."
+            },
+            {
+              "label": "Auto-Run Pick Slip Job",
+              "detail": "The system generates a Pick Wave number and automatically submits the Print Pick Slip Report job."
+            },
+            {
+              "label": "Republish Report Output",
+              "detail": "Select the Print Pick Slip Report and click Republish to retrieve the generated pick slip and shipment numbers."
+            },
+            {
+              "label": "Confirm Pick Slips",
+              "detail": "Open Confirm Pick Slips under the Picks task, search by order number, open the pick slip, select the picked line, and click Confirm."
+            }
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Step and Screen",
+            "Status or System Output",
+            "Audit Check"
+          ],
+          "rows": [
+            [
+              "Manage Shipments under Inventory Management",
+              "Shipment line status is Staged and integration status is Ready to Interface.",
+              "Search using the shipment number from the Pick Slip Report to confirm picked goods are staged for dispatch."
+            ],
+            [
+              "Ship Confirm action",
+              "Shipment line changes to Interfaced and sales order line changes to Awaiting Billing.",
+              "Verify that a valid shipping method is recorded and that dispatch properly triggers billing readiness."
+            ],
+            [
+              "Print Packing Slip Report",
+              "Generates formal packing slip output showing shipped quantities and addresses.",
+              "Reconcile packing slip quantities against the original sales order and shipment record."
+            ],
+            [
+              "Import Receivables Transactions Using Autoinvoice",
+              "Produces the Auto Invoice Execution and Validation Report.",
+              "Inspect selected, processed, and rejected interface lines to ensure shipped orders are billed completely."
+            ]
+          ]
+        },
+        {
+          "cardIndex": 6,
+          "kind": "recall",
+          "question": "How do auditors use Inquire on Detail Balances in Oracle Fusion to reconcile subledger activity to the general ledger?",
+          "answer": "They navigate to General Accounting Dashboard or the Period Close work area, open Inquire on Detail Balances, and filter by ledger, accounting period range, currency, and account segment values. Clicking the period activity amount for a selected month drills down directly to journal lines and underlying subledger transactions, and balances can also be exported to Excel for independent testing."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "overview": "Chapter 3 explains how to enable, configure, verify, and report on native auditing in Oracle Fusion Applications. It shows how change tracking captures create, update, and delete events across business objects.",
+      "cards": [
+        {
+          "title": "Enabling Audit Policies and Synchronization",
+          "page": 280,
+          "points": [
+            "Oracle Fusion auditing records modification history for create, update, and delete actions on selected business objects and attributes, but auditing is turned off by default. Administrators enable it in Setup and Maintenance under Manage Audit Policies by setting Oracle Fusion Applications Audit Level to Auditing, while optional levels such as High, Medium, Low, or None can be configured for items like BI Publisher.",
+            "Under Configure Business Object Attributes, checking Audit Top Node for Applications Core Setup turns on auditing across its objects. Clicking Actions and Synchronize completes product enablement and keeps default flexfield chart of account attributes tracked after patches, updates, or attribute additions."
+          ]
+        },
+        {
+          "title": "Configuring Product and Payables Attributes",
+          "page": 282,
+          "points": [
+            "On the Configure Business Object Attributes page, the Application dropdown lets administrators choose specific products such as Payables and Receivables. Even after selecting Audit Top Node in Payables, certain objects like FinancialsOptionVO, which backs Manage Common Options for Payables and Procurement, remain unchecked until specific attributes are assigned.",
+            "Selecting FinancialsOptionVO and clicking Actions and Create opens the attribute selector to move needed fields from Available Attributes to Selected Attributes, with an Additional Attributes checkbox to audit flexfield account combinations, followed by Synchronize and Save and Close. Recall question: Why can an object stay unchecked after ticking Audit Top Node? Answer: Its specific attributes must be selected first."
+          ]
+        },
+        {
+          "title": "Verifying Audit Configuration",
+          "page": 284,
+          "points": [
+            "To confirm that audit logging works as intended, administrators log in using a different user account and make controlled setup or master-data changes. Testing Payables Financials Options involves opening Manage Common Options for Payables and Procurement, choosing a business unit, updating settings such as Bills Payable Account, conversion rate entry requirement, or Bill-To Location, and saving.",
+            "Procurement master-data tracking is verified similarly by navigating to Procurement, Suppliers, and Manage Suppliers as another user, searching an existing vendor, modifying attributes such as Alternate Name and Inactive Date, and saving the update."
+          ]
+        },
+        {
+          "title": "Generating and Exporting Audit Reports",
+          "page": 286,
+          "points": [
+            "Logged modification histories are inspected via Navigator, Tools, and Audit Reports. Users must enter a required Date Range and can refine queries using User, Product, Business Object Type, and Event Type filters before clicking Search.",
+            "Matching records appear in the Search Results table with dates, users, event types, object types, and descriptions, and can be exported to Excel for review. Worked example: Running a Procurement audit report over a one-week window immediately reveals which user updated a supplier site or inactive date."
+          ]
+        }
+      ],
+      "sheet": [
+        {
+          "title": "Enable Fusion Auditing",
+          "lines": [
+            "Auditing is disabled by default",
+            "Open Setup and Maintenance policies",
+            "Set Fusion Audit Level to Auditing",
+            "Tracks create, update, and delete events"
+          ]
+        },
+        {
+          "title": "Objects and Synchronize",
+          "lines": [
+            "Pick products in Business Object Attributes",
+            "Audit Top Node enables broad tracking",
+            "Select attributes for unchecked VOs",
+            "Run Synchronize after setup or patches"
+          ]
+        },
+        {
+          "title": "Test Audit Tracking",
+          "lines": [
+            "Sign in using a different user",
+            "Edit Payables Common Options fields",
+            "Update supplier name or inactive date",
+            "Save changes to generate audit logs"
+          ]
+        },
+        {
+          "title": "Audit Reports Review",
+          "lines": [
+            "Open Tools then Audit Reports",
+            "Date Range is a mandatory filter",
+            "Filter by User, Product, or Object",
+            "Export Search Results table to Excel"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "cardIndex": 0,
+          "kind": "flow",
+          "steps": [
+            {
+              "label": "Check Default State",
+              "detail": "Oracle Fusion auditing captures create, update, and delete modification history for selected business objects and attributes, but is turned off by default."
+            },
+            {
+              "label": "Open Manage Audit Policies",
+              "detail": "Navigate to Setup and Maintenance, also known as Functional Setup Manager, and open the Manage Audit Policies page."
+            },
+            {
+              "label": "Set Audit Levels",
+              "detail": "Set Oracle Fusion Applications Audit Level to Auditing, and optionally choose High, Medium, Low, or None for components such as BI Publisher."
+            },
+            {
+              "label": "Enable Core Objects",
+              "detail": "Open Configure Business Object Attributes and check Audit Top Node under Applications Core Setup to enable auditing across its objects."
+            },
+            {
+              "label": "Synchronize and Save",
+              "detail": "Click Actions and Synchronize, then Save, per product to finish enablement and keep default flexfield chart of account attributes tracked after patches, updates, or new attribute additions."
+            }
+          ]
+        },
+        {
+          "cardIndex": 2,
+          "kind": "table",
+          "headers": [
+            "Verification Test",
+            "Navigation and Control Step",
+            "Sample Audited Changes"
+          ],
+          "rows": [
+            [
+              "Payables and Procurement Common Options",
+              "Log in as a different user, open Setup and Maintenance and Manage Common Options for Payables and Procurement, select a Business Unit, edit settings, and click Save and Close.",
+              "Modifying the Bills Payable Account, enabling Require conversion rate entry, and adding a Bill-To Location."
+            ],
+            [
+              "Existing Supplier Master Data",
+              "Log in as a different user, navigate to Procurement, Suppliers, and Manage Suppliers, search an existing vendor, edit profile fields, and click Save and Close.",
+              "Adding an Alternate Name and setting an Inactive Date on the supplier record."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
