@@ -1,0 +1,286 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Audit Workspace and Licensing Plan",
+      "page": 5,
+      "scenario": "Verma Associates is deploying Power BI for a statutory audit. Collaborative workspace members need Pro licenses at INR 800 monthly; read-only Power BI App consumers need none. Each report binds to one dataset, whereas dashboards pin tiles from multiple reports onto one canvas. Shared capacity is free; dedicated capacity costs INR 40,000 monthly.",
+      "data": {
+        "headers": [
+          "Role",
+          "Headcount",
+          "Access Need",
+          "Datasets"
+        ],
+        "rows": [
+          [
+            "Audit Analysts",
+            "2",
+            "Co-author in workspace",
+            "GL, AR"
+          ],
+          [
+            "Audit Manager",
+            "1",
+            "Edit and publish App",
+            "GL, AR"
+          ],
+          [
+            "Audit Partner",
+            "1",
+            "One-page KPI view, no edits",
+            "GL, AR"
+          ],
+          [
+            "Branch Heads",
+            "10",
+            "Mobile view only, no edits",
+            "GL"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Select shared capacity and calculate the minimum monthly Pro license cost when read-only users consume via a Power BI App.",
+          "answer": "INR 2,400 monthly (3 times INR 800) on shared capacity; only the 2 Analysts and 1 Manager co-author in the workspace, while 11 App consumers need no Pro licenses."
+        },
+        {
+          "instruction": "Determine the minimum number of reports required and specify how to deliver the Partner's combined one-page GL and AR view.",
+          "answer": "Create 2 reports (one per dataset: GL and AR), then pin KPI tiles from both reports onto 1 single-page dashboard."
+        },
+        {
+          "instruction": "Diagnose what breaks if the Manager stores the GL report in My workspace instead of the collaborative workspace.",
+          "answer": "Team co-authoring stops because My workspace is strictly personal, and the team cannot bundle or publish a Power BI App from it."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Expense Sheet Cleaning and Query Filtering",
+      "page": 48,
+      "scenario": "An auditor loads Narmada Retail's quarterly branch expenses (INR in thousands) into Power BI Desktop. Power Query filters remove rows before loading into the dataset, whereas Report view filters only hide data in visuals. Unpivoting 2 quarter columns into Quarter and Amount doubles each loaded row.",
+      "data": {
+        "headers": [
+          "Branch",
+          "Status",
+          "Q1 INR",
+          "Q2 INR"
+        ],
+        "rows": [
+          [
+            "Pune",
+            "Active",
+            "120",
+            "150"
+          ],
+          [
+            "Jaipur",
+            "Active",
+            "80",
+            "90"
+          ],
+          [
+            "Surat",
+            "Closed",
+            "50",
+            "0"
+          ],
+          [
+            "Indore",
+            "Active",
+            "100",
+            "110"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Exclude Closed branches in Power Query Editor and compute the loaded row count and total expense before unpivoting.",
+          "answer": "3 rows load (Pune, Jaipur, Indore) totaling INR 650 thousand (270 + 170 + 210); Surat's INR 50 thousand is excluded before loading."
+        },
+        {
+          "instruction": "Unpivot Q1 and Q2 on those 3 active branches into Quarter and Amount, then calculate the resulting row count and average Amount per row.",
+          "answer": "6 rows (3 branches times 2 quarters) with an average Amount of INR 108.33 thousand (650 divided by 6)."
+        },
+        {
+          "instruction": "Diagnose why hiding Surat via a Report view filter kept all 4 branches in memory, and state how to undo an accidental Remove Columns step in Power Query.",
+          "answer": "Report view filters only affect visuals without shrinking the underlying dataset; click the X beside Removed Columns in Applied Steps to restore the column."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Freight Audit Cleaning, Merges, and Folding",
+      "page": 110,
+      "scenario": "During a freight audit of Deccan Logistics, Power BI imports 5 orders from SQL Server. Null freight means zero charge, and averages ignore nulls until replaced with 0. Inner merge keeps matched orders only, while Left Outer keeps all left rows. Adding an index column breaks SQL query folding.",
+      "data": {
+        "headers": [
+          "OrderID",
+          "Freight INR",
+          "InvoiceMatch",
+          "OrderDate Type"
+        ],
+        "rows": [
+          [
+            "101",
+            "200",
+            "Yes",
+            "Text"
+          ],
+          [
+            "102",
+            "null",
+            "Yes",
+            "Text"
+          ],
+          [
+            "103",
+            "400",
+            "No",
+            "Text"
+          ],
+          [
+            "104",
+            "300",
+            "Yes",
+            "Text"
+          ],
+          [
+            "105",
+            "null",
+            "No",
+            "Text"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compute the average Freight INR before and after replacing nulls with 0, and state the per-order overstatement eliminated.",
+          "answer": "Before: INR 300 (900 divided by 3 non-nulls). After: INR 180 (900 divided by 5). Replacing nulls removes an INR 120 overstatement."
+        },
+        {
+          "instruction": "State the row count under Inner versus Left Outer merge with Invoices, and write an explicit SQL SELECT query for OrderID and Freight from Orders starting 2024-01-01.",
+          "answer": "Inner returns 3 matched rows (101, 102, 104); Left Outer returns all 5. SQL: SELECT OrderID, Freight FROM Orders WHERE OrderDate >= '2024-01-01'."
+        },
+        {
+          "instruction": "Diagnose why TOTALYTD fails on OrderDate as loaded, and state whether year filtering or adding an index column breaks query folding.",
+          "answer": "TOTALYTD fails because OrderDate is typed as Text instead of Date; adding an index column breaks query folding, whereas year filtering folds to SQL."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Audit Dashboard Visuals and Diagnostics",
+      "page": 138,
+      "scenario": "An audit analyst at Crestline Tools builds a Power BI report from the territory table. Scatter charts sum rows into one bubble unless Details holds a category; waterfall charts color increases green and decreases red; filled maps flag ambiguous locations until Data Category is assigned under Column tools.",
+      "data": {
+        "headers": [
+          "Territory",
+          "Revenue ($K)",
+          "Units",
+          "Variance ($K)"
+        ],
+        "rows": [
+          [
+            "New York",
+            "180",
+            "600",
+            "+25"
+          ],
+          [
+            "Texas",
+            "140",
+            "950",
+            "-15"
+          ],
+          [
+            "Ohio",
+            "90",
+            "300",
+            "+10"
+          ],
+          [
+            "Oregon",
+            "70",
+            "550",
+            "-5"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Revenue is placed on X Axis and Units on Y Axis of a scatter chart, yielding one bubble. Calculate its coordinates and name the bucket and field to separate territories.",
+          "answer": "Coordinates are 480 ($K) and 2400 units from default aggregation; add Territory to Details to plot four bubbles."
+        },
+        {
+          "instruction": "For a waterfall chart using Territory in Category and Variance in Y Axis, compute net variance and classify bars by default color.",
+          "answer": "Net variance is +15 ($K) (25+10-15-5); New York and Ohio appear green, while Texas and Oregon appear red."
+        },
+        {
+          "instruction": "A Filled Map flags New York with a warning icon. State the Column tools fix and the visual allowing page-wide Territory filtering.",
+          "answer": "New York is ambiguous between city and state, so set Data Category to State under Column tools; add an on-canvas Territory slicer."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Audit Branch Claims in Power Query",
+      "page": 232,
+      "scenario": "Meera audits branch travel claims in Power Query Editor. Converting Amount to Whole Number triggers a DataFormat.Error on non-numeric entries. Audit rules require isolating error rows first for review, then replacing errors with 0 before grouping by Branch. To pull each branch's highest claim from a grouped All rows column named Claims, use Table.Max([Claims], \"Column\"). Finally, external reviewers need a static archive copy kept off the public internet.",
+      "data": {
+        "headers": [
+          "Branch",
+          "Voucher",
+          "Amount",
+          "ErrorCheck"
+        ],
+        "rows": [
+          [
+            "North",
+            "V101",
+            "1200",
+            "Valid"
+          ],
+          [
+            "North",
+            "V102",
+            "1800",
+            "Valid"
+          ],
+          [
+            "North",
+            "V103",
+            "NA",
+            "Error"
+          ],
+          [
+            "South",
+            "V201",
+            "900",
+            "Valid"
+          ],
+          [
+            "South",
+            "V202",
+            "1500",
+            "Valid"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Name the cell-level error action to isolate V103 for review, then compute the North branch Sum after replacing errors with 0.",
+          "answer": "Use Keep errors to isolate V103 as an audit table; after Replace errors with 0, North totals 3000 (1200 + 1800 + 0)."
+        },
+        {
+          "instruction": "Write the M expression to extract each branch's highest Amount record from Claims and identify South's winning voucher and amount.",
+          "answer": "Table.Max([Claims], \"Amount\") returns each branch's top record; for South, V202 wins at 1500 because 1500 exceeds 900."
+        },
+        {
+          "instruction": "Select the right Power BI output option for the external reviewers and state why Publish to web violates the audit rule.",
+          "answer": "Select Export to PDF for a static, archivable snapshot; Publish to web exposes the report publicly to anyone on the internet."
+        }
+      ]
+    }
+  ]
+}

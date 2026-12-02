@@ -1,0 +1,166 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "P2P Three-Way Match Audit",
+      "page": 236,
+      "scenario": "You are auditing four payable invoices for Kestrel Foods Ltd before an Oracle Fusion payment run. Policy requires each invoice to match an Open approved PO from an approved vendor, bill no more than received quantity in My Receipts, and match PO unit price. Exceptions remain on hold.",
+      "data": {
+        "headers": [
+          "Invoice",
+          "PO and Vendor",
+          "Qty PO / Rec / Inv",
+          "Unit Price PO / Inv"
+        ],
+        "rows": [
+          [
+            "INV-101",
+            "PO-41 Open, Approved",
+            "10 / 10 / 10",
+            "50 / 50"
+          ],
+          [
+            "INV-102",
+            "PO-42 Open, Approved",
+            "20 / 15 / 20",
+            "40 / 40"
+          ],
+          [
+            "INV-103",
+            "No PO, Unapproved",
+            "0 / 0 / 8",
+            "0 / 60"
+          ],
+          [
+            "INV-104",
+            "PO-44 Pending, Approved",
+            "12 / 12 / 12",
+            "30 / 35"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Identify the single invoice ready for validation with its USD total, and diagnose the control failure on each remaining invoice.",
+          "answer": "INV-101 passes for 500 USD (10 x 50). INV-102 bills 5 unreceived units, INV-103 lacks a PO with an unapproved vendor, and INV-104 links to a Pending PO with a 5 USD price excess."
+        },
+        {
+          "instruction": "Calculate total billed USD held across the three failed invoices and the revised payable amount for INV-102 at received quantity.",
+          "answer": "Held invoices total 1,700 USD (800 plus 480 plus 420). Correcting INV-102 to 15 received units at 40 USD yields 600 USD payable, avoiding 200 USD overbilling."
+        },
+        {
+          "instruction": "Name the Oracle Fusion screen path to verify INV-101 distributions after payment and the scheduled report to monitor unpaid overdue balances.",
+          "answer": "Open Manage Payments, click INV-101 under Paid Invoices, and inspect View Distributions; then run the Supplier Balance Aging Report to track overdue vendor balances."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "O2C Cutoff and Receivables Reconciliation",
+      "page": 266,
+      "scenario": "Banyan Textiles Inc is auditing month-end Oracle Fusion Order-to-Cash balances. Invoices generate only after Ship Confirm moves a staged shipment to Interfaced and the order line to Awaiting Billing, followed by Autoinvoice import. Receipts reduce receivables once applied and posted. SO-703 is 45 days past due.",
+      "data": {
+        "headers": [
+          "Order",
+          "Current Status",
+          "Order / Billed USD",
+          "Receipt Applied USD"
+        ],
+        "rows": [
+          [
+            "SO-701",
+            "Staged, Ready to Interface",
+            "400 / 0",
+            "0"
+          ],
+          [
+            "SO-702",
+            "Awaiting Billing, Interfaced",
+            "600 / 0",
+            "0"
+          ],
+          [
+            "SO-703",
+            "Billed, Complete",
+            "500 / 500",
+            "350"
+          ],
+          [
+            "SO-704",
+            "Billed, Complete",
+            "300 / 300",
+            "300"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "State the exact next Oracle Fusion action required for SO-701 and SO-702 to reach Complete invoice status.",
+          "answer": "For SO-701, enter a shipping method and run Ship Confirm in Manage Shipments. For SO-702, run Import Receivables Transactions Using Autoinvoice and inspect the Execution Report for rejected lines."
+        },
+        {
+          "instruction": "Compute total billed USD, applied receipts, and open receivables across all orders, plus the debit and credit posted for SO-704's receipt.",
+          "answer": "Billed sales total 800 USD and applied receipts total 650 USD, leaving 150 USD open on SO-703. Posting SO-704's receipt debits Cash 300 USD and credits Receivable 300 USD."
+        },
+        {
+          "instruction": "Assign SO-703 to its Collections Aging 4 Bucket interval and name the General Accounting page used to drill from balances to journal lines.",
+          "answer": "At 45 days overdue, SO-703 falls in the 31 to 60 days past due bucket. Open Inquire on Detail Balances in General Accounting to drill into journal lines."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Fusion Audit Configuration and Log Review",
+      "page": 282,
+      "scenario": "Vanguard Retail Corp enabled Oracle Fusion auditing and tested change tracking before reviewing read-only Audit Reports. Policy requires logging both Payables common option edits and Procurement supplier edits, with Synchronization run after setup or flexfield patches. Audit Reports always mandate a Date Range.",
+      "data": {
+        "headers": [
+          "Area or Log Entry",
+          "Setting or Event",
+          "User / Date",
+          "Audit Status"
+        ],
+        "rows": [
+          [
+            "Manage Audit Policies",
+            "Fusion Audit Level: Auditing",
+            "Admin / 02-May",
+            "Active"
+          ],
+          [
+            "Payables FinancialsOptionVO",
+            "Audit Top Node ticked, VO blank",
+            "Admin / 02-May",
+            "Not Synchronized"
+          ],
+          [
+            "Audit Report Row 1",
+            "Update Supplier Inactive Date",
+            "R.Mehta / 04-May",
+            "Logged"
+          ],
+          [
+            "Audit Report Row 2",
+            "Update Bills Payable Account",
+            "P.Rao / 05-May",
+            "Missing in Report"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Diagnose why P.Rao's 05-May update to Bills Payable Account is missing from Audit Reports even though Audit Top Node was selected.",
+          "answer": "FinancialsOptionVO stays unchecked until its attributes are explicitly added via Actions and Create, and Actions and Synchronize was never run to complete Payables audit enablement."
+        },
+        {
+          "instruction": "Outline how to verify tracking after fixing FinancialsOptionVO and state what step keeps chart of account flexfields audited after future patches.",
+          "answer": "An independent authorized test user in the sandbox should apply an approved synthetic change, review the generated audit records, and rerun synchronization on configured attributes after authorized flexfield changes without altering production settings."
+        },
+        {
+          "instruction": "List the mandatory filter, two narrowing filters, and export step in Tools and Audit Reports to isolate R.Mehta's 04-May supplier edit.",
+          "answer": "Enter the required Date Range covering 04-May, filter by User R.Mehta and Product Procurement, click Search, and export the Search Results table to Excel."
+        }
+      ]
+    }
+  ]
+}

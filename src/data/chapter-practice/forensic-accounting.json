@@ -1,0 +1,280 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Tracing Unreported Income via Net Worth Theory",
+      "page": 5,
+      "scenario": "You are tracing unreported income for trader Rohan Kulkarni for FY 2023-24 using Net Worth Theory. Net worth equals assets minus liabilities. Gross income equals the net worth increase plus personal spending. Deduct verified prior hoarded cash and reported tax-return income to find additional unreported income.",
+      "data": {
+        "headers": [
+          "Item (FY 2023-24)",
+          "Amount (Rs. Lakh)"
+        ],
+        "rows": [
+          [
+            "Opening Net Worth (01.04.2023)",
+            "28.00"
+          ],
+          [
+            "Closing Assets (31.03.2024)",
+            "64.00"
+          ],
+          [
+            "Closing Liabilities (31.03.2024)",
+            "19.00"
+          ],
+          [
+            "Personal and Family Spending",
+            "9.50"
+          ],
+          [
+            "Verified Prior Hoarded Cash",
+            "3.50"
+          ],
+          [
+            "Income Reported in Tax Return",
+            "16.00"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compute closing net worth and the net worth increase for FY 2023-24.",
+          "answer": "Closing net worth is Rs. 45.00 lakh (64.00 minus 19.00), so net worth increased by Rs. 17.00 lakh (45.00 minus 28.00)."
+        },
+        {
+          "instruction": "Calculate estimated gross income and additional unreported income after adjusting for hoarded cash.",
+          "answer": "Gross income is Rs. 26.50 lakh (17.00 plus 9.50); subtracting Rs. 3.50 lakh hoarded cash and Rs. 16.00 lakh reported income leaves Rs. 7.00 lakh unreported."
+        },
+        {
+          "instruction": "If Rohan's bank statements show high monthly credit card repayments without spending breakdowns, name the next document to obtain and one insight it reveals.",
+          "answer": "Obtain credit card statements directly; they expose the nature of spending, hidden asset purchases, and financial credibility via account-turnover credit limits."
+        }
+      ],
+      "descriptiveAnswers": [
+        "Traditional auditing uses the saying that an auditor is a watchdog and not a bloodhound, meaning a regular auditor keeps a steady eye on financial statements without actively hunting for hidden misconduct. For a forensic accountant, the training material reverses this view: like a bloodhound bred for tracking, the forensic accountant takes an assertive, investigative approach, actively hunting for concealed information and probing down to grassroots transaction levels to uncover potential financial crimes and manipulation.",
+        "Net Worth Theory is an investigative method mainly used to trace unreported income and tax evasion over a financial year. The forensic accountant computes the taxpayer's net worth (total assets minus total liabilities) at the beginning and end of the period, subtracts opening net worth from closing net worth to find the increase in net worth, and adds personal and family spending during the year to estimate gross income. After reducing verified cash hoarded from earlier years, the adjusted gross income is compared against income declared in Income Tax Returns, and any positive difference indicates unreported or additional income.",
+        "Expenditure Theory is used to estimate unreported taxable income when direct verification from accounts is not feasible. Specifically, it applies when no books of accounts are maintained, when books are unavailable, when existing accounting records are inadequate, when the taxpayer withholds records, or when the taxpayer has no visible or identifiable assets. By comparing total cash uses against total cash sources for a period, any significant excess of spending over known sources signals estimated funds from unknown sources.",
+        "Bank statements reflect payments made to settle credit card bills, but they do not reveal what the money actually bought. Examining credit card statements fills this gap by exposing the exact nature of the subject's spending and potential purchases of hidden assets. Furthermore, because financial institutions fix credit card limits based on account turnover and credits, the credit limit and statement history help a forensic accountant assess the person's financial credibility and underlying income level.",
+        "Investigation using financial data gathers documentary and asset records across twelve areas to verify a subject's true income and wealth. It begins by searching business and residential premises for physical cash, bank statements, and investment papers, checking public records and property taxes for registered properties, and reviewing life insurance premiums and home improvements. Investigators also inspect individual tax returns, Form 26AS, AIS, GST portals, financial statements of entities where stakes are held, bank statements obtained directly from banks for cash and fixed deposits, credit card statements, living expenses, vehicle registration and insurance records for ownership and hypothecation, and securities data such as dividends and depository charges."
+      ]
+    },
+    {
+      "id": "2",
+      "title": "FAIS Compliance and Statutory Triage Lab",
+      "page": 24,
+      "scenario": "You lead a forensic accounting engagement at Kaveri Components Ltd. Under FAIS rules, original invoices are primary evidence to be locked or sealed, interviews must be one-on-one after gathering data, communication lists must change if primary stakeholders are implicated, and court testimony owes paramount duty to the court.",
+      "data": {
+        "headers": [
+          "Event",
+          "Observed Situation",
+          "Additional Fact"
+        ],
+        "rows": [
+          [
+            "E1",
+            "Managing Director suspected in false inventory filings",
+            "MD is currently the primary reporting stakeholder"
+          ],
+          [
+            "E2",
+            "Original signed vendor bills and certified bank copies collected",
+            "CFO refused to hand over warehouse logs"
+          ],
+          [
+            "E3",
+            "Team plans a joint interview of two clerks before collecting ERP data",
+            "Venue is a private room during business hours"
+          ],
+          [
+            "E4",
+            "Audit Committee asks you to soften findings during court testimony",
+            "Findings are backed by verified evidence"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "For Event E1 and Event E2, identify the required FAIS 250 communication action and how to classify and handle the E2 records and refusal under FAIS 320.",
+          "answer": "Revise the stakeholder list to bypass the implicated MD (FAIS 250); classify originals as primary and certified copies as secondary, lock originals under seal, and report CFO non-cooperation (FAIS 320)."
+        },
+        {
+          "instruction": "Diagnose two FAIS 340 procedural breaches in Event E3 and rewrite the compliant sequence.",
+          "answer": "Breaches are interviewing before data collection and interviewing two clerks together; first finish gathering ERP data, then interview one clerk at a time in that private room."
+        },
+        {
+          "instruction": "Decide your legal duty in Event E4 under FAIS 360 and name the Companies Act sections penalizing false statements and fraud.",
+          "answer": "Refuse to alter facts because FAIS 360 puts paramount duty on the court for impartial testimony; false statements attract Section 448 and fraud punishment under Section 447."
+        }
+      ],
+      "descriptiveAnswers": [
+        "FAIS 250 establishes protocols for clear, continuous, confidential, two-way communication of essential and significant matters with stakeholders across an engagement while maintaining proper etiquette. Key procedures include preparing an initial stakeholder list and assigning who will communicate with each party, keeping that list dynamic by adding or removing contacts as the assignment progresses, and choosing appropriate formats such as oral discussions or voice recordings. When an expert participates, FAIS 230 requirements must be considered, and if primary stakeholders are implicated in fraud, the professional must revise the stakeholder list to redirect reporting appropriately.",
+        "Under FAIS 310, planning must follow a structured, process-driven approach using checklists, adjusted for the nature of the engagement (such as financial statement fraud, corruption, or asset misappropriation) and familiarity with stakeholders, while allocating sufficient time on complex assignments for data gathering, interviews, and analysis. Six core aspects must be kept in mind: keeping the plan specific to the subject matter, keeping it dynamic so it adapts to emerging findings, aligning it with the engagement scope, understanding and incorporating risks, identifying interested stakeholders, and allocating resources based on engagement needs.",
+        "Under FAIS 510, a forensic accounting and investigation report must present findings and supporting evidence in a structured written document that enables stakeholders to reach factual conclusions. Its main items include a covering letter, an executive summary, the title, addressee, and distribution list, the scope and objectives of the assignment, the approach and broad work procedures followed, references to any experts used and to FAIS or other standards, detailed findings, assumptions, limitations, and disclaimers, and clear conclusions. The report must also satisfy key quality attributes by being unbiased, factual, clear and unambiguous, transparent, chronological, aligned with objectives, and restricted in circulation.",
+        "As outlined in the training material, Section 447 of the Companies Act, 2013 deals with punishment for fraud and is cross-referenced in multiple provisions covering directors, key managerial personnel, auditors, and officers. Specifically, Section 7(5) addresses fraud in company registration, Section 36 covers inducing people to invest money, Section 75 deals with accepting deposits with intent to defraud, Section 206(4) covers conducting business for fraudulent or unlawful purposes, Sections 213 and 339(3) address conducting business to defraud creditors, Section 229 covers furnishing false statements or mutilating and destroying documents, Section 251(1) addresses applying to strike off a company's name to evade liabilities or deceive, and Section 448 addresses making false statements in returns, reports, certificates, financial statements, prospectuses, or other documents.",
+        "Because forensic engagements may extend to court proceedings, FAIS 320 groups evidence into three classifications that guide how records are gathered and preserved. First, evidence is classified as primary evidence (original documents) or secondary evidence (certified copies of original documents). Second, it is classified by medium into oral evidence obtained during interviews or inquiries, documentary evidence such as invoices and purchase orders, and electronic evidence maintained in digital form. Third, it distinguishes technical evidence generated by mechanical devices like electronic meters from camera evidence consisting of photographs or visual images of the subject matter."
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Reconciling Manipulated Financial Statements",
+      "page": 34,
+      "scenario": "Deccan Fabrics Ltd. reported FY 2023-24 net profit of Rs. 120.00 lakh before your review flagged four entries. Under accounting rules, consignment transfers and fake invoices are not sales, routine repairs must be expensed immediately, and non-arm's-length sister-firm deals require disclosure.",
+      "data": {
+        "headers": [
+          "Entry",
+          "Recorded Practice",
+          "Figures (Rs. Lakh)"
+        ],
+        "rows": [
+          [
+            "J1",
+            "Consignment dispatch booked as sale; stock cost removed",
+            "Sale 22.00; Cost 14.00"
+          ],
+          [
+            "J2",
+            "Fake invoice billed to nonexistent customer; zero dispatch",
+            "Sale 12.00"
+          ],
+          [
+            "J3",
+            "Routine repair capitalized as asset; 10 percent depreciation booked",
+            "Repair 15.00; Depr 1.50"
+          ],
+          [
+            "J4",
+            "Undisclosed purchase from sister firm below arm's-length price",
+            "Discount 18.00"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Classify J1, J2, J3, and J4 into Time Manipulation, Entry Falsification, or Improper Disclosure.",
+          "answer": "J1 is Time Manipulation (early revenue), J2 is Entry Falsification (fictitious revenue), J3 is Time Manipulation or Entry Falsification (expense postponement by capitalization), and J4 is Improper Disclosure (undisclosed related-party self-dealing)."
+        },
+        {
+          "instruction": "Compute the profit overstatement from J1, J2, and J3 and reconcile adjusted net profit from Rs. 120.00 lakh.",
+          "answer": "Overstatements are Rs. 8.00 lakh (J1: 22.00 minus 14.00), Rs. 12.00 lakh (J2), and Rs. 13.50 lakh (J3: 15.00 minus 1.50), totaling Rs. 33.50 lakh; adjusted profit is Rs. 86.50 lakh."
+        },
+        {
+          "instruction": "Name one financial statement red flag and one prevention control that would detect J2 and J4 early.",
+          "answer": "Unusual growth in receivables days and cash-to-revenue mismatch flag J2, while scrutinizing related-party deals and having skeptical board directors deter J4."
+        }
+      ],
+      "descriptiveAnswers": [
+        "Ponzi schemes are fraudulent investment arrangements that promise unusually high returns on fixed-term deposits without genuinely investing the funds collected. Because there is no legitimate business generating revenue or profits, the operators pay promised returns to earlier investors directly using money brought in by newer investors. Once fresh investor inflows slow down or stop, the scheme inevitably collapses and participants lose even their principal, as illustrated in the training material by Indian cases including Anubhav Plantations, the Saradha Chit Fund scam, and Sanjivani Credit Cooperative Society.",
+        "Entry falsification, or entry manipulation, distorts financial statements through three main categories: fictitious revenues, manipulation of liabilities and expenses, and manipulation of asset values. Perpetrators create fictitious revenues by fabricating sales to existing or nonexistent customers or misclassifying insurance claims, fixed asset sales, or purchase returns as sales. They manipulate liabilities and expenses by swapping short-term and long-term debt, capitalizing current expenses, retaining old book debts, writing liabilities into income, adjusting expenses against reserves, or omitting unpaid incurred expenses, while inflating asset values by overstating inventory prices or quantities, classifying long-term investments as short-term, ignoring drops in investment value, capitalizing revenue costs, or presenting sister-company investments as advances.",
+        "Warning signs of financial statement fraud include single-person dominance in management, ineffective communication, recurring negative cash flows despite reported profits, restrictions placed on auditors' access to people or records, and unusually rapid profit growth compared with industry peers. Additional red flags are highly complex transactions concentrated near period end, significant related-party deals outside the ordinary course of business, bank accounts or branches in tax-holiday zones lacking clear business links, a history of legal violations, attempts to justify inappropriate accounting, unusual growth in receivables days, direct sales recorded at headquarters that do not conduct direct sales, frequent misclassifications, unusual financial ratios, and liabilities consistently exceeding assets."
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Multi-Portal Forensic Screening Simulation",
+      "page": 46,
+      "scenario": "You are performing a fictional forensic data-screening exercise for a company reporting Rs. 36 cr in receivables against Rs. 45 cr in revenue (tested against a fictional >50% screen threshold), an anonymized MCA record showing shared synthetic director ID DIR-02 at a vendor supplying 70% of purchases, five consecutive late GST returns, and a payroll listing of 12 entries compared with 7 registered employees.",
+      "data": {
+        "headers": [
+          "Source Extract",
+          "Observed Record",
+          "Comparison Benchmark"
+        ],
+        "rows": [
+          [
+            "Financials (FY 23-24)",
+            "Trade Receivables Rs. 36.00 cr; Revenue Rs. 45.00 cr",
+            "Fictional screening threshold: more than 50%"
+          ],
+          [
+            "MCA Master Data",
+            "Anonymized fictional MCA record shows synthetic director ID DIR-02 belongs to the same individual on the boards of both the company and the vendor supplying 70% of purchases.",
+            "Surya Gems supplies 70 percent of purchases"
+          ],
+          [
+            "GST Portal Lookup",
+            "GSTIN active; GSTR-3B filed 45 to 60 days late for 5 straight months",
+            "Monthly filings due on time"
+          ],
+          [
+            "Payroll vs PF Register",
+            "12 clerks paid in cash; only 7 appear in PF records",
+            "HR records and eligibility remain to be checked"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Calculate the Receivables-to-Sales percentage using (Trade Receivables / Revenue) x 100 and diagnose what it indicates for a retail jeweller.",
+          "answer": "Receivables of Rs. 36 cr divided by Rs. 45 cr revenue equal 80%, which exceeds the fictional >50% screen threshold and flags the balance for targeted analytical review rather than proving an industry-rule breach or misstatement."
+        },
+        {
+          "instruction": "What follow-up checks do the shared synthetic director ID and late GST filings warrant?",
+          "answer": "Shared synthetic director ID DIR-02 at a vendor supplying 70% of purchases signals a potential undisclosed relationship to investigate without accusation, while five consecutive late GST returns warrant structured compliance follow-up."
+        },
+        {
+          "instruction": "Compare the 12 payroll entries against the 7 registered employees and state the appropriate verification procedure without concluding fraud.",
+          "answer": "The five unmatched rows between 12 payroll entries and 7 registered employees should be verified against HR records and PF eligibility criteria without jumping to a fraud conclusion."
+        }
+      ],
+      "descriptiveAnswers": [
+        "Ghost employees are nonexistent workers maintained on an organization's payroll so that salary payouts can be misappropriated, spanning deceased employees retained in records, resigned staff kept on the rolls, and wholly fictitious profiles for people never actually employed, often disbursed in cash. Forensic detection and corroboration focus on reconciling internal payroll registers against independent statutory records—particularly scrutinizing Provident Fund records to identify workers receiving wages without matching statutory contributions—verifying cash salary disbursements, and independently corroborating employee existence, identity documentation, and active service rather than relying solely on internal HR profiles.",
+        "The Ministry of Corporate Affairs portal lets even unregistered guest users search Company or LLP Master Data by company name or CIN to examine active status, filing regularity, borrowings, registered charges, and director listings. Clicking a director's Director Identification Number (DIN) displays every company in which that individual holds a directorship and reveals any disqualifications. By cross-checking overlapping directorships against purchase ledgers, sales records, and commission payments, a forensic accountant can uncover hidden conflicts of interest and undisclosed related-party transactions, such as a director of a buying company simultaneously directing a major supplier and receiving turnover-based commissions."
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Fraud Diamond Diagnosis and Control Design",
+      "page": 54,
+      "scenario": "Vindhya Agro Ltd., a listed company, announced Q1 results will release in two weeks. Four market analysts forecast 14 to 18 percent profit growth, but draft actual growth is 5 percent. Under the Fraud Diamond, fraud needs Opportunity, Incentive, Rationalisation, and Capability; removing even one element prevents fraud.",
+      "data": {
+        "headers": [
+          "Case Factor",
+          "Observed Detail at Vindhya Agro Ltd.",
+          "Control Gap"
+        ],
+        "rows": [
+          [
+            "Market Pressure",
+            "CFO fears sharp share price drop if 5 percent growth is published",
+            "No independent review of forecast gap"
+          ],
+          [
+            "Internal Mindset",
+            "CFO tells controller that peers routinely smooth quarterly numbers",
+            "Weak ethical tone at top"
+          ],
+          [
+            "Access and Skill",
+            "CFO holds final ERP journal approval and knows complex revenue timing rules",
+            "Same officer prepares and approves adjustments"
+          ],
+          [
+            "Staff Oversight",
+            "Junior accounts clerk notices unusual entries but stays silent",
+            "No internal audit review or staff rotation"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Map the four Fraud Diamond elements to the exact facts in the Vindhya Agro table.",
+          "answer": "Incentive is fearing a share price drop at 5 percent versus 14 to 18 percent forecasts; Rationalisation is claiming peers smooth numbers; Opportunity is single-officer preparation and approval; Capability is the CFO's top position and technical accounting expertise."
+        },
+        {
+          "instruction": "Explain why the junior accounts clerk could not commit this specific fraud even if facing personal financial pressure.",
+          "answer": "The clerk lacks Capability and Opportunity at the top-management level, lacking organizational authority to alter published quarterly statements and lacking final ERP journal approval."
+        },
+        {
+          "instruction": "Design two targeted deterrence controls from the chapter and specify which Fraud Diamond element each directly blocks.",
+          "answer": "Enforce segregation of duties with periodic staff rotation plus independent internal audit to block Opportunity, and establish a strong ethical tone at the top to counter Rationalisation."
+        }
+      ],
+      "descriptiveAnswers": [
+        "Incentive in the Fraud Triangle refers to the motivating pressure or financial need that instigates a person to commit fraud, and it must coexist with opportunity and rationalisation for fraud to materialize. Incentives can arise from urgent personal financial crises beyond normal earnings, such as sudden medical expenses for a close relative, or from corporate pressures in listed companies when actual quarterly profit growth falls well below analyst forecasts and directors fear a steep share price drop and loss of credibility. Where no compelling financial or situational pressure exists, fraud will not occur even if opportunity and rationalisation are present.",
+        "Capability is the fourth element added by the Fraud Diamond to the three Fraud Triangle factors, reflecting whether an individual can practically carry out and conceal a specific fraud. It comprises four key traits: occupying the right organizational position to commit the act (such as top management rather than a junior supervisor in financial statement manipulation), possessing the technical expertise to execute it effectively, enduring the ongoing stress and fear of exposure, and having the skill to tell consistent lies repeatedly to cover earlier falsehoods.",
+        "Effective fraud prevention and deterrence require proactive organizational controls rather than reactive responses after losses happen. Key measures include setting a strong ethical tone at the top through clear internal control policies and procedures, continuously monitoring and evaluating business plans and controls, and establishing an independent internal audit mechanism to provide ongoing third-eye oversight. Organizations should also monitor employee living standards and whereabouts, enforce segregation of duties, and rotate staff at reasonable intervals so that opportunities to commit and override controls are minimized."
+      ]
+    }
+  ]
+}

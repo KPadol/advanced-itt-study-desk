@@ -1,4 +1,5 @@
 import type { Question } from '../types'
+import officialQuestionText from './official-question-text.json'
 
 type Entry = [prompt: string, options: string[], answer: number, explanation: string, page: string, trap?: string]
 
@@ -9,12 +10,14 @@ function bank(chapterId: string, source: Question['source'], entries: Entry[]): 
 }
 
 type LinkedQuestion = [printedPage: number, answer: number, explanation: string, notesPage: string, trap?: string]
+const printedQuestions: Record<string, Pick<Question, 'prompt' | 'options'>[]> = officialQuestionText['forensic-accounting']
 
 function references(chapterId: string, entries: LinkedQuestion[]): Question[] {
+  const section = `Chapter ${chapterId}`
   return entries.map(([questionPage, answer, explanation, page, trap], index) => ({
     id: `${chapterId}-textbook-${index + 1}`, chapterId, source: 'textbook',
-    prompt: `Chapter ${chapterId} · Question ${index + 1}`, options: ['Option A', 'Option B', 'Option C', 'Option D'],
-    answer, explanation, page, trap, reference: { section: `Chapter ${chapterId}`, number: index + 1, questionPage },
+    ...printedQuestions[section][index],
+    answer, explanation, page, trap, reference: { section, number: index + 1, questionPage },
   }))
 }
 
@@ -48,8 +51,8 @@ export const questions = [
     [56, 0, 'Rationalisation is the individual’s justification. Incentive is the relevant pressure or motivation.', '52–53'],
   ]),
   ...bank('1', 'practice', [
-    ['What is the estimated unreported income for Baburao in FY 2019–20 after the demonstrated cash hoard adjustment?', ['₹14,87,519', '₹10,22,519', '₹23,17,621', '₹38,05,140'], 1, '₹38,05,140 − ₹4,65,000 − ₹23,17,621 = ₹10,22,519.', '4–5', 'Apply the prior-period cash hoard once. The unadjusted result is ₹14,87,519.'],
-    ['Using Manavalan’s inputs as listed, what are the estimated funds from unknown sources?', ['₹13,40,000', '₹30,40,250', '₹17,00,250', '₹16,15,250'], 2, 'Cash uses of ₹30,40,250 less sources of ₹13,40,000 equals ₹17,00,250.', '9'],
+    ['Baburao’s reconstructed gross income for FY 2019–20 is ₹38,05,140. Prior-period cash of ₹4,65,000 funded current spending and reported income was ₹23,17,621. What is the estimated unreported income?', ['₹14,87,519', '₹10,22,519', '₹23,17,621', '₹38,05,140'], 1, '₹38,05,140 − ₹4,65,000 − ₹23,17,621 = ₹10,22,519.', '4–5', 'Apply the prior-period cash hoard once. The unadjusted result is ₹14,87,519.'],
+    ['Manavalan’s cash uses total ₹30,40,250 and his identified cash sources total ₹13,40,000. What are the estimated funds from unknown sources?', ['₹13,40,000', '₹30,40,250', '₹17,00,250', '₹16,15,250'], 2, 'Cash uses of ₹30,40,250 less sources of ₹13,40,000 equals ₹17,00,250.', '9'],
   ]),
   ...bank('2', 'practice', [
     ['An agency controls collection of the evidence on which the professional relies. Which standards should the professional connect?', ['FAIS 230 and 420', 'FAIS 240 and 510', 'FAIS 130 and 430', 'FAIS 310 and 610'], 1, 'FAIS 240 asks the professional to disclose agency-controlled collection and reliance in line with FAIS 510.', '22, 28', 'FAIS 230 applies to an expert’s work, a separate scenario.'],

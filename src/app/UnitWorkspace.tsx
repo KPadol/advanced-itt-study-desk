@@ -5,12 +5,14 @@ import { chapterKey, getUnit, unitOpeningPage, unitPath } from '../data/syllabus
 import type { Chapter, Unit, UnitContent } from '../data/types'
 import { getChapterStudy } from '../data/chapter-study'
 import type { CardVisual, ChapterStudy } from '../data/chapter-study'
+import { getPracticeCase } from '../data/chapter-practice'
 import { unitIcons } from '../components/ui/StudyUI'
 import { FraudModel, InvestigationWorkpaper, RatioWorkpaper, TopicLab } from '../components/interactive/Labs'
 import { Quiz } from '../components/interactive/Quiz'
 import { useProgress } from './progress'
 import { pageLink } from '../data/book-sources'
 import { ChapterTool } from '../components/interactive/ChapterTools'
+import { ChapterPracticeCase } from '../components/interactive/PracticeCase'
 
 const studyModes = [
   { name: 'Chapter Summary', path: '', icon: BookOpen },
@@ -100,7 +102,7 @@ function ActiveUnit({ unit, content, mode }: { unit: Unit; content: UnitContent;
               </article>
             })}
           </section>
-          <Practice unitId={unit.id} chapter={chapter} />
+          <Practice unitId={unit.id} chapter={chapter} sourceLink={sourceLink} />
           <Link to={`${base}/mcq-arena?chapter=${chapter.id}`} className="button primary"><ClipboardList size={17} aria-hidden="true" /> Practise this chapter</Link>
         </div>
       </>}
@@ -168,17 +170,25 @@ function UnitCheatSheets({ unit, chapters, sourceLink }: { unit: Unit; chapters:
   </section>
 }
 
-function Practice({ unitId, chapter }: { unitId: string; chapter: Chapter }) {
+function Practice({ unitId, chapter, sourceLink }: { unitId: string; chapter: Chapter; sourceLink: (page: number) => string }) {
   const [opened, setOpened] = useState(false)
+  const practice = getPracticeCase(unitId, chapter.id)
   return <details className="panel chapter-practice" onToggle={event => { if (event.currentTarget.open) setOpened(true) }}>
     <summary><FlaskConical size={17} aria-hidden="true" /> Hands-on practice</summary>
     {opened && <div className="chapter-practice-content">
+      {practice && <ChapterPracticeCase practice={practice} sourceUrl={sourceLink(practice.page)} />}
       {unitId === 'forensic-accounting' && chapter.id === '1' && <InvestigationWorkpaper />}
       {unitId === 'forensic-accounting' && chapter.id === '5' && <FraudModel />}
       <ChapterTool unitId={unitId} chapterId={chapter.id} />
       <TopicLab lab={chapter.lab} />
       {unitId === 'forensic-accounting' && chapter.id === '4' && <RatioWorkpaper />}
-      {chapter.prompts?.length ? <section className="panel study-block descriptive"><h3>Textbook descriptive questions</h3><ol>{chapter.prompts.map(prompt => <li key={prompt}>{prompt}</li>)}</ol></section> : null}
+      {chapter.prompts?.length ? <section className="panel study-block practice-written">
+        <h3>Textbook descriptive questions</h3>
+        {chapter.prompts.map((prompt, index) => <details key={prompt}>
+          <summary>{prompt}</summary>
+          <p>{practice?.descriptiveAnswers?.[index]}</p>
+        </details>)}
+      </section> : null}
     </div>}
   </details>
 }

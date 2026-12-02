@@ -1,0 +1,460 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Triage Security Alerts at Veridian Accounting",
+      "page": 66,
+      "scenario": "Veridian Accounting reviews four daily security alerts across its client portal and billing workstations. Policy rules: assign Confidentiality, Integrity, or Availability as primary CIA impact; require IPsec encryption for unencrypted transit interception, host-based IDS review for unauthorized DMZ forwarding, and spam-filter quarantine plus offline restore for infected email attachments.",
+      "data": {
+        "headers": [
+          "Alert ID",
+          "Observed Event",
+          "Segment",
+          "Downtime (min)"
+        ],
+        "rows": [
+          [
+            "AL-101",
+            "Unencrypted client ledger packets captured on wire",
+            "External link",
+            "0"
+          ],
+          [
+            "AL-102",
+            "Unauthorized utility forwards traffic to internal billing server",
+            "Public DMZ",
+            "15"
+          ],
+          [
+            "AL-103",
+            "Invoice attachment encrypts payroll files on two PCs",
+            "Office LAN",
+            "90"
+          ],
+          [
+            "AL-104",
+            "Traffic flood from 800 hosts saturates client portal",
+            "Web gateway",
+            "45"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Classify AL-102 and AL-104 by attack type and primary CIA impact, then sum total recorded downtime across all four alerts.",
+          "answer": "AL-102 is port redirection (Confidentiality/Access risk) and AL-104 is a DDoS attack (Availability); total downtime is 0 + 15 + 90 + 45 = 150 minutes."
+        },
+        {
+          "instruction": "Select the policy-mandated defensive control for AL-101 and AL-102.",
+          "answer": "Enforce IPsec tunnel encryption for AL-101 so captured packets show only ciphertext, and apply host-based IDS with strict trust models on the DMZ for AL-102."
+        },
+        {
+          "instruction": "Identify the malware type in AL-103 and state the immediate two-step policy response.",
+          "answer": "AL-103 is ransomware; quarantine the mail source via spam filters and restore encrypted payroll files from offline backups."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Audit Wire Controls at Kestrel Finance",
+      "page": 75,
+      "scenario": "Kestrel Finance enforces triple controls for wires above Rs. 50,000: separate employees must create, approve, and release the transfer, and MFA must verify release. Daily end-of-day reconciliation flags any transfer missing a control or exceeding the Rs. 200,000 daily single-user cap.",
+      "data": {
+        "headers": [
+          "Wire ID",
+          "Amount (Rs.)",
+          "Creator / Approver / Releaser",
+          "MFA Verified"
+        ],
+        "rows": [
+          [
+            "W-401",
+            "45000",
+            "Asha / Asha / Dev",
+            "Yes"
+          ],
+          [
+            "W-402",
+            "120000",
+            "Meera / Ravi / Ravi",
+            "Yes"
+          ],
+          [
+            "W-403",
+            "180000",
+            "Kiran / Neeraj / Puja",
+            "No"
+          ],
+          [
+            "W-404",
+            "220000",
+            "Sona / Dev / Meera",
+            "Yes"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Identify which wire IDs comply with all stated controls and calculate the total value of non-compliant wires.",
+          "answer": "Only W-401 complies because it is under Rs. 50,000; non-compliant wires (W-402, W-403, W-404) total 120,000 + 180,000 + 220,000 = Rs. 520,000."
+        },
+        {
+          "instruction": "Diagnose the exact control failure in W-402, W-403, and W-404.",
+          "answer": "W-402 breaks triple control since Ravi both approved and released; W-403 lacks MFA verification; W-404 breaches the Rs. 200,000 single-user cap by Rs. 20,000."
+        },
+        {
+          "instruction": "Recommend one immediate reconciliation action and one structural network safeguard to limit future intrusion liability.",
+          "answer": "Freeze settlement and escalate the Rs. 520,000 flagged items during same-day reconciliation, and layer a zero-trust network model with vendor due diligence."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Trace Layered Funds in Suspected Fraud",
+      "page": 88,
+      "scenario": "As part of a defensive bank transaction reconciliation exercise using anonymized role labels, you are reviewing five fictional ledger entries: an initial outgoing payment of Rs. 5,000, an unexpected Rs. 6,000 refund, a subsequent Rs. 150,000 outgoing payment, and two internal suspense-account reconciliation entries of Rs. 145,000 and Rs. 140,000. Your scope is strictly limited to defensive reconciliation, evidence retention, and escalation to the authorized bank fraud team.",
+      "data": {
+        "headers": [
+          "Step",
+          "Account Role",
+          "Channel",
+          "Amount (Rs.)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Customer Role (Victim)",
+            "Online Banking",
+            "5,000"
+          ],
+          [
+            "2",
+            "Counterparty Role (Refund)",
+            "Inbound Credit",
+            "6,000"
+          ],
+          [
+            "3",
+            "Customer Role (Victim)",
+            "Online Banking",
+            "150,000"
+          ],
+          [
+            "4",
+            "Suspense Account Role A",
+            "Reconciliation Entry",
+            "145,000"
+          ],
+          [
+            "5",
+            "Suspense Account Role B",
+            "Reconciliation Entry",
+            "140,000"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compute the victim's net financial loss across Steps 1 to 3 and explain why Step 2 is a classic fraud indicator.",
+          "answer": "The net loss is Rs. 149,000, calculated as Rs. 5,000 + Rs. 150,000 (Rs. 155,000 total outflow) minus the Rs. 6,000 refund. From a defensive evidence-review perspective, an unexpected refund can build misplaced trust and encourage larger subsequent transfers."
+        },
+        {
+          "instruction": "During a defensive evidence review of the internal ledger values (Rs. 150,000, Rs. 145,000, and Rs. 140,000), how should you classify the Rs. 10,000 difference across these figures?",
+          "answer": "Classify the Rs. 10,000 difference across the Rs. 150,000, Rs. 145,000, and Rs. 140,000 internal ledger values as unreconciled pending investigation. Retain the underlying ledger extracts, timestamps, and supporting vouchers for defensive review before drawing conclusions."
+        },
+        {
+          "instruction": "Specify the required defensive post-reconciliation handling and escalation actions for these transaction records.",
+          "answer": "Preserve all transaction statements and reconciliation logs under evidence-retention controls and escalate the complete record exclusively to the authorized bank fraud team."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Verify Forensic Hashes and Audit Scope",
+      "page": 94,
+      "scenario": "This lab tracks two distinct record groups: evidence-verification entries (EV-01 laptop image and EV-02 USB image) and audit-authorization entries (AU-01 authorised web audit and AU-02 proposed availability test). EV labels are separate from AU labels. For the EV entries, the displayed SHA-1 strings are abbreviated labels while full hash values are compared behind the scenes. For the AU labs, documented testing authorization, a signed NDA, and confirmed, approved scope boundaries govern whether testing may proceed.",
+      "data": {
+        "headers": [
+          "Item ID",
+          "Record Type",
+          "Recorded Value / Status",
+          "Target Check"
+        ],
+        "rows": [
+          [
+            "EV-01",
+            "Laptop Image SHA1",
+            "A9F4C21D (Acq) vs A9F4C21D (Lab)",
+            "Integrity match"
+          ],
+          [
+            "EV-02",
+            "USB Image SHA1",
+            "7B2E8810 (Acq) vs 7B2E881F (Lab)",
+            "Integrity match"
+          ],
+          [
+            "AU-01",
+            "White-Hat Web Audit",
+            "Signed contract: Yes, NDA: Yes, DoS: No",
+            "Start readiness"
+          ],
+          [
+            "AU-02",
+            "White-Hat Stress Test",
+            "Signed contract: Yes, NDA: No, DoS: Requested",
+            "Start readiness"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Review the EV-01 laptop image (abbreviated SHA-1: A9F4C21D vs. A9F4C21D) and EV-02 USB image (abbreviated SHA-1: 7B2E8810 vs. 7B2E881F), noting that full SHA-1 values are compared and EV entries are distinct from AU entries. Based on these hash comparisons, what next step should you take for each item?",
+          "answer": "For EV-01, the matching SHA-1 values (A9F4C21D vs. A9F4C21D, reflecting a full-value comparison) support integrity verification and allow the laptop image to proceed to case-rule examination. For EV-02, the mismatched SHA-1 values (7B2E8810 vs. 7B2E881F) indicate a potential integrity issue, so you should isolate the USB image and re-check the acquisition and hash verification steps before any further examination."
+        },
+        {
+          "instruction": "Decide whether AU-01 and AU-02 are authorized to begin, and state which test activity remains prohibited in AU-01.",
+          "answer": "AU-01 may proceed because contract and NDA are signed, but DoS testing is prohibited; AU-02 must halt until the NDA is signed and DoS scope is formally agreed."
+        },
+        {
+          "instruction": "Write the four-stage forensic workflow Luma Corp should follow to re-acquire EV-02 lawfully.",
+          "answer": "Seizure (secure original USB in custody), Acquisition (re-image and verify fresh SHA1 hash), Analysis (inspect working copy only), and Reporting (document audit trail for non-technical readers)."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Prioritize Volatile Evidence and Audit Custody",
+      "page": 114,
+      "scenario": "An auditor at Orion Payroll discovers a powered-on finance server showing suspected unauthorized payroll edits. Rules: collect evidence strictly from most volatile to least volatile (registers/cache, RAM/process tables, temp files, disk, archival media); keep the server state unchanged without inserting USBs or shutting down; reject any Chain of Custody transfer missing a receiver signature or timestamp.",
+      "data": {
+        "headers": [
+          "Artifact / Log",
+          "Category",
+          "Proposed Step / Entry",
+          "Status"
+        ],
+        "rows": [
+          [
+            "A1",
+            "Archival backup tape",
+            "Collect 1st",
+            "Planned"
+          ],
+          [
+            "A2",
+            "Process table and RAM",
+            "Collect 2nd",
+            "Planned"
+          ],
+          [
+            "A3",
+            "CPU registers and cache",
+            "Collect 3rd",
+            "Planned"
+          ],
+          [
+            "A4",
+            "Hard disk image",
+            "Collect 4th",
+            "Planned"
+          ],
+          [
+            "CoC-09",
+            "Lab handoff",
+            "From: R. Sen, To: P. Rao, Time: 14:10, Sig: Blank",
+            "Logged"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Reorder artifacts A1 through A4 into the valid volatility collection sequence.",
+          "answer": "Collect in order A3 (CPU registers and cache), A2 (process table and RAM), A4 (hard disk image), then A1 (archival backup tape)."
+        },
+        {
+          "instruction": "Explain the immediate first-responder procedure required when encountering the live server before any physical relocation is attempted.",
+          "answer": "Because the live server may hold volatile evidence, document its current state, keep the system state unchanged without connecting external USB devices or initiating unapproved shutdown or hibernation, and seek instructions from the authorized forensic lead before moving it."
+        },
+        {
+          "instruction": "Audit custody entry CoC-09 and state the corrective action needed to protect courtroom admissibility.",
+          "answer": "Mark chain-of-custody record CoC-09 as incomplete due to the missing receiver signature and obtain a documented correction from the relevant custodians without claiming that this gap alone decides legal admissibility."
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Assess SEBI MII Compliance and Legal Path",
+      "page": 126,
+      "scenario": "In this classroom simulation based on the ICAI chapter, a financial institution is evaluating four cyber-readiness requirements listed in its control table—maintaining a core CIA framework, protecting interconnected clearing links, executing offline backups and scans, and conducting a ransomware recovery drill—while also reviewing the initial IT Act adjudication and TDSAT appeal route expressly as taught in the textbook.",
+      "data": {
+        "headers": [
+          "Control Area",
+          "Current Status",
+          "Days Since Last Test",
+          "SEBI Target"
+        ],
+        "rows": [
+          [
+            "Core CIA Framework",
+            "Active and audited",
+            "20",
+            "Continuous"
+          ],
+          [
+            "Interconnected Clearing Links",
+            "Excluded from scope",
+            "180",
+            "All links covered"
+          ],
+          [
+            "Offline Backups and Scans",
+            "Completed monthly",
+            "12",
+            "Regularly tested"
+          ],
+          [
+            "Ransomware Recovery Drill",
+            "Never executed",
+            "N/A",
+            "Actively tested"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Count how many of the four control areas fail SEBI guidelines and compute the percentage compliance score.",
+          "answer": "Two of four areas fail (Interconnected Clearing Links and Ransomware Recovery Drill), giving a compliance score of 2 / 4 = 50 percent."
+        },
+        {
+          "instruction": "Design a two-item remediation plan addressing the failed SEBI controls before submitting the next compliance and cybersecurity audit report.",
+          "answer": "Extend cybersecurity controls across all interconnected clearing dependencies and execute a documented ransomware recovery and business continuity drill before filing timely compliance reports."
+        },
+        {
+          "instruction": "For this classroom simulation based on the ICAI chapter, map the initial IT Act adjudication authority against the textbook appellate forum without providing legal advice or proposing a remedy.",
+          "answer": "As taught in the ICAI chapter for this classroom simulation, initial IT Act adjudication maps to the designated Adjudicating Officer and the textbook appellate forum maps to TDSAT, presented strictly as an academic mapping rather than legal advice or a proposed remedy."
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Forensic Triage and Hash Verification",
+      "page": 130,
+      "scenario": "Kaveri Textiles suspects unauthorized vendor master edits before a quarterly audit. You run a read-only forensic review on four collected artifacts. Rules: an artifact passes integrity verification only when Intake Hash equals Copy Hash; mismatched copies must be quarantined and re-imaged; volatile RAM dumps take top priority; public PDFs are audited strictly for corporate metadata without collecting personal data.",
+      "data": {
+        "headers": [
+          "Artifact",
+          "Category",
+          "Intake Hash",
+          "Copy Hash"
+        ],
+        "rows": [
+          [
+            "EV-01",
+            "Disk Image",
+            "9A4F",
+            "9A4F"
+          ],
+          [
+            "EV-02",
+            "RAM Dump",
+            "7C2B",
+            "7C2B"
+          ],
+          [
+            "EV-03",
+            "Email Export",
+            "4D8E",
+            "4D9E"
+          ],
+          [
+            "EV-04",
+            "Public PDF",
+            "1B6C",
+            "1B6C"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compare Intake Hash and Copy Hash across all four artifacts to identify which pass integrity checks and which must be quarantined.",
+          "answer": "EV-01, EV-02, and EV-04 pass with matching hashes; EV-03 fails (4D8E vs 4D9E) and must be quarantined and re-acquired before examination."
+        },
+        {
+          "instruction": "Sequence the three verified artifacts by forensic priority and assign the appropriate tool category to each.",
+          "answer": "First analyze EV-02 using memory analysis for volatile state, next examine EV-01 using read-only disk analysis to protect timestamps, then check EV-04 with metadata analysis for corporate author and revision traces."
+        },
+        {
+          "instruction": "Write a concise logical expression using IntakeHash, CopyHash, and AccessMode (ReadOnly or Write) that approves an artifact for final reporting.",
+          "answer": "Approve = (IntakeHash == CopyHash) AND (AccessMode == ReadOnly); matching hashes and read-only access protect evidence authenticity and admissibility."
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Audit Data Quality and Benford Screening",
+      "page": 165,
+      "scenario": "Narmada Supplies conducts a forensic accounting review of small disbursement vouchers. Rules: first clean exact duplicate rows; next validate entries against Bank Match, flagging No entries as exceptions; then test cleaned unique vouchers against a 50 percent Benford alert threshold for amounts starting with digit 1 (expected baseline 30 percent). External handoffs require data minimization, vendor anonymization, encryption, and chain-of-custody hashing.",
+      "data": {
+        "headers": [
+          "Voucher",
+          "Vendor",
+          "Amount",
+          "Bank Match"
+        ],
+        "rows": [
+          [
+            "V-101",
+            "Orion Ltd",
+            "1250",
+            "Yes"
+          ],
+          [
+            "V-102",
+            "Vega Co",
+            "1400",
+            "Yes"
+          ],
+          [
+            "V-102",
+            "Vega Co",
+            "1400",
+            "Duplicate"
+          ],
+          [
+            "V-103",
+            "Lyra Inc",
+            "1850",
+            "Yes"
+          ],
+          [
+            "V-104",
+            "Nova LLP",
+            "1100",
+            "No"
+          ],
+          [
+            "V-105",
+            "Cygnus Co",
+            "4200",
+            "Yes"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Clean the dataset by removing duplicates, then compute the cleaned unique total, the bank-validated total, and the unvalidated exception amount.",
+          "answer": "Removing duplicate V-102 leaves 5 unique vouchers totaling 9800; bank-validated vouchers total 8700, and V-104 (1100) is the unvalidated exception."
+        },
+        {
+          "instruction": "Across the 5 cleaned unique vouchers, calculate the share of amounts starting with digit 1 and decide whether to flag the batch.",
+          "answer": "Four of 5 vouchers (V-101 to V-104) start with 1, giving 80 percent; because 80 percent exceeds the 50 percent threshold, flag the batch for extended forensic review."
+        },
+        {
+          "instruction": "Design the compliant external handoff by specifying the minimal fields to keep, how to anonymize Vendor, and how to preserve court admissibility.",
+          "answer": "Share only Voucher, anonymized IDs (such as VENDOR-1 to VENDOR-5), Amount, and Bank Match via encrypted transfer, accompanied by a documented chain-of-custody log and cryptographic hash."
+        }
+      ]
+    }
+  ]
+}

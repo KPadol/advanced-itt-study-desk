@@ -1,0 +1,215 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Audit Voucher List and File Lab",
+      "page": 310,
+      "scenario": "Kaveri Audit Associates stores four petty-cash amounts in a Python list ordered from index 0 to 3. A clerk must add two new amounts, 300 and 900, as separate items, delete the duplicate entry at index 1, and flag remaining amounts strictly above 1000 using an if condition. Finally, the team must create a new file flags.txt that triggers an error if that filename already exists.",
+      "data": {
+        "headers": [
+          "Index",
+          "Voucher ID",
+          "Amount (INR)"
+        ],
+        "rows": [
+          [
+            "0",
+            "V101",
+            "400"
+          ],
+          [
+            "1",
+            "V102",
+            "1200"
+          ],
+          [
+            "2",
+            "V103",
+            "600"
+          ],
+          [
+            "3",
+            "V104",
+            "1500"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Choose append or extend to add 300 and 900 as separate list items, and give the new list length.",
+          "answer": "Use extend to get length 6: [400, 1200, 600, 1500, 300, 900]. Append would insert one nested list, giving length 5."
+        },
+        {
+          "instruction": "Delete index 1 from that 6-item list, then apply the strictly above 1000 check to find the flagged amount and its new index.",
+          "answer": "Deleting index 1 removes 1200, leaving [400, 600, 1500, 300, 900]. Only 1500 exceeds 1000, now at index 2."
+        },
+        {
+          "instruction": "Pick the Python open mode (r, w, a, or x) to create flags.txt while blocking accidental overwrite.",
+          "answer": "Mode x. Unlike w or a, exclusive create mode x creates flags.txt and raises an error if it already exists."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Branch Invoice Outlier and Scaling Lab",
+      "page": 334,
+      "scenario": "Mehta Retail Audit reviews six branch invoices (in INR thousands) before building a spend model. For the five recorded branches B1 to B5, the first quartile Q1 is 24 and the third quartile Q3 is 32. Audit rules define an outlier as any value above Q3 plus 1.5 times IQR or below Q1 minus 1.5 times IQR. Any missing entry is filled using the mean of clean non-outlier invoices, then scaled to zero through one using min-max normalization.",
+      "data": {
+        "headers": [
+          "Branch",
+          "Region",
+          "Invoice (INR 000)"
+        ],
+        "rows": [
+          [
+            "B1",
+            "North",
+            "20"
+          ],
+          [
+            "B2",
+            "North",
+            "24"
+          ],
+          [
+            "B3",
+            "South",
+            "28"
+          ],
+          [
+            "B4",
+            "South",
+            "32"
+          ],
+          [
+            "B5",
+            "East",
+            "80"
+          ],
+          [
+            "B6",
+            "East",
+            "Missing"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compute IQR and the upper outlier bound for B1 to B5, and identify any outlier branch.",
+          "answer": "IQR is 32 minus 24 equals 8; upper bound is 32 plus 12 equals 44. Branch B5 at 80 exceeds 44 and is an outlier."
+        },
+        {
+          "instruction": "Exclude the outlier branch and calculate the imputed invoice value for missing branch B6.",
+          "answer": "Mean of clean branches B1 to B4 is (20 plus 24 plus 28 plus 32) divided by 4, giving 26 (INR 26,000) for B6."
+        },
+        {
+          "instruction": "Apply min-max normalization to imputed branch B6 using the clean five-branch series (20, 24, 28, 32, 26).",
+          "answer": "Normalized B6 is (26 minus 20) divided by (32 minus 20), which equals 6 divided by 12 or 0.50."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Banking ML Paradigm Triage Lab",
+      "page": 344,
+      "scenario": "Deccan Advisory Bank asks its audit analytics desk to classify four proposed initiatives by machine learning paradigm. Supervised learning maps labeled inputs to target outputs, unsupervised learning discovers patterns in unlabeled records, and reinforcement learning maximizes rewards via trial and error. Current course scope covers only supervised and unsupervised models. Defensive fraud detection must score read-only transaction data and alert customers to anomalies.",
+      "data": {
+        "headers": [
+          "Project",
+          "Business Goal",
+          "Available Data",
+          "Target Label"
+        ],
+        "rows": [
+          [
+            "P1",
+            "Set credit limit",
+            "Past loan logs",
+            "Approved limit"
+          ],
+          [
+            "P2",
+            "Group cardholders",
+            "Card spend logs",
+            "None"
+          ],
+          [
+            "P3",
+            "Flag fraud transfers",
+            "Past audit logs",
+            "Normal or Fraud"
+          ],
+          [
+            "P4",
+            "Guide vault robot",
+            "Room sensors",
+            "Reward score"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Classify projects P1 through P4 into supervised, unsupervised, or reinforcement learning using the target column.",
+          "answer": "P1 and P3 are supervised (labeled targets), P2 is unsupervised (no target label), and P4 is reinforcement learning (reward score)."
+        },
+        {
+          "instruction": "Identify which project falls outside module scope and explain why P2 cannot train a supervised classifier as supplied.",
+          "answer": "P4 is out of scope because this module emphasizes supervised and unsupervised models. P2 lacks target labels needed for supervised mapping."
+        },
+        {
+          "instruction": "Outline a three-step defensive workflow for P3 from historical logs to customer notification without altering live payment systems.",
+          "answer": "Step 1 train a supervised model on read-only labeled audit logs, Step 2 score incoming transfers for anomalies, Step 3 alert affected customers."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "GST Complaints Pareto and Forecast Lab",
+      "page": 359,
+      "scenario": "Vindhya GST Services logged 200 Q1 client complaints across four causes and plans a Pareto chart combining descending frequency bars with a twin-axis cumulative percentage line. Management prioritizes the vital few causes reaching at least 80 percent cumulative share. Separately, the firm has 12 years of monthly filing counts and needs time series visuals to isolate yearly cycles and choose the autoregressive lag order.",
+      "data": {
+        "headers": [
+          "Complaint Cause",
+          "Count",
+          "Data Type"
+        ],
+        "rows": [
+          [
+            "Late Filing Alert",
+            "30",
+            "Categorical"
+          ],
+          [
+            "Invoice Mismatch",
+            "110",
+            "Categorical"
+          ],
+          [
+            "Portal Login Lock",
+            "50",
+            "Categorical"
+          ],
+          [
+            "Fee Receipt Typo",
+            "10",
+            "Categorical"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Sort all four causes in descending count order and compute the cumulative percentage for each row.",
+          "answer": "Invoice Mismatch 110 (55 percent), Portal Login Lock 50 (80 percent), Late Filing Alert 30 (95 percent), Fee Receipt Typo 10 (100 percent), dividing running sums by 200."
+        },
+        {
+          "instruction": "Identify the vital few causes reaching 80 percent and state the two chart components combined in a Pareto plot.",
+          "answer": "Invoice Mismatch and Portal Login Lock reach 80 percent (160 of 200). A Pareto plot pairs frequency bars with a twin-axis cumulative percentage line."
+        },
+        {
+          "instruction": "Choose one time series plot to isolate repeating annual cycles and another to select the autoregressive order.",
+          "answer": "Use seasonal decomposition to separate level, trend, seasonality, and noise, and a PACF plot to isolate direct lag correlation for AR order."
+        }
+      ]
+    }
+  ]
+}

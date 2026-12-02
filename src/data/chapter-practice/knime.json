@@ -1,0 +1,297 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "KNIME Edition and Workbench Triage",
+      "page": 371,
+      "scenario": "Mehta and Rao CA is adopting KNIME across three teams. Rules: assign free KNIME Analytics Platform to teams of 5 or fewer needing only local runs, and commercial KNIME Server to teams over 5 or needing remote scheduled execution. Each team also needs a Workbench panel or structural component to resolve its logged issue.",
+      "data": {
+        "headers": [
+          "Team",
+          "Users",
+          "Need",
+          "Logged Issue"
+        ],
+        "rows": [
+          [
+            "Tax Desk",
+            "2",
+            "Local GST checks",
+            "Node fails on run"
+          ],
+          [
+            "Statutory Audit",
+            "18",
+            "Remote scheduled runs",
+            "45 scattered nodes"
+          ],
+          [
+            "Advisory",
+            "3",
+            "Reuse 5 cleaning steps",
+            "Unknown node setting"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Assign the correct KNIME edition to each team and count how many teams need KNIME Server.",
+          "answer": "Tax Desk and Advisory use free KNIME Analytics Platform; Statutory Audit needs KNIME Server. Exactly 1 team needs KNIME Server due to 18 users and remote scheduled runs."
+        },
+        {
+          "instruction": "Identify the specific KNIME Workbench panel that helps Tax Desk diagnose its run failure and Advisory inspect node settings.",
+          "answer": "Tax Desk should check the Console panel for error messages; Advisory should read the Node Description panel for the selected node's settings."
+        },
+        {
+          "instruction": "Choose the KNIME component that bundles reusable cleaning steps, and compute Statutory Audit's visible node count if 15 of its 45 nodes are grouped into 1 container.",
+          "answer": "Use a Metanode. Grouping 15 nodes into 1 Metanode reduces Statutory Audit's canvas from 45 to 31 visible nodes (45 - 15 + 1 = 31)."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Petty-Cash Workflow Status and Flow",
+      "page": 380,
+      "scenario": "An auditor builds a 4-node visual workflow for Kaveri Traders: Node 1 File Reader (Green), Node 2 Row Filter keeping Approved equals Yes (Yellow), Node 3 Math Formula computing Tax as Amount x 0.10 (Red), and Node 4 Pie Chart (Red). Status rules: Green is Executed, Yellow is Configured, Red is Not Configured, Red X is Error.",
+      "data": {
+        "headers": [
+          "Voucher",
+          "Category",
+          "Amount",
+          "Approved"
+        ],
+        "rows": [
+          [
+            "V101",
+            "Travel",
+            "400",
+            "Yes"
+          ],
+          [
+            "V102",
+            "Meals",
+            "150",
+            "No"
+          ],
+          [
+            "V103",
+            "Courier",
+            "250",
+            "Yes"
+          ],
+          [
+            "V104",
+            "Travel",
+            "600",
+            "Yes"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Identify the first node that blocks full execution when clicking Run and state how to fix its status.",
+          "answer": "Node 3 Math Formula blocks execution first because Red means Not Configured. Double-click Node 3 to enter the formula so its light turns Yellow."
+        },
+        {
+          "instruction": "After configuring and executing all nodes, trace Node 2 Row Filter to list surviving Voucher IDs and their total Amount.",
+          "answer": "V101 (400), V103 (250), and V104 (600) survive because V102 is not approved. Total surviving Amount equals 1,250."
+        },
+        {
+          "instruction": "Calculate total Tax produced by Node 3 Math Formula and state which port connects Node 3 to Node 4.",
+          "answer": "Total Tax is 125 (40 + 25 + 60, or 10% of 1,250). Node 3's output port links directly to Node 4's input port."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Payables Ledger Cleaning and Aggregation",
+      "page": 388,
+      "scenario": "Deccan Supplies imported five payable rows via File Reader. Processing order: first run Duplicate Row Filter keeping one copy of exact duplicates; next use Missing Value to replace any blank DaysLate with the mean of non-missing deduplicated DaysLate values; finally run GroupBy by Vendor to sum Amount and average DaysLate before exporting to CSV.",
+      "data": {
+        "headers": [
+          "InvID",
+          "Vendor",
+          "Amount",
+          "DaysLate"
+        ],
+        "rows": [
+          [
+            "I01",
+            "Alpha",
+            "500",
+            "10"
+          ],
+          [
+            "I01",
+            "Alpha",
+            "500",
+            "10"
+          ],
+          [
+            "I02",
+            "Beta",
+            "800",
+            ""
+          ],
+          [
+            "I03",
+            "Alpha",
+            "300",
+            "20"
+          ],
+          [
+            "I04",
+            "Beta",
+            "400",
+            "30"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Apply Duplicate Row Filter and state the surviving row count and the duplicate InvID removed.",
+          "answer": "4 rows remain after removing the duplicate copy of InvID I01 (Alpha, 500, 10)."
+        },
+        {
+          "instruction": "Compute the DaysLate value that Missing Value imputes for InvID I02 from the deduplicated table.",
+          "answer": "20 days, calculated as the mean of non-missing deduplicated values: (10 + 20 + 30) / 3 = 20."
+        },
+        {
+          "instruction": "Calculate the GroupBy summary (Sum Amount and Mean DaysLate per Vendor), reconcile total payables, and name the export node.",
+          "answer": "Alpha: Amount 800, Mean DaysLate 15; Beta: Amount 1,200, Mean DaysLate 25; total payables equal 2,000. Export with CSV Writer."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Bank Ledger Big Data Processing Plan",
+      "page": 400,
+      "scenario": "Sunrise Bank runs three audit jobs on 12,000,000 transactions under a 2,000,000-row KNIME RAM cap. J1 needs a 5% subset for fast exploration; J2 transforms all rows locally via Data Chunking; J3 sums branch totals inside PostgreSQL without moving raw rows. One worker processes 2,000,000 rows in 4 minutes, and 3 parallel workers share chunks evenly.",
+      "data": {
+        "headers": [
+          "Job",
+          "Rows",
+          "RAM Cap",
+          "Source"
+        ],
+        "rows": [
+          [
+            "J1 Profile",
+            "12,000,000",
+            "2,000,000 rows",
+            "HDFS"
+          ],
+          [
+            "J2 Clean",
+            "12,000,000",
+            "2,000,000 rows",
+            "Local CSV"
+          ],
+          [
+            "J3 Totals",
+            "12,000,000",
+            "2,000,000 rows",
+            "PostgreSQL DB"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compute J1's sampled row count and name the KNIME strategy and HDFS nodes used to read the file.",
+          "answer": "600,000 rows (5% of 12,000,000), well within the RAM cap. Use Data Sampling with HDFS Connection and HDFS File Picker."
+        },
+        {
+          "instruction": "Calculate J2's minimum chunk count, then compare 1-worker sequential runtime against 3-worker Parallel Execution runtime.",
+          "answer": "6 chunks (12,000,000 / 2,000,000). One worker takes 24 minutes (6 x 4); 3 parallel workers run 2 chunks each in 8 minutes, saving 16 minutes."
+        },
+        {
+          "instruction": "Select the KNIME strategy for J3 Totals and explain its key performance advantage.",
+          "answer": "Use In-Database Processing (PostgreSQL Connector and DB Table Selector) so aggregation runs inside PostgreSQL without transferring 12,000,000 raw rows."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Expense Risk Classifier Scorer Audit",
+      "page": 409,
+      "scenario": "Narmada Audit Services split 500 expense claims 80% training and 20% testing using Partitioning, trained a Decision Tree Learner, and evaluated the test partition in Scorer (Risky = positive). Formulas: Accuracy = (TP + TN) / Total; Precision = TP / (TP + FP); Recall = TP / (TP + FN); F1 = 2 x Precision x Recall / (Precision + Recall). Deployment requires Precision and Recall of at least 75%.",
+      "data": {
+        "headers": [
+          "Actual Class",
+          "Predicted Risky",
+          "Predicted Normal"
+        ],
+        "rows": [
+          [
+            "Actual Risky",
+            "16",
+            "4"
+          ],
+          [
+            "Actual Normal",
+            "4",
+            "76"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Calculate the training and test claim counts and verify that the Scorer matrix matches the test partition.",
+          "answer": "Training gets 400 claims (80%) and testing gets 100 claims (20%). The matrix totals 16 + 4 + 4 + 76 = 100 claims."
+        },
+        {
+          "instruction": "Compute Accuracy, Precision, Recall, and F1-score, then decide whether the model meets the 75% rule.",
+          "answer": "Accuracy is 92% (92/100), Precision is 80% (16/20), Recall is 80% (16/20), and F1 is 80%. It passes because both metrics exceed 75%."
+        },
+        {
+          "instruction": "Name the KNIME task needed to predict exact rupee claim amounts instead of classes, and the node for unlabeled outliers.",
+          "answer": "Use Regression (linear regression or SVR) for numeric claim amounts, and Anomaly Detection (Local Outlier Factor) for unlabeled outliers."
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Budget Monitoring and Automated Alerts",
+      "page": 425,
+      "scenario": "Malwa Infrastructure runs a two-branch KNIME Budget Monitoring workflow comparing annual Allocated funds against Actual Spend. Remaining equals Allocated minus Actual Spend. Any project with negative Remaining is flagged Overspent, routing through a Java IF node to trigger a Send Email alert; non-negative projects export to PDF. Management also wants real-time scoring for new cost estimates.",
+      "data": {
+        "headers": [
+          "Project",
+          "Allocated (INR)",
+          "Actual Spend (INR)"
+        ],
+        "rows": [
+          [
+            "Bridge A",
+            "500,000",
+            "460,000"
+          ],
+          [
+            "Depot B",
+            "300,000",
+            "330,000"
+          ],
+          [
+            "Road C",
+            "200,000",
+            "170,000"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Calculate Remaining funds per project and reconcile the net portfolio Remaining balance.",
+          "answer": "Bridge A: +40,000; Depot B: -30,000; Road C: +30,000. Net portfolio Remaining is +40,000 (1,000,000 allocated minus 960,000 spent)."
+        },
+        {
+          "instruction": "Identify which project triggers the Send Email alert and write the condition expression for Java IF.",
+          "answer": "Depot B triggers the alert at -30,000. Condition expression: Remaining < 0 (equivalently Actual Spend > Allocated)."
+        },
+        {
+          "instruction": "Choose the KNIME chart best suited to monthly spend trends over time and the deployment option for real-time estimate scoring.",
+          "answer": "Use a Line Chart for trends over time, and deploy the model as a RESTful Web Service on KNIME Server for real-time predictions."
+        }
+      ]
+    }
+  ]
+}

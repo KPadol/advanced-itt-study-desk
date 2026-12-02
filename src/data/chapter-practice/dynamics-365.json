@@ -1,0 +1,281 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Dynamics 365 Edition and Hosting Audit",
+      "page": 291,
+      "scenario": "Kaveri Group is migrating two units to Dynamics 365. Rules: Business Central starts at 1 user as an all-in-one package with built-in CRM. Finance and Operations (F&O) requires at least 20 users, supports modular apps, and links separately for CRM. Cloud is Microsoft-managed; on-premises provides local data residency with customer or partner-managed disaster recovery. Task recorder saves to Word for manuals or to Lifecycle Services (LCS) to feed Azure DevOps and RSAT for automated regression tests.",
+      "data": {
+        "headers": [
+          "Subsidiary",
+          "Users",
+          "Functional Need",
+          "Hosting Rule"
+        ],
+        "rows": [
+          [
+            "Kaveri Looms",
+            "14",
+            "All-in-one ERP + built-in CRM",
+            "Vendor-managed cloud"
+          ],
+          [
+            "Kaveri Exports",
+            "35",
+            "Modular Finance + SCM + CRM link",
+            "Local data residency required"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Select the right ERP edition for each unit and state which fails the F&O user rule.",
+          "answer": "Kaveri Looms uses Business Central because 14 users is below F&O's 20-user minimum and fits built-in CRM; Kaveri Exports uses F&O apps (35 users, modular Finance and SCM)."
+        },
+        {
+          "instruction": "Choose the hosting model for Kaveri Exports and identify who manages disaster recovery.",
+          "answer": "On-premises deployment is required for local data residency, so the customer or partner manages high availability and disaster recovery."
+        },
+        {
+          "instruction": "Kaveri Exports wants automated UAT regression tests from recorded invoice steps. Pick the Task recorder save target and test tool.",
+          "answer": "Save to Lifecycle Services (or upload an .axtr file to LCS BPM) so Azure DevOps and RSAT run automated regression tests."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "SSRS and Power BI Reporting Triage",
+      "page": 308,
+      "scenario": "Narmada Auditors reviews three Dynamics 365 reporting requests for Deccan Motors. Rules: Use SSRS for printable compliance documents (Auto design for simple layouts, Precision design for custom layouts) and Power BI for interactive non-print dashboards. SSRS data sources: Query reuses existing AOT queries for fast SQL filtering with minimal X++; RDP uses an X++ class for dynamic filter logic; Business logic uses external data for one report; AX enum provider binds enumeration parameters.",
+      "data": {
+        "headers": [
+          "Request ID",
+          "Requirement",
+          "Data Source",
+          "Print Needed"
+        ],
+        "rows": [
+          [
+            "RPT-1",
+            "Statutory GST invoice with custom layout and dynamic date filters",
+            "F&O tables with X++ logic",
+            "Yes"
+          ],
+          [
+            "RPT-2",
+            "Fast vendor aging list filtering existing AOT table joins",
+            "Existing AOT query",
+            "Yes"
+          ],
+          [
+            "RPT-3",
+            "Interactive cash flow chart pivoting across regions",
+            "F&O plus external Excel",
+            "No"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Assign SSRS or Power BI to each request and justify your choice for RPT-3.",
+          "answer": "RPT-1 and RPT-2 require SSRS for printable documents; RPT-3 uses Power BI because it requires interactive multi-source pivoting without printing."
+        },
+        {
+          "instruction": "Identify the optimal SSRS data source type for RPT-1 and RPT-2.",
+          "answer": "RPT-1 uses Report Data Provider (RDP) for X++ dynamic filter logic; RPT-2 uses Query for fast SQL filtering on the existing AOT query."
+        },
+        {
+          "instruction": "Choose Auto or Precision design for RPT-1, and name the SSRS data source needed if RPT-2 adds a status enumeration parameter.",
+          "answer": "Use Precision design for RPT-1's custom statutory layout, and add an AX enum provider dataset to filter RPT-2 by enumeration values."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Sales Tax Intersection and Settlement Audit",
+      "page": 347,
+      "scenario": "Malabar Distributors posts three sales lines in Dynamics 365 Finance. Rules: Sales tax calculates only on tax codes present in both the customer's Sales tax group and the product's Item sales tax group. If either group is blank, zero tax is computed. During periodic settlement on the Settle and post sales tax page, net tax payable equals total output tax collected minus eligible input tax credit of 420.",
+      "data": {
+        "headers": [
+          "Line",
+          "Net Amount",
+          "Sales Tax Group Codes",
+          "Item Tax Group Codes"
+        ],
+        "rows": [
+          [
+            "L1 (Local)",
+            "10,000",
+            "CGST-9 (9%), SGST-9 (9%)",
+            "CGST-9 (9%), SGST-9 (9%), IGST-18 (18%)"
+          ],
+          [
+            "L2 (Interstate)",
+            "5,000",
+            "IGST-18 (18%)",
+            "CGST-9 (9%), SGST-9 (9%), IGST-18 (18%)"
+          ],
+          [
+            "L3 (Export)",
+            "8,000",
+            "EXEMPT (0%)",
+            "Blank"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Find the matching tax code(s) and calculate the sales tax amount for lines L1 and L2.",
+          "answer": "L1 matches CGST-9 and SGST-9 (18% total), yielding 1,800; L2 matches IGST-18 (18%), yielding 900."
+        },
+        {
+          "instruction": "Diagnose the tax result for L3 and state the setup fix needed for proper zero-rated export reporting.",
+          "answer": "L3 posts 0 tax because its Item sales tax group is blank; attach an Item sales tax group containing EXEMPT (0%) so reporting codes capture the export."
+        },
+        {
+          "instruction": "Compute the net tax settlement balance after offsetting the 420 input tax credit.",
+          "answer": "Total output tax is 2,700 (1,800 plus 900); subtracting the 420 input credit leaves 2,280 net tax payable."
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Interunit Balancing and Journal Control Check",
+      "page": 358,
+      "scenario": "Vindhya Holdings sets Department as its balancing financial dimension on the Ledger page and applies format mask CC-### (# means digit, & means letter) to its custom Cost Center dimension. A clerk enters one USD manual General journal voucher on May 10 with Detail level set to Summary. Rules: Interunit entries must balance in total and per Department or Finance auto-posts balancing entries. Summary combines identical date, voucher, account, dimension, and currency lines, except lines containing sales tax.",
+      "data": {
+        "headers": [
+          "Line",
+          "Account and Dept",
+          "Cost Center",
+          "Debit or Credit"
+        ],
+        "rows": [
+          [
+            "1",
+            "6100 Rent / Sales",
+            "CC-104",
+            "Debit 6,000"
+          ],
+          [
+            "2",
+            "6100 Rent / Sales",
+            "CC-104",
+            "Debit 2,000 (Sales Tax)"
+          ],
+          [
+            "3",
+            "1010 Bank / Admin",
+            "CC-20A",
+            "Credit 8,000"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Validate every Cost Center code against mask CC-### and correct any invalid code.",
+          "answer": "CC-104 is valid, but Line 3's CC-20A fails because # accepts digits only; change A to a digit such as CC-201."
+        },
+        {
+          "instruction": "Verify total and Department balances and write the auto-generated interunit balancing entries.",
+          "answer": "Total balances at 8,000, but Sales has net Debit 8,000 and Admin has net Credit 8,000; Finance auto-posts Credit 8,000 (Sales) and Debit 8,000 (Admin) balancing entries."
+        },
+        {
+          "instruction": "Determine whether Detail level Summary merges Lines 1 and 2 into one 8,000 ledger posting.",
+          "answer": "No; because Line 2 includes sales tax and summation never applies to sales tax transactions, Lines 1 and 2 post separately."
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Three-Way Matching Discrepancy Audit",
+      "page": 379,
+      "scenario": "Godavari Retail uses Three-way matching for Hardware and Two-way for Cables. Tolerances: +2% net unit price and +10% price totals. On Invoice INV-904 from Surya Tech, 1 of 10 scanners arrived damaged, leaving 9 received. Rules: Variance = (Invoice - PO) / PO. Three-way verifies receipt quantity plus prices; Two-way checks prices only. Posting discrepancies requires approval.",
+      "data": {
+        "headers": [
+          "Item (Policy)",
+          "PO Qty and Price",
+          "Received Qty",
+          "Invoice Qty and Price"
+        ],
+        "rows": [
+          [
+            "Scanner (3-Way)",
+            "10 @ 200 (Net 2,000)",
+            "9",
+            "10 @ 206 (Net 2,060)"
+          ],
+          [
+            "Cable Pack (2-Way)",
+            "50 @ 20 (Net 1,000)",
+            "Not Posted",
+            "50 @ 20.30 (Net 1,015)"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Compute unit price and total variances for Scanner and state its pass or fail result on quantity, price, and total.",
+          "answer": "Scanner unit price variance is (206 - 200) / 200 = +3% (Fail) and total variance is +3% (Pass); quantity 10 vs 9 received fails."
+        },
+        {
+          "instruction": "Evaluate Cable Pack under Two-way matching across quantity, unit price, and total.",
+          "answer": "Quantity match stays blank under Two-way; unit price variance (20.30 - 20) / 20 = +1.5% (Pass) and total variance +1.5% (Pass)."
+        },
+        {
+          "instruction": "State what authorization is required under case policy to post an invoice with matching exceptions and calculate the corrected invoice value if Scanner quantity is reduced to nine units at INR 200 each and Cable Pack net amount is INR 1015.",
+          "answer": "Per case policy, the invoice must be placed on hold pending formal exception approval from an authorized approver, and the corrected invoice total is INR 2815 (nine Scanners at INR 200 totaling INR 1800 plus Cable Pack net INR 1015)."
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Budget Control and Encumbrance Check",
+      "page": 408,
+      "scenario": "Satpura Logistics enforces Budget Control on Department IT for Q1 using Available Funds = Original Budget - Actual Expenses - Open PO Encumbrances. The budget warning threshold is 80% of Original Budget. Purchasing agents lack override permission and must save over-budget purchase orders in Draft state for the Budget Manager, who has override authority to confirm and later execute a budget transfer.",
+      "data": {
+        "headers": [
+          "Budget Item",
+          "Amount (INR)",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Original Q1 Budget",
+            "100,000",
+            "Approved"
+          ],
+          [
+            "Actual Expenses",
+            "55,000",
+            "Posted"
+          ],
+          [
+            "Open PO Encumbrances",
+            "27,000",
+            "Confirmed"
+          ],
+          [
+            "New PO-412 (Laptops)",
+            "22,000",
+            "Being Entered by Agent"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Calculate Available Funds before PO-412 and verify whether the 80% warning threshold is already breached.",
+          "answer": "Available Funds = 100,000 - 55,000 - 27,000 = 18,000; committed usage is 82,000 (82%), exceeding the 80% threshold (80,000)."
+        },
+        {
+          "instruction": "Test PO-412 (22,000) against Available Funds and compute the exact budget shortfall.",
+          "answer": "18,000 minus 22,000 equals -4,000, so PO-412 fails budget checking with a 4,000 shortfall."
+        },
+        {
+          "instruction": "Outline the compliant Dynamics 365 actions for the purchasing agent and Budget Manager, including the minimum transfer required.",
+          "answer": "The agent saves PO-412 in Draft state and notifies the Budget Manager, who confirms it via override permission and posts a budget transfer of at least 4,000 into IT."
+        }
+      ]
+    }
+  ]
+}

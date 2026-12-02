@@ -7,13 +7,13 @@ An interactive study platform for the ICAI AICITSS Advanced Information Technolo
 - **All 40 chapters** across eight units, with visual summaries, cheat sheets that print one chapter per page as a full unit, and links to the unit and chapter openings in the ICAI PDFs.
 - **15-day training tracker** with a private day book and saved entries available directly from the calendar.
 - **Training Buddy** rooms for two students to share daily check-ins across devices.
-- **Interactive labs** for Net Worth Theory, evidence integrity, automation ROI, ERP matching and audit policies, Power Query transforms, and KNIME node execution.
-- **MCQ Arena** with a searchable question bank across all units, 592 source-linked textbook questions, original practice, score history, and a 100-question, 120-minute mock.
+- **Hands-on practice** for every chapter with fictional case data, tasks and worked answers, plus interactive workpapers, simulators and the Python playground.
+- **MCQ Arena** with a searchable question bank across all units, 592 textbook questions you can answer on the site, original practice, score history, and a 100-question, 120-minute mock.
 - **Python playground** with bundled Python, runnable audit challenges, optional NumPy, Pandas and Matplotlib packages, and inline chart output.
 - **Study Duel** with pass-and-play on one device and private, two-player Firebase rooms covering either or both modules.
 - **Student accounts** with email or Google sign-in, unique usernames, and private synced progress, notes, links, and theme preferences.
 
-This independent study project follows the January 2025 ICAI materials. Lessons link to the [official Module 1 PDF](https://www.icaionlineregistration.org/usermanuals/aicitss_module_1.pdf) and [official Module 2 PDF](https://www.icaionlineregistration.org/usermanuals/aicitss_module_2.pdf). The textbook drills link to the original printed questions and use the supplied answer keys where available. Study notes, simulations and original practice are provided for revision and use synthetic lab data.
+This independent study project follows the January 2025 ICAI materials. The [official Module 1 PDF](https://www.icaionlineregistration.org/usermanuals/aicitss_module_1.pdf) and [official Module 2 PDF](https://www.icaionlineregistration.org/usermanuals/aicitss_module_2.pdf) are optional references. Textbook drills show their questions and choices on the site and use the published answer keys where available. Hands-on cases and written answer outlines were drafted with Gemini 4 Neon High in Google AI Studio.
 
 ## Stack
 

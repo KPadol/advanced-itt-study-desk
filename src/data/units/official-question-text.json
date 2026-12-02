@@ -1,0 +1,5430 @@
+{
+  "digital-forensics": {
+    "Chapter 1": [
+      {
+        "prompt": "Which of the following best defines cybercrime?",
+        "options": [
+          "Theft using a computer.",
+          "Any attack on information systems.",
+          "Simply browsing the internet.",
+          "Physical damage to a computer."
+        ]
+      },
+      {
+        "prompt": "Which type of cyber-attack involves unauthorized discovery and mapping of systems or vulnerabilities?",
+        "options": [
+          "Reconnaissance",
+          "Access",
+          "Denial of service",
+          "Malware"
+        ]
+      },
+      {
+        "prompt": "Which is NOT a reason for the commission of cybercrimes?",
+        "options": [
+          "Money",
+          "Recognition",
+          "Convenience",
+          "Revenge"
+        ]
+      },
+      {
+        "prompt": "What do cyber warfare and cyber terrorism have in common?",
+        "options": [
+          "Both are non-destructive.",
+          "Both target individual users primarily.",
+          "Both are related to cyberspace conflicts between India and Pakistan.",
+          "Both aim to damage critical infrastructures within cyberspace."
+        ]
+      },
+      {
+        "prompt": "Which term is used to describe a person who sends multiple unsolicited messages to various recipients?",
+        "options": [
+          "Phisher",
+          "Hacker",
+          "Spammer",
+          "Trojan"
+        ]
+      },
+      {
+        "prompt": "What does the term 'phishing' typically refer to?",
+        "options": [
+          "Spreading malware via email.",
+          "Sending unsolicited advertisements.",
+          "Trickery to gain sensitive information.",
+          "Programming for fishing simulations."
+        ]
+      },
+      {
+        "prompt": "Which term describes an individual who manipulates the phone network for unauthorized purposes?",
+        "options": [
+          "Hacker",
+          "Spammer",
+          "Phreaker",
+          "Phisher"
+        ]
+      },
+      {
+        "prompt": "What is the main difference between viruses and worms?",
+        "options": [
+          "Worms are self-replicating.",
+          "Viruses are self-replicating.",
+          "Worms damage files.",
+          "Viruses cannot spread to other computers."
+        ]
+      },
+      {
+        "prompt": "Which of the following attacks is designed to saturate network links with spurious data?",
+        "options": [
+          "Reconnaissance",
+          "Access",
+          "Denial of Service (DoS)",
+          "Malware"
+        ]
+      },
+      {
+        "prompt": "What term is used for a computer compromised in a botnet?",
+        "options": [
+          "Victim",
+          "Robot",
+          "Zombie",
+          "Ghost"
+        ]
+      },
+      {
+        "prompt": "Which cybercrime involves the act of registering a domain name intending to profit from someone else's trademark?",
+        "options": [
+          "Cyberbullying",
+          "Cyber-squatting",
+          "Phishing",
+          "Espionage"
+        ]
+      },
+      {
+        "prompt": "Which of the following attacks uses compromised hosts to pass traffic through a firewall?",
+        "options": [
+          "Trust Exploitation",
+          "Port Redirection",
+          "Man-in-the-Middle",
+          "Password Attack"
+        ]
+      },
+      {
+        "prompt": "A malicious software that appears to perform one function but acts as something else is known as?",
+        "options": [
+          "Virus",
+          "Worm",
+          "Trojan horse",
+          "Spyware"
+        ]
+      },
+      {
+        "prompt": "Cyber Security is the preservation of which of the following in the cyberspace?",
+        "options": [
+          "Confidentiality, Malware, and Destruction",
+          "Accessibility, Integrity, and Destruction",
+          "Confidentiality, Integrity, and Availability",
+          "Accessibility, Malware, and Prevention"
+        ]
+      },
+      {
+        "prompt": "Which term is used to describe a fraudulent phone call attempting to gain personal information?",
+        "options": [
+          "Phishing",
+          "Vishing",
+          "Smishing",
+          "Hacking"
+        ]
+      }
+    ],
+    "Chapter 2": [
+      {
+        "prompt": "The growing dependence on the Internet has led to:",
+        "options": [
+          "Reduced communication",
+          "A decline in traditional crimes",
+          "Increased cybercrimes",
+          "Reduced online shopping"
+        ]
+      },
+      {
+        "prompt": "Which sector has seen a significant rise in cyber incidents and data breaches in recent years?",
+        "options": [
+          "Manufacturing",
+          "Healthcare",
+          "Digital Financial Services",
+          "Education"
+        ]
+      },
+      {
+        "prompt": "What can result in financial and psychological harm for customers?",
+        "options": [
+          "High transaction rates",
+          "Positive user reviews",
+          "Falling victim to a scam",
+          "Discounts on services"
+        ]
+      },
+      {
+        "prompt": "What did the 2016 survey by ITU and CGAP reveal about the Philippine respondents?",
+        "options": [
+          "5% received fraudulent SMSs",
+          "56% received fraudulent SMSs",
+          "83% received fraudulent SMSs",
+          "d12% received fraudulent SMSs"
+        ]
+      },
+      {
+        "prompt": "Who have recognized the risk of cybercrime in the financial sector?",
+        "options": [
+          "Local banks",
+          "G7 and G20 Finance Ministers",
+          "E-commerce companies",
+          "Educational institutions"
+        ]
+      },
+      {
+        "prompt": "Which of the following was a recent trending cybercrime attack?",
+        "options": [
+          "Digital painting",
+          "Cloud storage breach",
+          "Ransomware Attacks",
+          "GPS hacking"
+        ]
+      },
+      {
+        "prompt": "What is the primary aim of a supply chain attack?",
+        "options": [
+          "Increase the supply chain",
+          "Cause harm by infiltrating a weak point in the system",
+          "Improve the supply chain network",
+          "Decrease the price of products"
+        ]
+      },
+      {
+        "prompt": "Whaling attacks specifically target:",
+        "options": [
+          "Small businesses",
+          "Senior executives",
+          "Junior employees",
+          "External vendors"
+        ]
+      },
+      {
+        "prompt": "Which pandemic led to an increase in cybercriminal opportunities related to remote work vulnerabilities?",
+        "options": [
+          "SARS",
+          "H1N1",
+          "Ebola",
+          "COVID-19"
+        ]
+      },
+      {
+        "prompt": "Insider threats can be:",
+        "options": [
+          "Always unintentional",
+          "Always external",
+          "Intentional or unintentional",
+          "Only during work hours"
+        ]
+      },
+      {
+        "prompt": "Multi-factor authentication (MFA) is a core element of:",
+        "options": [
+          "Threat detection",
+          "Supply chain management",
+          "Identity and access management",
+          "Crisis management"
+        ]
+      },
+      {
+        "prompt": "Which measure helps organizations maintain greater control over financial transactions?",
+        "options": [
+          "Single controls",
+          "Dual and triple controls",
+          "Zero-trust network model",
+          "Periodic auditing"
+        ]
+      },
+      {
+        "prompt": "To detect supply chain attacks, organizations should create a:",
+        "options": [
+          "Social media campaign",
+          "Product catalog",
+          "Threat model",
+          "New supply chain"
+        ]
+      },
+      {
+        "prompt": "Which financial institution was involved in a scam in 2018?",
+        "options": [
+          "Bank of America",
+          "Punjab National Bank",
+          "Barclays",
+          "Deutsche Bank"
+        ]
+      },
+      {
+        "prompt": "Zero-trust network model is crucial for:",
+        "options": [
+          "Expanding the network",
+          "Adding more employees",
+          "Limiting liabilities in the event of a network intrusion",
+          "Increasing the speed of transactions"
+        ]
+      }
+    ],
+    "Chapter 3": [
+      {
+        "prompt": "What does Modus Operandi refer to in cybercrime?",
+        "options": [
+          "Typical methods used by cyber professionals.",
+          "Typical methods used by cybercriminals.",
+          "General behaviour of internet users.",
+          "Common cybersecurity software."
+        ]
+      },
+      {
+        "prompt": "Which of these is NOT one of the core elements every Modus Operandi contains?",
+        "options": [
+          "Ensure success of the crime.",
+          "Protect and identity.",
+          "Purchase advanced software.",
+          "Effect Escape."
+        ]
+      },
+      {
+        "prompt": "What was the primary method of attack in the Dani Data app scam?",
+        "options": [
+          "DDoS Attack.",
+          "Malware.",
+          "Ransomware.",
+          "Ponzi scheme."
+        ]
+      },
+      {
+        "prompt": "Which cyberattack technique was most frequent, accounting for 37%?",
+        "options": [
+          "Spam emails.",
+          "Phishing.",
+          "Hacking.",
+          "Malware."
+        ]
+      },
+      {
+        "prompt": "In the context of cyber threats, what does BEC stand for?",
+        "options": [
+          "Business Email Compromise.",
+          "Business Encryption Code.",
+          "Business Exchange Chain.",
+          "Binary Exchange Component."
+        ]
+      },
+      {
+        "prompt": "Which type of phishing involves cybercriminals sending deceptive emails or messages to obtain sensitive information?",
+        "options": [
+          "Deceptive phishing.",
+          "Malware-based phishing.",
+          "Phone phishing.",
+          "Farming attack."
+        ]
+      },
+      {
+        "prompt": "Which cyber threat involves directing users to a fraudulent website?",
+        "options": [
+          "Trojan Horse.",
+          "Pharming attack.",
+          "Ransomware.",
+          "Worm."
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a primary objective of opening Shell Companies in cyber frauds?",
+        "options": [
+          "Creating a current account.",
+          "Conducting legal trades.",
+          "Working with fintech companies.",
+          "Accepting or paying out proceeds of frauds."
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a firewall in cybersecurity?",
+        "options": [
+          "To update software.",
+          "To scan for malware.",
+          "To block unauthorized access.",
+          "To backup data."
+        ]
+      },
+      {
+        "prompt": "In the year 2020, how many data breaches were reported in the United States?",
+        "options": [
+          "895.",
+          "1001.",
+          "1,108.",
+          "1,872."
+        ]
+      },
+      {
+        "prompt": "What type of attack involves cybercriminals encrypting a victim's data and demanding a ransom for decryption?",
+        "options": [
+          "Phishing.",
+          "Malware.",
+          "DDoS.",
+          "Ransomware."
+        ]
+      },
+      {
+        "prompt": "Which of the following threats involves long-term, highly sophisticated attacks often associated with nation-state actors?",
+        "options": [
+          "Advanced Persistent Threats (APTs).",
+          "Zero-Day Exploits.",
+          "Crypto jacking.",
+          "Supply Chain Attacks."
+        ]
+      },
+      {
+        "prompt": "What does unauthorized access to electronic media refer to?",
+        "options": [
+          "Upgrading.",
+          "Networking.",
+          "Hacking.",
+          "Backing-up."
+        ]
+      },
+      {
+        "prompt": "Which of the following was NOT a recommended strategy to prevent cyber threats?",
+        "options": [
+          "Regularly backup important data.",
+          "Limit user education.",
+          "Use multi-factor authentication.",
+          "Monitor bank and other financial transactions."
+        ]
+      },
+      {
+        "prompt": "What refers to the practice of making false phone calls to trick individuals into revealing personal information or donating money?",
+        "options": [
+          "Web Phishing.",
+          "Email Phishing.",
+          "Phone Phishing or Voice Phishing.",
+          "Identity Theft."
+        ]
+      }
+    ],
+    "Chapter 4": [
+      {
+        "prompt": "What is Digital Forensics primarily concerned with?",
+        "options": [
+          "Software development",
+          "Network monitoring",
+          "Identification and analysis of digital evidence",
+          "Database management"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a branch of the digital forensic investigation process?",
+        "options": [
+          "Seizure",
+          "Reporting",
+          "Encryption",
+          "Acquisition"
+        ]
+      },
+      {
+        "prompt": "In which type of case is electronic discovery (eDiscovery) often involved?",
+        "options": [
+          "Criminal cases",
+          "Civil cases",
+          "Tax fraud cases",
+          "Environmental cases"
+        ]
+      },
+      {
+        "prompt": "Which hashing functions are commonly used in the acquisition stage of digital forensics to verify data integrity?",
+        "options": [
+          "AES and RSA",
+          "DES and ECC",
+          "SHA1 and MD5",
+          "WPA and WPA2"
+        ]
+      },
+      {
+        "prompt": "Why is the US Electronic Communications Privacy Act significant in digital forensics?",
+        "options": [
+          "It promotes data encryption.",
+          "It restricts the sale of digital devices.",
+          "It places limitations on the ability to intercept and access evidence.",
+          "It facilitates easier data acquisition for forensics."
+        ]
+      },
+      {
+        "prompt": "Which legislation governs the seizure of evidence by law enforcement in the United Kingdom?",
+        "options": [
+          "The GDPR",
+          "The PACE act",
+          "The 1990 computer misuse act",
+          "The UK Digital Rights Act"
+        ]
+      },
+      {
+        "prompt": "What is one challenge faced by digital forensics due to technological advancements?",
+        "options": [
+          "Decreased data volumes",
+          "Simpler encryption",
+          "Rapid technological change",
+          "Reduced cloud storage"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a type of data that a forensic analyst usually analyzes?",
+        "options": [
+          "Mobile applications",
+          "Chat logs",
+          "Software codes",
+          "Network routers"
+        ]
+      },
+      {
+        "prompt": "In the context of digital evidence, what does 'Authenticity' primarily deal with?",
+        "options": [
+          "Data encryption",
+          "Data volume",
+          "Confirming the integrity of information",
+          "Anti-forensics techniques"
+        ]
+      },
+      {
+        "prompt": "Which emerging technological area will require specialized forensic techniques due to its growth?",
+        "options": [
+          "Mainframe computing",
+          "Cloud Forensics",
+          "Optical storage",
+          "Analog devices"
+        ]
+      },
+      {
+        "prompt": "What technique is used by some to counteract forensic efforts?",
+        "options": [
+          "Data compression",
+          "Data migration",
+          "Data visualization",
+          "Anti-Forensics Techniques"
+        ]
+      },
+      {
+        "prompt": "Which branch of digital forensics is primarily concerned with data recovery from mobile devices like smartphones and tablets?",
+        "options": [
+          "Computer Forensics",
+          "Forensic Data Analysis",
+          "Mobile Device Forensics",
+          "Network Forensics"
+        ]
+      },
+      {
+        "prompt": "Which element of information security ensures that data or resources prevent improper and unauthorized changes?",
+        "options": [
+          "Confidentiality",
+          "Availability",
+          "Authenticity",
+          "Integrity"
+        ]
+      },
+      {
+        "prompt": "In which phase of the hacking cycle does an attacker gather preliminary data about the target without launching an actual attack?",
+        "options": [
+          "Gaining Access",
+          "Maintaining Access",
+          "Scanning",
+          "Reconnaissance"
+        ]
+      },
+      {
+        "prompt": "What distinguishes ethical hackers from malicious hackers?",
+        "options": [
+          "Ethical hackers use different tools.",
+          "Ethical hackers have permission to test systems, whereas malicious hackers do not.",
+          "Ethical hackers report vulnerabilities to the public.",
+          "Ethical hackers do not use their skills to identify vulnerabilities."
+        ]
+      }
+    ],
+    "Chapter 5": [
+      {
+        "prompt": "Which phase is the starting point of the digital forensic process?",
+        "options": [
+          "Preservation",
+          "Documentation",
+          "Identification",
+          "Presentation"
+        ]
+      },
+      {
+        "prompt": "During which phase does  the  investigator decide  the  specific  objectives  of the investigation?",
+        "options": [
+          "Case Assessment",
+          "Resource Allocation",
+          "Objective Definition",
+          "Risk Assessment"
+        ]
+      },
+      {
+        "prompt": "Digital evidence can include information from which of the following?",
+        "options": [
+          "Traditional storage",
+          "Binary form",
+          "Analog devices",
+          "Paper archives"
+        ]
+      },
+      {
+        "prompt": "What is NOT a consideration in the identification phase?",
+        "options": [
+          "Case Intake",
+          "Data Recovery",
+          "Legal and Ethical Considerations",
+          "Initial Documentation"
+        ]
+      },
+      {
+        "prompt": "In the analysis phase, what activity involves looking for specific files or types of files?",
+        "options": [
+          "Data Recovery",
+          "Reporting",
+          "Examination",
+          "Analysis"
+        ]
+      },
+      {
+        "prompt": "What percentage of time do forensic investigation professionals dedicate to writing reports?",
+        "options": [
+          "10%-25%",
+          "35%-50%",
+          "50%-75%",
+          "75%-90%"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT an order of volatile data from most to least volatile for standard systems?",
+        "options": [
+          "Disk",
+          "Registers, cache",
+          "Routing table",
+          "Physical buttons"
+        ]
+      },
+      {
+        "prompt": "Which phase involves extracting and analysing digital Evidence?",
+        "options": [
+          "Collection",
+          "Preservation",
+          "Examination",
+          "Identification"
+        ]
+      },
+      {
+        "prompt": "If a device is ON during the evidence preservation process, what should you do with it?",
+        "options": [
+          "Turn it OFF",
+          "Keep it ON",
+          "Charge it",
+          "Immediately analyze its content"
+        ]
+      },
+      {
+        "prompt": "Why is the Chain of Custody important in digital forensics?",
+        "options": [
+          "To trace the device's manufacturing",
+          "To establish a timeline of device usage",
+          "To record the acquisition, custody, and transfers of evidence",
+          "To register the device for updates"
+        ]
+      },
+      {
+        "prompt": "What ensures that digital forensic results are reliable and admissible in court?",
+        "options": [
+          "Casual examination",
+          "Using any available software",
+          "Forensically sound manner",
+          "Taking frequent breaks"
+        ]
+      },
+      {
+        "prompt": "During which phase are the findings written up into a formal report?",
+        "options": [
+          "Preservation",
+          "Identification",
+          "Analysis",
+          "Reporting"
+        ]
+      },
+      {
+        "prompt": "What is the first step before writing a digital forensic report?",
+        "options": [
+          "Write the digital forensics report",
+          "Present the report to the court",
+          "Familiarize yourself with best practices",
+          "Automate your reporting"
+        ]
+      },
+      {
+        "prompt": "In Lab Investigation, what is the first activity?",
+        "options": [
+          "Preservation",
+          "Identification",
+          "Examination",
+          "Reporting"
+        ]
+      },
+      {
+        "prompt": "What do you do if you want to preserve the contents of the volatile memory of a computer?",
+        "options": [
+          "Shut down the computer",
+          "Hibernate it",
+          "Restart it",
+          "Disconnect from the internet"
+        ]
+      }
+    ],
+    "Chapter 6": [
+      {
+        "prompt": "What does this exposé primarily aim to address?",
+        "options": [
+          "The history of Information Technology",
+          "The benefits of Information Technology",
+          "Information Technology crimes or cybercrimes",
+          "The financial implications of IT advancement"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT mentioned as a type of Information Technology crime?",
+        "options": [
+          "Hacking",
+          "Online shopping",
+          "Malware attacks",
+          "Identity theft"
+        ]
+      },
+      {
+        "prompt": "How many individuals were affected by the Equifax breach in 2017?",
+        "options": [
+          "Over 200 million",
+          "Around 147 million",
+          "Less than 50 million",
+          "About 180 million"
+        ]
+      },
+      {
+        "prompt": "Which ransomware attack spread across over 150 countries?",
+        "options": [
+          "BlackMirror",
+          "Spectre",
+          "Petya",
+          "WannaCry"
+        ]
+      },
+      {
+        "prompt": "What is the \"Nigerian Prince\" scam primarily known to exploit?",
+        "options": [
+          "Technological loopholes",
+          "Human trust and vulnerability",
+          "Banking vulnerabilities",
+          "Cryptocurrency transactions"
+        ]
+      },
+      {
+        "prompt": "What was the primary purpose of Silk Road on the Dark Web?",
+        "options": [
+          "A forum for tech enthusiasts",
+          "Facilitating illegal transactions",
+          "A hub for cryptocurrency exchange",
+          "An online library for academic research"
+        ]
+      },
+      {
+        "prompt": "Which international treaty seeks to harmonize national laws regarding cybercrime?",
+        "options": [
+          "Geneva Convention",
+          "Paris Agreement",
+          "Budapest Convention on Cybercrime",
+          "Rome Statute"
+        ]
+      },
+      {
+        "prompt": "What is the primary role of the United States’ CISA?",
+        "options": [
+          "Regulating internet content",
+          "Managing IT infrastructures",
+          "Combating and countering cyber threats",
+          "Overseeing telecommunication services"
+        ]
+      },
+      {
+        "prompt": "Which approach assumes that every access request, internal or external, must be verified?",
+        "options": [
+          "Open Door Policy",
+          "Universal Trust",
+          "Zero Trust model",
+          "Absolute Verification"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a recommended method to combat cybercrimes?",
+        "options": [
+          "Discouraging public from using the internet",
+          "Raising public awareness about cybercrimes",
+          "Limiting international collaborations on cyber threats",
+          "Allowing unrestricted access to dark web for research"
+        ]
+      },
+      {
+        "prompt": "Which act serves as a central piece of legislation in India's response to cybercrimes?",
+        "options": [
+          "Digital Protection Act, 2005",
+          "Cybersecurity Framework, 1995",
+          "Information Technology Act, 2000",
+          "Electronic Transaction Act, 2008"
+        ]
+      },
+      {
+        "prompt": "Which of the following was NOT mentioned as an emerging threat in the context of evolving IT crimes?",
+        "options": [
+          "Quantum Computing",
+          "AI-assisted cyber attacks",
+          "Ransomware as a Service",
+          "Cloud Bursting"
+        ]
+      },
+      {
+        "prompt": "What potential does quantum computing have in the realm of cybersecurity?",
+        "options": [
+          "Only to strengthen encryption methods.",
+          "Only to break existing cryptographic methods.",
+          "Both strengthen encryption and break existing cryptographic methods.",
+          "None of the above."
+        ]
+      },
+      {
+        "prompt": "Which case highlighted the challenge of jurisdiction in cross-border cybercrime?",
+        "options": [
+          "Operation Aurora",
+          "The Kevin Mitnick Odyssey",
+          "Gary McKinnon Saga",
+          "The Deep Web Enigma"
+        ]
+      },
+      {
+        "prompt": "SEBI's guidelines emphasized which of the following for Market Infrastructure Institutions (MIIs)?",
+        "options": [
+          "Promoting regular vulnerability scanning.",
+          "Focusing only on offline data backups.",
+          "Encouraging a passive approach to implementing cybersecurity guidelines.",
+          "Establishing a limited cybersecurity framework."
+        ]
+      }
+    ],
+    "Chapter 7": [
+      {
+        "prompt": "What does OSINT stand for?",
+        "options": [
+          "Open-Source Interface Technology",
+          "Open-Source Internal Transfer",
+          "Open-Source Intelligence",
+          "Official Source Interface Technology"
+        ]
+      },
+      {
+        "prompt": "Which tool is primarily used for gathering metadata from documents connected to an organization?",
+        "options": [
+          "Censys",
+          "ThreatCrowd",
+          "FOCA",
+          "Recon-ng"
+        ]
+      },
+      {
+        "prompt": "What is the main function of the Wayback Machine?",
+        "options": [
+          "Analysing SSL Certificates",
+          "Identifying Vulnerable Devices",
+          "Archiving screenshots of websites",
+          "Identifying network shares"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a feature of Cellebrite UFED Physical Analyzer?",
+        "options": [
+          "Malware Detection",
+          "SQLite databases viewer",
+          "Phishing Site Detection",
+          "Passcode recovery attacks"
+        ]
+      },
+      {
+        "prompt": "Which tool is a search engine for internet-connected devices and networks?",
+        "options": [
+          "Spider-Foot",
+          "Netcraft",
+          "Censys",
+          "The Harvester"
+        ]
+      },
+      {
+        "prompt": "In an authorized review of the organisation’s own public assets, which textbook tool is associated with web reconnaissance?",
+        "options": [
+          "Wayback Machine",
+          "FOCA",
+          "Recon-ng",
+          "Censys"
+        ]
+      },
+      {
+        "prompt": "What information does Netcraft provide regarding SSL/TLS?",
+        "options": [
+          "Password Recovery",
+          "Certificate Analysis",
+          "Website History",
+          "Phishing Site Detection"
+        ]
+      },
+      {
+        "prompt": "Which tool aids in detecting and tracking phishing sites?",
+        "options": [
+          "FOCA",
+          "Netcraft",
+          "Censys",
+          "Spider-Foot"
+        ]
+      },
+      {
+        "prompt": "For an authorized public-exposure review, what is the primary use of Recon-ng as described in the textbook?",
+        "options": [
+          "SSL/TLS Certificate Analysis",
+          "Information gathering and reconnaissance",
+          "Digital Footprint Analysis",
+          "Metadata Analysis"
+        ]
+      },
+      {
+        "prompt": "Which textbook tool can help defenders inventory exposed services and certificate information for assets they are authorized to review?",
+        "options": [
+          "Netcraft",
+          "Recon-ng",
+          "Censys",
+          "ThreatCrowd"
+        ]
+      },
+      {
+        "prompt": "Which of the following tools aids in understanding the security posture of a target entity by aggregating information from various sources?",
+        "options": [
+          "ThreatCrowd",
+          "Spider-Foot",
+          "The Harvester",
+          "Cellebrite UFED Physical Analyzer"
+        ]
+      },
+      {
+        "prompt": "Why is ethical consideration crucial in OSINT activities?",
+        "options": [
+          "To ensure maximum data extraction",
+          "To maintain the speed of data collection",
+          "To respect individuals' privacy rights",
+          "To increase the accuracy of data"
+        ]
+      },
+      {
+        "prompt": "In the context of digital forensics, what does the term 'IoC' stand for?",
+        "options": [
+          "Input of Command",
+          "Internet of Connectivity",
+          "Indicators of Compromise",
+          "Integration of Code"
+        ]
+      },
+      {
+        "prompt": "Which tool provides historical records of websites showing how a site has evolved over time?",
+        "options": [
+          "Spider-Foot",
+          "Recon-ng",
+          "Wayback Machine",
+          "FOCA"
+        ]
+      },
+      {
+        "prompt": "For which purpose is Maltego primarily used?",
+        "options": [
+          "Archiving screenshots of websites",
+          "Vulnerability Assessment",
+          "Visualizing Data Relationships",
+          "Analysing SSL Certificates"
+        ]
+      }
+    ],
+    "Chapter 8": [
+      {
+        "prompt": "What is digital forensics primarily used for?",
+        "options": [
+          "Identifying market trends",
+          "Collecting and preserving digital evidence",
+          "Analysing customer behaviour",
+          "Monitoring employee productivity"
+        ]
+      },
+      {
+        "prompt": "Which discipline focuses on ensuring the accuracy and reliability of financial records?",
+        "options": [
+          "Digital forensics",
+          "Auditing",
+          "Forensic accounting",
+          "Data mining"
+        ]
+      },
+      {
+        "prompt": "What is the main driving force behind the convergence of digital forensics, auditing, and forensic accounting?",
+        "options": [
+          "Increasing globalization",
+          "Growth in cryptocurrency usage",
+          "The digitization of financial records",
+          "Advances in AI technology"
+        ]
+      },
+      {
+        "prompt": "How can digital evidence be used in financial investigations?",
+        "options": [
+          "To identify customer segments",
+          "To track email communications",
+          "To create financial records",
+          "To develop marketing strategies"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of ratio analysis in financial data analysis?",
+        "options": [
+          "To compare financial data points and assess a company's financial health",
+          "To identify fraudulent transactions",
+          "To recover deleted files",
+          "To trace the movement of money"
+        ]
+      },
+      {
+        "prompt": "Which software can be used to identify fraudulent transactions in financial data?",
+        "options": [
+          "Data mining software",
+          "Data visualization software",
+          "Fraud detection software",
+          "Data encryption software"
+        ]
+      },
+      {
+        "prompt": "What is the primary advantage of financial data analysis?",
+        "options": [
+          "Increased data complexity",
+          "Enhanced fraud detection",
+          "Limited data availability",
+          "Reduced decision-making effectiveness"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a limitation of financial data analysis?",
+        "options": [
+          "Accurate and complete data",
+          "Lack of ethical considerations",
+          "Overfitting of models",
+          "Unbiased analysis"
+        ]
+      },
+      {
+        "prompt": "What is a potential ethical concern in the context of data privacy?",
+        "options": [
+          "Protecting individual rights",
+          "Maximizing data collection",
+          "Ignoring data quality",
+          "Overfitting data models"
+        ]
+      },
+      {
+        "prompt": "How can chartered accountants protect data privacy and ethics?",
+        "options": [
+          "By using data for any purpose without consent",
+          "By deleting data as soon as it is collected",
+          "By collecting minimal data and anonymizing it",
+          "By sharing data with unauthorized parties"
+        ]
+      },
+      {
+        "prompt": "What is a key strategy for maintaining data integrity?",
+        "options": [
+          "Collecting excessive data",
+          "Using inconsistent encryption methods",
+          "Implementing access controls",
+          "Avoiding regular audits"
+        ]
+      },
+      {
+        "prompt": "How can chartered accountants stay up-to-date on data privacy and ethics?",
+        "options": [
+          "By ignoring industry publications",
+          "By not attending any training or workshops",
+          "By avoiding collaboration with other professionals",
+          "By attending training and workshops, and reading industry publications"
+        ]
+      },
+      {
+        "prompt": "Which global regulation mandates strict data handling rules?",
+        "options": [
+          "Sarbanes-Oxley Act (SOX)",
+          "European Union General Data Protection Regulation (GDPR)",
+          "California Consumer Privacy Act (CCPA)",
+          "International Financial Reporting Standards (IFRS)"
+        ]
+      },
+      {
+        "prompt": "What is a benefit of using a holistic approach to data privacy and ethics?",
+        "options": [
+          "Maximizing data collection",
+          "Minimizing individual rights",
+          "Protecting individual rights, building trust, and mitigating risks",
+          "Ignoring data protection regulations"
+        ]
+      },
+      {
+        "prompt": "What is a primary role of independent ethical review boards in sensitive cases?",
+        "options": [
+          "Assessing financial transactions",
+          "Reviewing marketing strategies",
+          "Evaluating data privacy policies",
+          "Assessing methods and guiding ethical decisions"
+        ]
+      }
+    ]
+  },
+  "dynamics-365": {
+    "Chapter 1": [
+      {
+        "prompt": "What does ERP stand for?",
+        "options": [
+          "Enterprise Resource Process",
+          "Enterprise Resource Planning",
+          "Effective Resource Processing",
+          "Essential Resource Program"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a core function typically managed by ERP software?",
+        "options": [
+          "Human Resources",
+          "Customer Relationship Management",
+          "Supply Chain Management",
+          "Social Media Marketing"
+        ]
+      },
+      {
+        "prompt": "Which Microsoft product offers customer engagement tools for marketing, sales, and customer service within the Dynamics 365 suite?",
+        "options": [
+          "Dynamics 365 Business Central",
+          "Dynamics 365 Finance",
+          "Dynamics 365 for Customer Engagement",
+          "Dynamics 365 Supply Chain Management"
+        ]
+      },
+      {
+        "prompt": "What are the primary components of Dynamics 365 Finance and Operations apps?",
+        "options": [
+          "Marketing and Sales",
+          "Financial Management and Human Resources",
+          "Supply Chain Management and Commerce",
+          "All of the above"
+        ]
+      },
+      {
+        "prompt": "Which type of organizations is Dynamics 365 Business Central primarily designed for?",
+        "options": [
+          "Large Enterprises",
+          "Small and Mid-sized Organizations",
+          "Non-profit Organizations",
+          "Educational Institutions"
+        ]
+      },
+      {
+        "prompt": "What  is one common challenge that might prompt an organization  to consider implementing ERP software?",
+        "options": [
+          "Lack of available office space",
+          "Excessive employee turnover",
+          "High operating costs",
+          "Frequent computer system updates"
+        ]
+      },
+      {
+        "prompt": "Which user interface element in Dynamics 365 provides access to frequently used pages for easy navigation?",
+        "options": [
+          "Navigation bar",
+          "Action Pane",
+          "Filter pane",
+          "Quick filter"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365, what is the purpose of the \"Company picker\" option in the navigation bar?",
+        "options": [
+          "It allows users to pick their favourite company.",
+          "It helps users select a legal entity for operations.",
+          "It enables users to change the company's name.",
+          "It offers a list of all companies using Dynamics 365."
+        ]
+      },
+      {
+        "prompt": "What is the main advantage of using workspaces in Dynamics 365?",
+        "options": [
+          "They provide 3D visualization of data.",
+          "They offer real-time stock market updates.",
+          "They consolidate data, reports, and transactions to increase efficiency.",
+          "They allow users to play video games."
+        ]
+      },
+      {
+        "prompt": "What types of reports are included in analytical workspaces in Dynamics 365?",
+        "options": [
+          "Financial reports",
+          "Employee performance reports",
+          "Power BI reports",
+          "Social media reports"
+        ]
+      },
+      {
+        "prompt": "What feature in Dynamics 365 allows users to record and play back business processes, create user manuals, and perform regression testing?",
+        "options": [
+          "Mobile workspaces",
+          "Task recorder",
+          "Analytical workspaces",
+          "Action Pane"
+        ]
+      },
+      {
+        "prompt": "Which deployment options are available for finance and operations apps in Dynamics 365?",
+        "options": [
+          "Cloud only",
+          "On-premises only",
+          "Both cloud and on-premises",
+          "Mobile app only"
+        ]
+      },
+      {
+        "prompt": "What does the \"Filter pane\" provide in Dynamics 365?",
+        "options": [
+          "Quick single-column filtering",
+          "An inline pane with multiple filter criteria",
+          "Advanced filter and sort capabilities",
+          "A list of recent pages"
+        ]
+      },
+      {
+        "prompt": "What does Dynamics 365 Business Central require as a minimum number of users for implementation?",
+        "options": [
+          "5 users",
+          "10 users",
+          "20 users",
+          "50 users"
+        ]
+      },
+      {
+        "prompt": "Which component of the Dynamics 365 User Options page allows users to configure language preferences and time zones?",
+        "options": [
+          "Visual",
+          "Preferences",
+          "Workflow",
+          "Account"
+        ]
+      }
+    ],
+    "Chapter 2": [
+      {
+        "prompt": "What are the primary learning objectives of the module on reporting and integration capabilities in finance and operations apps?",
+        "options": [
+          "Developing custom reports and dashboards",
+          "Understanding Microsoft Word integration",
+          "Describing built-in reporting capabilities",
+          "Learning advanced Excel functions"
+        ]
+      },
+      {
+        "prompt": "Which tool is used to create custom reports in finance and operations apps?",
+        "options": [
+          "Microsoft Excel",
+          "Microsoft Visual Studio",
+          "Microsoft Power BI",
+          "Microsoft Word"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of a data set in creating SSRS reports?",
+        "options": [
+          "To define the layout of the report",
+          "To select a data source for the report",
+          "To specify the report's audience",
+          "To schedule report execution"
+        ]
+      },
+      {
+        "prompt": "Which data source type allows for faster data filtering in SQL and requires limited X++ code to develop SSRS reports?",
+        "options": [
+          "Business logic",
+          "Query",
+          "Report data provider (RDP)",
+          "AX enum provider"
+        ]
+      },
+      {
+        "prompt": "What is Power BI primarily used for in finance and operations apps?",
+        "options": [
+          "Creating compliance documents",
+          "Developing custom reports",
+          "Interactively exploring and visualizing data",
+          "Printing financial statements"
+        ]
+      },
+      {
+        "prompt": "Where can you find ready-made Power BI reports for finance and operations apps?",
+        "options": [
+          "In Microsoft Dynamics Lifecycle Services",
+          "In Microsoft Word templates",
+          "In Microsoft Excel workbooks",
+          "In Microsoft SharePoint"
+        ]
+      },
+      {
+        "prompt": "How can you embed Power BI reports within a workspace in finance and operations apps?",
+        "options": [
+          "By using Microsoft Word",
+          "By downloading a Power BI add-in",
+          "By using Power BI tools to create custom visuals",
+          "By using Power BI Desktop or Power BI services"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of the Excel Data Connector add-in in finance and operations apps?",
+        "options": [
+          "To create financial statements",
+          "To automate data entry",
+          "To connect Excel workbooks to data entities",
+          "To create custom visuals in Excel"
+        ]
+      },
+      {
+        "prompt": "What types of filters can be applied in Power BI to refine data visualization?",
+        "options": [
+          "Page and visual filters",
+          "Page and report filters",
+          "Visual and drill-through filters",
+          "Report and drill-through filters"
+        ]
+      },
+      {
+        "prompt": "How can you export data from finance and operations apps to Excel?",
+        "options": [
+          "By using the Export to Excel feature in the upper-right corner of most pages",
+          "By creating a custom button with the command \"ExportToMicrosoftExcel\"",
+          "By using the Power BI Desktop application",
+          "By copying and pasting data directly from the app to Excel"
+        ]
+      },
+      {
+        "prompt": "What is the key to integrating Microsoft Office products like Excel and Word with Dynamics 365?",
+        "options": [
+          "Microsoft Dynamics Office Suite",
+          "Microsoft Dynamics Office Integration Tool",
+          "Microsoft Dynamics Office Add-in",
+          "Microsoft Dynamics 365 Integration Hub"
+        ]
+      },
+      {
+        "prompt": "How does the Microsoft Dynamics Office Add-in ensure data security in Dynamics 365?",
+        "options": [
+          "It encrypts all data before integration.",
+          "It restricts access to sensitive data for users with improper permissions.",
+          "It uses a separate security protocol.",
+          "It doesn't have data security features."
+        ]
+      },
+      {
+        "prompt": "What are the most commonly used business analysis applications integrated with Dynamics 365?",
+        "options": [
+          "PowerPoint and Outlook",
+          "Excel and Word",
+          "SharePoint and Teams",
+          "OneNote and Access"
+        ]
+      },
+      {
+        "prompt": "Where can you find document templates for Office integration in Dynamics 365?",
+        "options": [
+          "Under the Excel Data Connector menu",
+          "In the Office 365 Admin Center",
+          "By navigating to Common > Common > Office integration > Document templates",
+          "In the Microsoft Office Online Store"
+        ]
+      },
+      {
+        "prompt": "Which feature allows you to interact with finance and operations apps seamlessly through the OData endpoint?",
+        "options": [
+          "Excel Data Connector",
+          "SharePoint Integration",
+          "Data Entity Validation",
+          "Document Templates"
+        ]
+      }
+    ],
+    "Chapter 3": [
+      {
+        "prompt": "What is the primary purpose of the Finance module described in the content?",
+        "options": [
+          "Inventory management",
+          "Human resource management",
+          "Financial performance monitoring",
+          "Customer relationship management"
+        ]
+      },
+      {
+        "prompt": "How does the General Ledger module help organizations manage their financial records?",
+        "options": [
+          "It tracks customer invoices.",
+          "It manages employee payroll.",
+          "It maintains legal entity financial records.",
+          "It handles sales order processing."
+        ]
+      },
+      {
+        "prompt": "Which module is responsible for tracking customer invoices and incoming payments?",
+        "options": [
+          "General Ledger",
+          "Accounts Receivable",
+          "Accounts Payable",
+          "Cash and Bank Management"
+        ]
+      },
+      {
+        "prompt": "What is the primary function of the Cost Accounting module?",
+        "options": [
+          "Managing customer relationships",
+          "Analyzing financial variances",
+          "Handling inventory transactions",
+          "Maintaining employee records"
+        ]
+      },
+      {
+        "prompt": "Which module assists in long-term strategic planning and annual budget planning?",
+        "options": [
+          "Cash and Bank Management",
+          "Budgeting",
+          "Fixed Assets",
+          "Expense Management"
+        ]
+      },
+      {
+        "prompt": "What does the Cash and Bank Management module allow organizations to forecast?",
+        "options": [
+          "Employee salaries",
+          "Customer invoices",
+          "Cash flow figures",
+          "Vendor payments"
+        ]
+      },
+      {
+        "prompt": "What types of assets are typically managed in the Fixed Assets module?",
+        "options": [
+          "Employee assets",
+          "Customer assets",
+          "Tangible and intangible assets",
+          "Vendor assets"
+        ]
+      },
+      {
+        "prompt": "Which module helps organizations track and automate financial transactions for leased assets?",
+        "options": [
+          "Budgeting",
+          "Expense Management",
+          "Asset Leasing",
+          "Revenue Recognition"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of the Revenue Recognition module?",
+        "options": [
+          "Managing customer relationships",
+          "Allocating revenue",
+          "Deferring revenue",
+          "Recognizing revenue based on guidelines"
+        ]
+      },
+      {
+        "prompt": "Which module helps organizations manage customer credit limits and collections?",
+        "options": [
+          "Budgeting",
+          "Cash and Bank Management",
+          "Credit and Collection Management",
+          "Expense Management"
+        ]
+      },
+      {
+        "prompt": "What is a legal entity in the context of financial management?",
+        "options": [
+          "A financial statement",
+          "A registered or legislated legal structure",
+          "A financial transaction",
+          "An organizational hierarchy"
+        ]
+      },
+      {
+        "prompt": "Why is it important to select the correct number sequence in financial management?",
+        "options": [
+          "To create financial reports",
+          "To control access to data",
+          "To improve customer relationships",
+          "To avoid performance issues"
+        ]
+      },
+      {
+        "prompt": "What does the scope of a number sequence determine in financial management?",
+        "options": [
+          "The number of users who can access it",
+          "The format of the identifier",
+          "The level of security",
+          "The reporting capabilities"
+        ]
+      },
+      {
+        "prompt": "What is the role of Sales Tax Groups in financial management?",
+        "options": [
+          "Managing employee taxes",
+          "Managing vendor invoices",
+          "Calculating taxes for customers and vendors",
+          "Managing cash flow"
+        ]
+      },
+      {
+        "prompt": "What does the Cost Accounting module help managers analyze?",
+        "options": [
+          "Customer relationships",
+          "Financial performance",
+          "Human resource management",
+          "Inventory management"
+        ]
+      }
+    ],
+    "Chapter 4": [
+      {
+        "prompt": "What is the primary function of Dynamics 365 Finance?",
+        "options": [
+          "Inventory management",
+          "Financial management",
+          "Customer relationship management",
+          "Human resource management"
+        ]
+      },
+      {
+        "prompt": "What is a chart of accounts (COA) in Dynamics 365 Finance?",
+        "options": [
+          "A list of customers",
+          "A list of financial transactions",
+          "An index of financial accounts",
+          "A list of employees"
+        ]
+      },
+      {
+        "prompt": "How can multiple ledgers be linked to the same chart of accounts in Dynamics 365 Finance?",
+        "options": [
+          "It is not possible to link multiple ledgers to the same COA.",
+          "By configuring ledger rules",
+          "By creating custom dimensions",
+          "By using different financial systems"
+        ]
+      },
+      {
+        "prompt": "What are financial dimensions used for in Dynamics 365 Finance?",
+        "options": [
+          "Managing inventory",
+          "Generating reports",
+          "Classifying financial transactions",
+          "Tracking employee data"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a type of financial dimension in Dynamics 365 Finance?",
+        "options": [
+          "Custom dimensions",
+          "Entity-backed dimensions",
+          "Vendor dimensions",
+          "Sales dimensions"
+        ]
+      },
+      {
+        "prompt": "When might you create custom financial dimensions in Dynamics 365 Finance?",
+        "options": [
+          "To represent legal entities",
+          "To track inventory",
+          "To report sales tax",
+          "To manage employee data"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the periodic financial closing process?",
+        "options": [
+          "To open new financial periods",
+          "To generate annual financial statements",
+          "To settle invoices",
+          "To calculate tax liabilities"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, what does the term \"year-end 1099 reporting\" refer to?",
+        "options": [
+          "Reporting financial transactions at the end of each month",
+          "Reporting income tax returns",
+          "Reporting payments to vendors subject to tax reporting",
+          "Reporting annual budget allocations"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a journal entry in accounting?",
+        "options": [
+          "Generating invoices",
+          "Recording business transactions",
+          "Calculating payroll",
+          "Managing customer relationships"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a type of financial journal in Dynamics 365 Finance?",
+        "options": [
+          "Budget journal",
+          "Customer payment journal",
+          "Sales order journal",
+          "Invoice register"
+        ]
+      },
+      {
+        "prompt": "What is the function of the \"Global General journal\" in Dynamics 365 Finance?",
+        "options": [
+          "To create fixed asset transactions",
+          "To consolidate financial data across companies",
+          "To generate financial statements",
+          "To manage customer payments"
+        ]
+      },
+      {
+        "prompt": "Which journal type is used to settle receivables in Dynamics 365 Finance?",
+        "options": [
+          "Invoice register",
+          "Periodic journal",
+          "Customer payment journal",
+          "Vendor payment journal"
+        ]
+      },
+      {
+        "prompt": "When does Dynamics 365 Finance typically generate an \"Opening transaction\" during the year-end close process?",
+        "options": [
+          "To close the fiscal year",
+          "To create the opening balances in the new fiscal year",
+          "To eliminate transactions",
+          "To process payroll"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Remittance journal\" in Dynamics 365 Finance?",
+        "options": [
+          "To generate financial statements",
+          "To create vendor disbursement transactions",
+          "To manage fixed assets",
+          "To create year-end tax reports"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, what are elimination transactions used for?",
+        "options": [
+          "Eliminating unnecessary financial records",
+          "Removing transactions between parent and subsidiary companies",
+          "Creating financial statements",
+          "Managing payroll"
+        ]
+      }
+    ],
+    "Chapter 5": [
+      {
+        "prompt": "What is the primary purpose of accounts payable in Dynamics 365 Finance?",
+        "options": [
+          "To manage customer payments",
+          "To manage vendor payments",
+          "To track employee salaries",
+          "To record tax payments"
+        ]
+      },
+      {
+        "prompt": "What component is typically associated with a vendor transaction in Dynamics 365 Finance?",
+        "options": [
+          "Sales Order",
+          "Purchase Order",
+          "Invoice Approval",
+          "Product Receipt"
+        ]
+      },
+      {
+        "prompt": "What is the main purpose of three-way matching in accounts payable?",
+        "options": [
+          "To match vendor invoices with purchase orders and payments",
+          "To match vendor invoices with purchase orders and product receipts",
+          "To match vendor invoices with customer invoices",
+          "To match vendor invoices with sales orders"
+        ]
+      },
+      {
+        "prompt": "How can vendor invoices be entered in Dynamics 365 Finance?",
+        "options": [
+          "Only through manual data entry",
+          "Only through electronic data entities",
+          "Both manually and electronically",
+          "Only through vendor invoice pools"
+        ]
+      },
+      {
+        "prompt": "What are purchase orders used for in the accounts payable process?",
+        "options": [
+          "To request payment from customers",
+          "To record vendor expenses",
+          "To agree on the purchase of goods or services from vendors",
+          "To generate sales invoices"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, what is the purpose of a payment proposal?",
+        "options": [
+          "To settle customer invoices",
+          "To select vendor invoices for payment based on criteria",
+          "To create purchase orders",
+          "To generate sales orders"
+        ]
+      },
+      {
+        "prompt": "What is a pro forma invoice in accounts receivable?",
+        "options": [
+          "An estimate of the actual invoice amounts before posting",
+          "An invoice generated based on sales orders",
+          "A finalized sales invoice",
+          "An invoice related to overdue payments"
+        ]
+      },
+      {
+        "prompt": "In accounts receivable, what is the purpose of credit management?",
+        "options": [
+          "To increase credit limits for all customers",
+          "To set credit limits and manage sales order holds",
+          "To eliminate all customer credit limits",
+          "To approve every sales order automatically"
+        ]
+      },
+      {
+        "prompt": "What is the primary function of collections management in Dynamics 365 Finance?",
+        "options": [
+          "To create purchase orders",
+          "To organize customer lists",
+          "To manage accounts receivable collections",
+          "To process vendor payments"
+        ]
+      },
+      {
+        "prompt": "What is revenue recognition in financial processes?",
+        "options": [
+          "The process of recognizing revenue from sales orders",
+          "The process of estimating future revenue",
+          "The process of breaking down sales into multi-element lines",
+          "The process of tracking vendor payments"
+        ]
+      },
+      {
+        "prompt": "Which module in Dynamics 365 Finance enables recurring billing and price management for subscriptions?",
+        "options": [
+          "Credit Management",
+          "Revenue Recognition",
+          "Subscription Billing",
+          "Collections Management"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of a revenue journal in Dynamics 365 Finance?",
+        "options": [
+          "To record vendor payments",
+          "To release scheduled revenue to actual revenue",
+          "To manage customer credit limits",
+          "To create purchase orders"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, what  is the primary focus of the multi-element revenue allocation module?",
+        "options": [
+          "Managing credit limits for customers",
+          "Allocating revenue across multiple sales orders",
+          "Tracking vendor expenses",
+          "Creating purchase orders"
+        ]
+      },
+      {
+        "prompt": "Can subscription billing and revenue recognition features be used simultaneously in Dynamics 365 Finance?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "prompt": "What financial aspect does accounts payable primarily deal with in Dynamics 365 Finance?",
+        "options": [
+          "Managing customer payments",
+          "Managing vendor payments",
+          "Tracking employee salaries",
+          "Recording tax payments"
+        ]
+      }
+    ],
+    "Chapter 6": [
+      {
+        "prompt": "What is the primary function of the expense management module in Dynamics 365 Finance?",
+        "options": [
+          "Managing customer accounts",
+          "Managing employee salaries",
+          "Managing bank accounts and expenses",
+          "Managing inventory levels"
+        ]
+      },
+      {
+        "prompt": "Which financial instruments are associated with bank accounts in Dynamics 365 Finance?",
+        "options": [
+          "Invoices and purchase orders",
+          "Checks and bills of exchange",
+          "Sales orders and receipts",
+          "Inventory items and vendors"
+        ]
+      },
+      {
+        "prompt": "In the context of cash and bank management, what does reconciliation refer to?",
+        "options": [
+          "Balancing income and expenses",
+          "Reviewing employee salaries",
+          "Matching bank transactions with bank statements",
+          "Managing letters of guarantee"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of a deposit slip in Dynamics 365 Finance?",
+        "options": [
+          "To create invoices for customers",
+          "To record employee expenses",
+          "To deposit checks and cash into a bank account",
+          "To manage vendor payments"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, when can you reconcile a bank statement with a bank account?",
+        "options": [
+          "Anytime, regardless of transaction status",
+          "Only if all checks are cleared",
+          "Only if there are no pending cancellations",
+          "Only after all expenses are approved"
+        ]
+      },
+      {
+        "prompt": "What is a letter of guarantee, and how is it managed in Dynamics 365 Finance?",
+        "options": [
+          "An agreement to pay a set amount if a customer defaults; managed in the Letter of guarantee page",
+          "A contract with a vendor; managed in the Vendor Contracts module",
+          "A type of expense report; managed in the Expense Management workspace",
+          "An agreement with a bank; managed in the Cash and Bank Management module"
+        ]
+      },
+      {
+        "prompt": "Which feature in Dynamics 365 Finance streamlines the expense reporting process by simplifying form fields and offering policy reminders?",
+        "options": [
+          "Budgeting capabilities",
+          "Expense reports reimagined",
+          "Fixed asset management",
+          "Cash and bank management"
+        ]
+      },
+      {
+        "prompt": "What should an organization consider during the planning phase before implementing expense management in Dynamics 365 Finance?",
+        "options": [
+          "Tax regulations for their location",
+          "Supplier negotiation strategies",
+          "Employee training programs",
+          "The organization's hierarchy and financial background"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, what are per diems used for in expense management?",
+        "options": [
+          "Tracking employee attendance",
+          "Estimating inventory costs",
+          "Covering expenses such as meals and accommodation",
+          "Calculating depreciation for fixed assets"
+        ]
+      },
+      {
+        "prompt": "When implementing per diems in Dynamics 365 Finance, what factor determines the per diem rate?",
+        "options": [
+          "The employee's job title",
+          "The employee's travel destination",
+          "The employee's age",
+          "The employee's preferred payment method"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a commonly used expense category in Dynamics 365 Finance?",
+        "options": [
+          "Airfare",
+          "Lodging",
+          "Vehicle depreciation",
+          "Ground transportation"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of the \"Expense management\" workspace in Dynamics 365 Finance?",
+        "options": [
+          "Managing employee payroll",
+          "Creating and submitting expense reports",
+          "Tracking customer invoices",
+          "Reviewing vendor contracts"
+        ]
+      },
+      {
+        "prompt": "In the context of fixed asset management, what is depreciation?",
+        "options": [
+          "An increase in the value of an asset",
+          "A decrease in the value of an asset over time",
+          "The initial cost of acquiring an asset",
+          "The value of an asset at the end of its useful life"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of a depreciation profile in Dynamics 365 Finance?",
+        "options": [
+          "To record asset acquisitions",
+          "To calculate the depreciation of fixed assets",
+          "To manage employee salaries",
+          "To reconcile bank accounts"
+        ]
+      },
+      {
+        "prompt": "In Dynamics 365 Finance, what is the role of budget control?",
+        "options": [
+          "To create new budget models",
+          "To automate expense approvals",
+          "To ensure sufficient budget funds are available for planned or actual purchases",
+          "To track vendor contracts"
+        ]
+      }
+    ]
+  },
+  "power-bi": {
+    "1.1": [
+      {
+        "prompt": "What is Power BI primarily used for?",
+        "options": [
+          "Video Editing",
+          "Data Analysis and Visualization",
+          "Web Development",
+          "Graphic Design"
+        ]
+      },
+      {
+        "prompt": "Which of the following are the main components of Power BI?",
+        "options": [
+          "Word, Excel, PowerPoint",
+          "Power BI Desktop, Power BI Service, Power BI Mobile",
+          "Windows, macOS, Linux",
+          "Internet Explorer, Chrome, Firefox"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of Power Query Editor in Power BI?",
+        "options": [
+          "Creating reports",
+          "Data cleansing and transformation",
+          "Sharing dashboards",
+          "Building datasets"
+        ]
+      },
+      {
+        "prompt": "Which Power BI component is used for creating reports and visualizations?",
+        "options": [
+          "Power BI Service",
+          "Power BI Mobile",
+          "Power BI Desktop",
+          "Power BI Viewer"
+        ]
+      },
+      {
+        "prompt": "What are the building blocks of Power BI solutions?",
+        "options": [
+          "Datasets, Dashboards, Templates",
+          "Workspaces, Reports, Tables",
+          "Capacities, Workspaces, Reports",
+          "Datasets, Reports, Dashboards"
+        ]
+      },
+      {
+        "prompt": "In Power BI, what is the difference between shared and dedicated capacities?",
+        "options": [
+          "Shared capacities are free, and dedicated capacities require a subscription.",
+          "Shared capacities are fully committed to a single customer, and dedicated capacities are shared.",
+          "Shared capacities are shared with other customers, while dedicated capacities are fully committed to a single customer.",
+          "Shared capacities are used for workspaces, and dedicated capacities are used for datasets."
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a dashboard in Power BI?",
+        "options": [
+          "Data cleansing",
+          "Data modeling",
+          "Data visualization",
+          "Data transformation"
+        ]
+      },
+      {
+        "prompt": "What is a template app in Power BI used for?",
+        "options": [
+          "Creating reports from scratch",
+          "Sharing dashboards with external users",
+          "Building canvas apps",
+          "Publishing pre-built content for customers"
+        ]
+      },
+      {
+        "prompt": "Which view in Power BI Desktop allows you to add visualizations and arrange them for reports?",
+        "options": [
+          "Data view",
+          "Report view",
+          "Model view",
+          "Query view"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of Power BI's AI Insights feature?",
+        "options": [
+          "To format data for reporting",
+          "To identify trends and anomalies in data",
+          "To create data visualizations",
+          "To share reports with colleagues"
+        ]
+      },
+      {
+        "prompt": "Which Power BI component is used to connect to and import data from various sources?",
+        "options": [
+          "Power BI Desktop",
+          "Power BI Service",
+          "Power BI Mobile",
+          "Power Query Editor"
+        ]
+      },
+      {
+        "prompt": "How can you share a Power BI report with a colleague who has a Power BI account?",
+        "options": [
+          "By sending them an email attachment",
+          "By exporting the report to PDF",
+          "By sharing a link to the report in Power BI Service",
+          "By saving the report as an Excel file"
+        ]
+      },
+      {
+        "prompt": "In Power BI, what does \"pinning visuals to a dashboard\" mean?",
+        "options": [
+          "Attaching physical charts to your monitor",
+          "Creating visualizations",
+          "Embedding reports into PowerPoint",
+          "Adding report visualizations to a dashboard for quick access"
+        ]
+      },
+      {
+        "prompt": "What is the main difference between Reading view and Editing view in Power BI reports?",
+        "options": [
+          "Reading view allows only data viewing, while Editing view allows data editing.",
+          "Reading view displays visuals, while Editing view is for data transformation.",
+          "Reading view is for mobile devices, while Editing view is for desktop.",
+          "Reading view is for creating reports, while Editing view is for consuming reports."
+        ]
+      },
+      {
+        "prompt": "What is the benefit of using Power BI workspaces?",
+        "options": [
+          "They are personal spaces for data storage.",
+          "They allow collaboration and sharing of content.",
+          "They are required for Power BI Desktop.",
+          "They are used for creating templates."
+        ]
+      }
+    ],
+    "1.2": [
+      {
+        "prompt": "What are the three main elements of Power BI?",
+        "options": [
+          "Reports, Dashboards, and Visualizations",
+          "Power BI Desktop, Excel, and Service",
+          "Desktop, Web, and Mobile",
+          "Datasets, Filters, and Charts"
+        ]
+      },
+      {
+        "prompt": "Which tool is primarily used to create datasets and reports in Power BI?",
+        "options": [
+          "Power BI Mobile app",
+          "Excel",
+          "Power BI Desktop",
+          "Power BI Service"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of Power BI Mobile apps?",
+        "options": [
+          "To create datasets",
+          "To design reports",
+          "To view and interact with shared dashboards and reports on mobile devices",
+          "To publish reports to the Power BI service"
+        ]
+      },
+      {
+        "prompt": "What is a visualization in Power BI?",
+        "options": [
+          "A dataset",
+          "A single number",
+          "A visual representation of data, like a chart or map",
+          "A collection of filters"
+        ]
+      },
+      {
+        "prompt": "What is a dataset in Power BI?",
+        "options": [
+          "A single number",
+          "A collection of filters",
+          "A collection of data used to create visualizations",
+          "A Power BI report"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a Power BI report?",
+        "options": [
+          "To create datasets",
+          "To organize visualizations onto one or more pages",
+          "To filter data",
+          "To view data on a mobile device"
+        ]
+      },
+      {
+        "prompt": "What is a Power BI dashboard?",
+        "options": [
+          "A collection of filters",
+          "A single number",
+          "A selected group of visuals that provide quick insights",
+          "A dataset"
+        ]
+      },
+      {
+        "prompt": "What are tiles in Power BI?",
+        "options": [
+          "A type of visualization",
+          "The rectangular boxes that hold individual visuals on a dashboard",
+          "A dataset",
+          "A type of filter"
+        ]
+      },
+      {
+        "prompt": "What is the common flow of work in Power BI, starting with Power BI Desktop?",
+        "options": [
+          "Create a dataset, then view dashboards",
+          "Create a dataset, publish to Power BI Service, and share dashboards",
+          "View dashboards, then create a dataset",
+          "Share dashboards, then create a dataset"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of Power BI apps?",
+        "options": [
+          "To create datasets",
+          "To group related reports and dashboards for distribution",
+          "To design visualizations",
+          "To filter data"
+        ]
+      },
+      {
+        "prompt": "How can you refresh data in the Power BI service?",
+        "options": [
+          "By manually refreshing it from the app workspace",
+          "By scheduling refreshes at any time",
+          "By scheduling up to eight refreshes per day",
+          "Data cannot be refreshed in the Power BI service"
+        ]
+      },
+      {
+        "prompt": "Which component of Power BI is used for creating visualizations and reports?",
+        "options": [
+          "Power BI Service",
+          "Power BI Mobile app",
+          "Power BI Desktop",
+          "Power BI Dashboard"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a Power BI report?",
+        "options": [
+          "To create datasets",
+          "To organize visualizations",
+          "To schedule data refreshes",
+          "To group related reports"
+        ]
+      },
+      {
+        "prompt": "What is the primary role of Power BI Mobile apps?",
+        "options": [
+          "To create datasets",
+          "To design reports",
+          "To view and interact with shared dashboards and reports on mobile devices",
+          "To publish reports to the Power BI service"
+        ]
+      },
+      {
+        "prompt": "Which Power BI element is a selected group of visuals that provide quick insights into data?",
+        "options": [
+          "Dataset",
+          "Report",
+          "Dashboard",
+          "Tile"
+        ]
+      }
+    ],
+    "2.1": [
+      {
+        "prompt": "What is Power BI Desktop primarily used for?",
+        "options": [
+          "Creating and editing documents",
+          "Gathering, transforming, and visualizing data",
+          "Developing mobile applications",
+          "Writing code"
+        ]
+      },
+      {
+        "prompt": "Which component of Power BI allows you to create reports and dashboards?",
+        "options": [
+          "Power Query Editor",
+          "Power BI Service",
+          "Power BI Desktop",
+          "Power Pivot"
+        ]
+      },
+      {
+        "prompt": "Where can you download Power BI Desktop from?",
+        "options": [
+          "Microsoft Store on the Windows tab",
+          "App Store on Mac",
+          "Google Play Store",
+          "It is pre-installed on Windows PCs"
+        ]
+      },
+      {
+        "prompt": "How can you sign in to Power BI service?",
+        "options": [
+          "By creating a new account within Power BI Desktop",
+          "By signing in with your email address on app.powerbi.com",
+          "By using a QR code",
+          "By visiting a physical Microsoft store"
+        ]
+      },
+      {
+        "prompt": "What is the first step in creating a visual in Power BI Desktop?",
+        "options": [
+          "Selecting the visual type",
+          "Dragging a field onto the Report view canvas",
+          "Publishing the report",
+          "Transforming the data"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the Visualizations pane in Power BI Desktop?",
+        "options": [
+          "To create visuals",
+          "To connect to data sources",
+          "To change visualizations, customize colors, and apply filters",
+          "To launch Power Query Editor"
+        ]
+      },
+      {
+        "prompt": "How can you publish a report to the Power BI service from Power BI Desktop?",
+        "options": [
+          "Clicking the Publish button on the Home ribbon",
+          "Clicking the Transform Data button",
+          "Clicking the Create Report button",
+          "Clicking the Export as PDF button"
+        ]
+      },
+      {
+        "prompt": "What does the \"Pin a visual to a dashboard\" feature in Power BI service allow you to do?",
+        "options": [
+          "Share the visual on social media",
+          "Print the visual",
+          "Add the visual to a dashboard",
+          "Export the visual as an image"
+        ]
+      },
+      {
+        "prompt": "How can you connect to different types of data sources in Power BI Desktop?",
+        "options": [
+          "By typing the data source URL",
+          "By selecting \"Transform Data\" from the File menu",
+          "By clicking \"Get Data\" on the Home tab",
+          "By using the Visualizations pane"
+        ]
+      },
+      {
+        "prompt": "Which window in Power BI Desktop displays the tables or entities of your data source and allows you to preview their contents?",
+        "options": [
+          "Query Settings",
+          "Visualizations pane",
+          "Navigator",
+          "Report view canvas"
+        ]
+      },
+      {
+        "prompt": "What does the \"Transform Data\" option in Power BI Desktop allow you to do before importing data?",
+        "options": [
+          "Create reports",
+          "Filter data",
+          "Rename columns",
+          "Apply filters"
+        ]
+      },
+      {
+        "prompt": "How can you import Excel workbooks into Power BI?",
+        "options": [
+          "By uploading them directly to the Power BI service",
+          "By copying and pasting the data",
+          "By selecting \"Transform Data\" in Excel",
+          "By using the \"Get Data\" option in Power BI Desktop"
+        ]
+      },
+      {
+        "prompt": "Which tool in Power Query Editor allows you to write custom query expressions?",
+        "options": [
+          "Power Pivot",
+          "Power Query",
+          "M Language Editor",
+          "Add Custom Column"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of transposing data in Power Query Editor?",
+        "options": [
+          "To import data from multiple sources",
+          "To change the data type of columns",
+          "To swap rows into columns",
+          "To create reports"
+        ]
+      },
+      {
+        "prompt": "How can you combine data from multiple sources into a single report in Power BI Desktop?",
+        "options": [
+          "By using Power Pivot",
+          "By importing data separately into each visual",
+          "By using the Append Queries tool in Query Editor",
+          "By creating a new Power BI Desktop file for each source"
+        ]
+      }
+    ],
+    "3.1": [
+      {
+        "prompt": "What is the first step in creating reports in Power BI when dealing with data from various sources?",
+        "options": [
+          "Building reports",
+          "Extracting data",
+          "Cleaning data",
+          "Publishing reports"
+        ]
+      },
+      {
+        "prompt": "Which type of file format is commonly used for flat files?",
+        "options": [
+          "PDF",
+          "CSV",
+          "JSON",
+          "dHTML"
+        ]
+      },
+      {
+        "prompt": "What is the benefit of using cloud options like OneDrive or SharePoint for data storage in Power BI?",
+        "options": [
+          "Enhanced data security",
+          "Real-time data synchronization",
+          "Cost-effective data storage",
+          "Improved data cleaning capabilities"
+        ]
+      },
+      {
+        "prompt": "How do you connect to a relational database in Power BI?",
+        "options": [
+          "Use the \"Get data\" feature and select the appropriate database option",
+          "Use the \"Create dynamic reports\" feature",
+          "Write an SQL query in Power BI",
+          "Import a CSV file"
+        ]
+      },
+      {
+        "prompt": "Which of the following options is NOT a valid sign-in option when connecting to a relational database?",
+        "options": [
+          "Windows",
+          "Database",
+          "Gmail",
+          "Microsoft account"
+        ]
+      },
+      {
+        "prompt": "What is the best practice when writing an SQL query to import data into Power BI?",
+        "options": [
+          "Use the wildcard character (*) in the SELECT statement",
+          "Avoid using the WHERE clause",
+          "Include unnecessary columns in the query",
+          "Specify only the required columns and rows"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of creating parameters in Power BI reports?",
+        "options": [
+          "To extract data from multiple sources",
+          "To simplify the SQL query writing process",
+          "To allow users to filter data based on their preferences",
+          "To automate report publication"
+        ]
+      },
+      {
+        "prompt": "How can you create dynamic reports for multiple values using parameters in Power BI?",
+        "options": [
+          "By using the wildcard character (*) in SQL queries",
+          "By disabling the \"Enable load\" option for Query1",
+          "By connecting to an Excel worksheet with a table of values",
+          "By using the \"Transform Data\" feature"
+        ]
+      },
+      {
+        "prompt": "What type of database is Cosmos DB?",
+        "options": [
+          "Relational database",
+          "NoSQL database",
+          "Document database",
+          "Flat file database"
+        ]
+      },
+      {
+        "prompt": "How should you handle JSON data from a NoSQL database when importing it into Power BI?",
+        "options": [
+          "Import it directly without any transformation",
+          "Normalize the data before loading it into Power BI",
+          "Convert it into a CSV file format",
+          "Use the \"DirectQuery\" option to connect to it"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of connecting Power BI to external applications like SharePoint or OneDrive?",
+        "options": [
+          "To create more data sources",
+          "To import data into Power BI",
+          "To produce meaningful insights and reports",
+          "To perform data transformations"
+        ]
+      },
+      {
+        "prompt": "Tailwind Traders stores its sales records in SharePoint and wants to analyse them in Power BI. What is the purpose of connecting Power BI to SharePoint?",
+        "options": [
+          "To import sales data into SharePoint",
+          "To create a direct connection to sales data",
+          "To access Power Query Editor",
+          "To use Microsoft account credentials"
+        ]
+      },
+      {
+        "prompt": "Which category in Power BI Desktop should you select when connecting to data in an application like SharePoint Online List?",
+        "options": [
+          "Excel",
+          "Online Services",
+          "Database",
+          "Web"
+        ]
+      },
+      {
+        "prompt": "What should you enter when prompted for your SharePoint URL in Power BI when connecting to an online list?",
+        "options": [
+          "Full file path",
+          "Site URL only",
+          "Username and password",
+          "API key"
+        ]
+      },
+      {
+        "prompt": "Which storage mode allows you to query data in the data source directly without importing a copy into Power BI?",
+        "options": [
+          "Import",
+          "Dual (Composite)",
+          "DirectQuery",
+          "Incremental"
+        ]
+      },
+      {
+        "prompt": "What is the benefit of using DirectQuery storage mode in Power BI?",
+        "options": [
+          "Faster data loading",
+          "Improved data compression",
+          "Always viewing the most recent data",
+          "Access to Quick Insights"
+        ]
+      },
+      {
+        "prompt": "Which tool is used to address performance issues when running Power BI reports?",
+        "options": [
+          "Performance Analyzer",
+          "Query Diagnostics",
+          "Power Query Editor",
+          "Data Transformer"
+        ]
+      },
+      {
+        "prompt": "What is the process by which Power Query Editor optimizes performance by tracking transformations as native queries?",
+        "options": [
+          "Query Tracking",
+          "Data Optimization",
+          "Query Folding",
+          "Transformation Monitoring"
+        ]
+      },
+      {
+        "prompt": "What should you do if you encounter a \"Query timeout expired\" error in Power BI?",
+        "options": [
+          "Reduce the number of tables",
+          "Increase data complexity",
+          "Use DirectQuery exclusively",
+          "Avoid using query folding"
+        ]
+      },
+      {
+        "prompt": "How can you resolve the \"We couldn't find any data formatted as a table\" error when importing data from Excel into Power BI?",
+        "options": [
+          "Highlight the data and press Ctrl-T",
+          "Convert the data to JSON format",
+          "Export data to CSV format",
+          "Use Power Query Editor"
+        ]
+      }
+    ],
+    "3.2": [
+      {
+        "prompt": "What is one of the challenges that can make imported data unprepared for analysis in Power BI?",
+        "options": [
+          "Inconsistent column headers",
+          "Excessive data volume",
+          "Lack of data visualization",
+          "Inaccurate data source"
+        ]
+      },
+      {
+        "prompt": "What advantage does clean data offer in Power BI?",
+        "options": [
+          "It reduces data import time.",
+          "It simplifies report design.",
+          "It eliminates the need for aggregations.",
+          "It produces more accurate results."
+        ]
+      },
+      {
+        "prompt": "How can you promote the first row of data as column headers in Power Query Editor?",
+        "options": [
+          "Select the \"Use First Row as Headers\" option on the Home tab.",
+          "Manually type the headers in the Query Settings pane.",
+          "Right-click on the header row and choose \"Promote Headers.\"",
+          "It is not possible to promote headers in Power Query Editor."
+        ]
+      },
+      {
+        "prompt": "What is the purpose of renaming columns in Power Query Editor?",
+        "options": [
+          "To hide columns from view",
+          "To enhance data security",
+          "To make column names more descriptive",
+          "To create new calculated columns"
+        ]
+      },
+      {
+        "prompt": "How can you remove top rows in Power Query Editor?",
+        "options": [
+          "Right-click on the rows to be removed and select \"Delete.\"",
+          "Select \"Remove Rows > Remove Top Rows\" on the Home tab.",
+          "Manually delete the rows in the data source file.",
+          "Use the \"Filter Rows\" option to exclude top rows."
+        ]
+      },
+      {
+        "prompt": "When is it advisable to remove unnecessary columns in Power Query?",
+        "options": [
+          "After building all visualizations",
+          "Before establishing relationships between tables",
+          "Only when there is insufficient storage space",
+          "As the final step in data preparation"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of unpivoting data in Power Query?",
+        "options": [
+          "To add more columns to the dataset",
+          "To create calculated columns",
+          "To simplify the data structure",
+          "To remove null values"
+        ]
+      },
+      {
+        "prompt": "When should you use the Pivot Column feature in Power Query?",
+        "options": [
+          "To add new columns to the dataset",
+          "To summarize data by aggregating values",
+          "To remove duplicate rows",
+          "To change column data types"
+        ]
+      },
+      {
+        "prompt": "Where can you find a record of all the steps taken to shape your data in Power Query Editor?",
+        "options": [
+          "In the Power Query Editor ribbon",
+          "In the Query Settings pane",
+          "In the Transform tab",
+          "In the Queries pane"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of renaming queries in Power Query Editor?",
+        "options": [
+          "To hide queries from view",
+          "To make queries more visually appealing",
+          "To improve user-friendliness",
+          "To reduce query execution time"
+        ]
+      },
+      {
+        "prompt": "How can you replace values in a selected column using Power Query Editor?",
+        "options": [
+          "Right-click on the values and select \"Replace.\"",
+          "Select \"Replace Values\" on the Home tab.",
+          "Use the \"Find and Replace\" tool in Excel.",
+          "It is not possible to replace values in Power Query Editor."
+        ]
+      },
+      {
+        "prompt": "What is the purpose of replacing null values in Power Query Editor?",
+        "options": [
+          "To increase data storage capacity",
+          "To improve data visualization",
+          "To maintain data consistency",
+          "To speed up data import"
+        ]
+      },
+      {
+        "prompt": "How can you remove duplicate values from a column in Power Query Editor?",
+        "options": [
+          "Right-click on the duplicates and select \"Delete.\"",
+          "Use the \"Remove Duplicates\" feature on the Transform tab.",
+          "Manually edit the column in the source file.",
+          "It is not possible to remove duplicates in Power Query Editor."
+        ]
+      },
+      {
+        "prompt": "What is a best practice for naming tables, columns, and values in Power BI?",
+        "options": [
+          "Use excessively short abbreviations",
+          "Avoid using prefixes or suffixes",
+          "Use underscores instead of spaces",
+          "Use common terminology within your organization"
+        ]
+      },
+      {
+        "prompt": "What should you consider when replacing values in Power Query Editor?",
+        "options": [
+          "Use acronyms to save space",
+          "Ensure values are as short as possible",
+          "Think about how values will appear in reports",
+          "Replace values in the source data file"
+        ]
+      },
+      {
+        "prompt": "What can be a consequence of having incorrect data types in Power BI?",
+        "options": [
+          "Improved performance in calculations",
+          "Easier creation of date hierarchies",
+          "Inability to create certain calculations and relationships",
+          "Enhanced data visualization options"
+        ]
+      },
+      {
+        "prompt": "When should you change the data type of a column in Power Query Editor?",
+        "options": [
+          "After loading the data into a Power BI data model",
+          "Before evaluating the column data types",
+          "In the Power BI Desktop Report view",
+          "After creating a calculated measure"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of appending queries in Power BI?",
+        "options": [
+          "Combining rows of data from one table to another",
+          "Merging tables based on a common column",
+          "Changing the data type of a column",
+          "Creating calculated measures"
+        ]
+      },
+      {
+        "prompt": "How can you identify data anomalies and statistics in Power Query Editor?",
+        "options": [
+          "By using the Query Dependencies feature",
+          "By selecting the Data Profiling option",
+          "By examining the Model tab in Power BI Desktop",
+          "By modifying M code in the Advanced Editor"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the Advanced Editor in Power Query?",
+        "options": [
+          "To reorder or delete data cleaning steps",
+          "To create calculated measures",
+          "To write and modify M code directly",
+          "To create relationships between tables"
+        ]
+      }
+    ],
+    "4.1": [
+      {
+        "prompt": "What is the primary purpose of using visuals in Power BI?",
+        "options": [
+          "To create complex reports",
+          "To enhance report-creating knowledge",
+          "To make reports more colorful",
+          "To reduce data complexity"
+        ]
+      },
+      {
+        "prompt": "Which type of chart is suitable for comparing two or more different values in Power BI?",
+        "options": [
+          "Scatter chart",
+          "Funnel chart",
+          "Bubble chart",
+          "Waterfall chart"
+        ]
+      },
+      {
+        "prompt": "How can you add a slicer to your Power BI report?",
+        "options": [
+          "Drag a field from the Fields pane to the Values bucket.",
+          "Select the Slicer button in the Visualizations pane.",
+          "Right-click on a visualization and choose \"Add Slicer.\"",
+          "Use the Page View menu to add a slicer."
+        ]
+      },
+      {
+        "prompt": "What does the Page View menu in Power BI allow you to do?",
+        "options": [
+          "Change the data source for a report",
+          "Change the page layout and formatting",
+          "Create new visuals",
+          "Add static elements to a report"
+        ]
+      },
+      {
+        "prompt": "Which type of chart is used to visualize changes in a specific value over time in Power BI?",
+        "options": [
+          "Funnel chart",
+          "Scatter chart",
+          "Waterfall chart",
+          "Bubble chart"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of a slicer in Power BI?",
+        "options": [
+          "To add static images to a report",
+          "To filter and segment data in a report",
+          "To create complex visuals",
+          "To add conditional formatting to a chart"
+        ]
+      },
+      {
+        "prompt": "How can you change the colors of elements in a visual in Power BI?",
+        "options": [
+          "By selecting the Default color option in the Visualizations pane",
+          "By using the Bring forward and Send backward buttons",
+          "By changing the report page size",
+          "By dragging and dropping fields onto the canvas"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of a combination chart in Power BI?",
+        "options": [
+          "To create complex visuals with multiple layers",
+          "To visualize multiple measures with different scales in a single chart",
+          "To combine visuals from different data sources",
+          "To create a map visualization"
+        ]
+      },
+      {
+        "prompt": "Which type of visualization allows report users to segment data by a specific value?",
+        "options": [
+          "Bubble chart",
+          "Funnel chart",
+          "Slicer",
+          "Scatter chart"
+        ]
+      },
+      {
+        "prompt": "What does the z-order refer to in Power BI?",
+        "options": [
+          "The order in which visuals are created",
+          "The order of layers in a report, determining how elements overlap",
+          "The order of fields in the Values bucket",
+          "The order of pages in a report"
+        ]
+      },
+      {
+        "prompt": "How can you duplicate a report page in Power BI?",
+        "options": [
+          "Use the Duplicate Page button in the Page View menu.",
+          "Right-click on a visual and choose Duplicate Page.",
+          "Drag and drop the page tab to create a duplicate.",
+          "There is no way to duplicate a report page in Power BI."
+        ]
+      },
+      {
+        "prompt": "Which type of map visualization in Power BI shows the outline of a geographic area?",
+        "options": [
+          "Bubble map",
+          "Shape map",
+          "Heat map",
+          "Scatter map"
+        ]
+      },
+      {
+        "prompt": "What are some examples of cosmetic changes you can make to a visual in Power BI?",
+        "options": [
+          "Adding slicers and filters",
+          "Changing the page layout",
+          "Adjusting the data source",
+          "Modifying background, alignment, and data colors"
+        ]
+      },
+      {
+        "prompt": "How can you change the size of a visual in Power BI?",
+        "options": [
+          "By dragging the handles in or out",
+          "By selecting the Default color option",
+          "By adding fields to the Visualization pane",
+          "By using the Page View menu"
+        ]
+      },
+      {
+        "prompt": "What is the main purpose of using combination charts in Power BI?",
+        "options": [
+          "To create complex visuals with multiple layers",
+          "To visualize multiple measures with different scales in a single chart",
+          "To add conditional formatting to a chart",
+          "To create shape maps"
+        ]
+      }
+    ],
+    "4.2": [
+      {
+        "prompt": "What is the primary purpose of creating a custom theme in Power BI?",
+        "options": [
+          "Enhancing report performance",
+          "Ensuring data accuracy",
+          "Ensuring a cohesive look and feel for reports",
+          "Adding custom visuals to reports"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a category that you can customize when creating a custom theme in Power BI?",
+        "options": [
+          "Theme name and color settings",
+          "Text settings",
+          "Visual settings",
+          "Data extraction settings"
+        ]
+      },
+      {
+        "prompt": "How can you access the themes in Power BI?",
+        "options": [
+          "From the Home tab",
+          "From the View tab",
+          "From the Data tab",
+          "From the Insert tab"
+        ]
+      },
+      {
+        "prompt": "Which file format is used to export and share custom themes in Power BI?",
+        "options": [
+          "PDF",
+          "PNG",
+          "JSON",
+          "CSV"
+        ]
+      },
+      {
+        "prompt": "What does the \"Personalize Visuals\" feature in Power BI allow individual consumers to do?",
+        "options": [
+          "Change the data source of a report",
+          "Customize the report layout",
+          "Make minor design changes to better understand the data",
+          "Share reports with others"
+        ]
+      },
+      {
+        "prompt": "Which of the following can consumers change when using the \"Personalize Visuals\" feature in Power BI?",
+        "options": [
+          "Report authorship",
+          "Visualization type",
+          "Report title",
+          "Data source connection"
+        ]
+      },
+      {
+        "prompt": "How can you enable personalized visuals in Power BI Desktop?",
+        "options": [
+          "From the File menu, select \"Export\"",
+          "From the View tab, select \"Performance Analyzer\"",
+          "From the Options menu, select \"Personalize visuals\"",
+          "From the Data tab, select \"Import Data\""
+        ]
+      },
+      {
+        "prompt": "What is one way to improve report performance in Power BI?",
+        "options": [
+          "Add more visuals to a page",
+          "Increase the data size",
+          "Limit visuals per page",
+          "Use complex DAX calculations"
+        ]
+      },
+      {
+        "prompt": "Which tool in Power BI Desktop measures how long report elements take to update and refresh?",
+        "options": [
+          "Data Extractor",
+          "Performance Analyzer",
+          "Report Designer",
+          "Theme Builder"
+        ]
+      },
+      {
+        "prompt": "What is Alt text used for in Power BI?",
+        "options": [
+          "Adding alternative text to images and visuals",
+          "Creating dynamic alt text for data points",
+          "Defining report layout",
+          "Customizing report colors"
+        ]
+      },
+      {
+        "prompt": "In Power BI Desktop, how can you set the tab order for keyboard navigation?",
+        "options": [
+          "From the Format menu",
+          "From the Home tab",
+          "From the View tab",
+          "From the Data tab"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of setting tab order for visuals in Power BI?",
+        "options": [
+          "To control the printing order of visuals",
+          "To determine which visual is displayed first in a report",
+          "To specify the order in which keyboard users navigate through visuals",
+          "To apply color formatting to visuals"
+        ]
+      },
+      {
+        "prompt": "Which scripting languages can be used to create custom visuals in Power BI?",
+        "options": [
+          "JavaScript and HTML",
+          "Python and R",
+          "SQL and C#",
+          "Ruby and Perl"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of data refresh in Power BI?",
+        "options": [
+          "To extract data from external sources",
+          "To transform data into visualizations",
+          "To schedule automatic updates of report data",
+          "To create custom visuals"
+        ]
+      },
+      {
+        "prompt": "Which of the following  is NOT a best practice  for designing Power  BI reports  for accessibility?",
+        "options": [
+          "Providing captions and transcripts for videos and audio",
+          "Using colorblind-friendly color schemes",
+          "Including jargon and acronyms",
+          "Setting sort order for visuals"
+        ]
+      }
+    ],
+    "5.1": [
+      {
+        "prompt": "What is Power BI Desktop primarily used for?",
+        "options": [
+          "Web browsing",
+          "Data analysis and reporting",
+          "Video editing",
+          "Gaming"
+        ]
+      },
+      {
+        "prompt": "Which Microsoft technology is integrated into Power BI Desktop for data transformation?",
+        "options": [
+          "Microsoft Word",
+          "Microsoft Power Query for Excel",
+          "Microsoft PowerPoint",
+          "Microsoft Access"
+        ]
+      },
+      {
+        "prompt": "How can you easily share Power BI Desktop reports with others?",
+        "options": [
+          "Send them as email attachments",
+          "Upload them to the Power BI service",
+          "Share them on social media",
+          "Print them as PDFs"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT one of the primary views in Power BI Desktop?",
+        "options": [
+          "Report view",
+          "Data view",
+          "Query view",
+          "Model view"
+        ]
+      },
+      {
+        "prompt": "In Power BI Desktop, what is the purpose of the Model view?",
+        "options": [
+          "Creating visualizations",
+          "Data modeling and relationships management",
+          "Data transformation",
+          "Report sharing"
+        ]
+      },
+      {
+        "prompt": "Which tab in Power Query Editor allows you to perform common data transformation tasks?",
+        "options": [
+          "Home",
+          "Transform",
+          "View",
+          "Tools"
+        ]
+      },
+      {
+        "prompt": "What is the tool in Power BI Desktop used to view and edit the code generated for each step in data transformation?",
+        "options": [
+          "Code Editor",
+          "Power Query Editor",
+          "Advanced Analyzer",
+          "Query Inspector"
+        ]
+      },
+      {
+        "prompt": "How can you save your work in Power BI Desktop once you've finished shaping your data?",
+        "options": [
+          "By selecting \"Exit\"",
+          "By clicking \"Save As\"",
+          "By pressing Ctrl+S",
+          "By choosing \"Close & Apply\""
+        ]
+      },
+      {
+        "prompt": "Which file format is used to save Power BI Desktop reports?",
+        "options": [
+          ".xlsx",
+          ".pptx",
+          ".pbix",
+          ".pdf"
+        ]
+      },
+      {
+        "prompt": "What is the first step when working with Power BI Desktop?",
+        "options": [
+          "Creating reports",
+          "Shaping data",
+          "Connecting to data",
+          "Sharing reports"
+        ]
+      },
+      {
+        "prompt": "Which view in Power BI Desktop allows users to create compelling visualizations for reports?",
+        "options": [
+          "Data view",
+          "Model view",
+          "Report view",
+          "Query view"
+        ]
+      },
+      {
+        "prompt": "In Power BI Desktop, what does the Transform tab offer access to?",
+        "options": [
+          "Data modeling",
+          "Data transformation tasks",
+          "Visualizations",
+          "Report sharing"
+        ]
+      },
+      {
+        "prompt": "Which pane in Power BI Desktop displays the number of active queries and their names?",
+        "options": [
+          "Left (Queries) pane",
+          "Center (Data) pane",
+          "Right (Query Settings) pane",
+          "Bottom (Advanced Editor) pane"
+        ]
+      },
+      {
+        "prompt": "What happens when you select a right-click menu item in Power BI Desktop's Query Settings pane?",
+        "options": [
+          "It changes the underlying data.",
+          "It saves the step as part of the query.",
+          "It deletes the entire query.",
+          "It closes Power BI Desktop."
+        ]
+      },
+      {
+        "prompt": "Which tab in Power Query Editor lets you see and edit the code generated for each step in data transformation?",
+        "options": [
+          "Code View",
+          "Query Editor",
+          "Advanced Editor",
+          "Script Editor"
+        ]
+      }
+    ],
+    "5.2": [
+      {
+        "prompt": "What is the primary purpose of combining multiple files with the same schema in Power BI Desktop?",
+        "options": [
+          "To reduce file storage space",
+          "To improve data visualization",
+          "To create a single logical table",
+          "To generate data backups"
+        ]
+      },
+      {
+        "prompt": "How can you access the Combine Files feature in Power Query Editor?",
+        "options": [
+          "By clicking \"Save As\"",
+          "By selecting \"Home > Combine Files\"",
+          "By using the \"Print\" option",
+          "By clicking \"Refresh All\""
+        ]
+      },
+      {
+        "prompt": "In the Combine Files feature, what does the \"Content\" column represent?",
+        "options": [
+          "File names",
+          "File size",
+          "File content type",
+          "File date of creation"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the exemplar query in the Combine Files transformation?",
+        "options": [
+          "To delete unwanted files",
+          "To select specific files to combine",
+          "To perform data extraction steps in a single file",
+          "To apply advanced transformations"
+        ]
+      },
+      {
+        "prompt": "Which query type is linked to the exemplar query in the Combine Files transformation?",
+        "options": [
+          "Function query",
+          "Subquery",
+          "Conditional query",
+          "Aggregate query"
+        ]
+      },
+      {
+        "prompt": "When can you easily combine all files within a folder using the Combine Files feature in Power BI Desktop?",
+        "options": [
+          "When files have different structures",
+          "When files have different content types",
+          "When files share the same file type and structure",
+          "When files have different file names"
+        ]
+      },
+      {
+        "prompt": "What does the Folder connector in Power Query Desktop allow you to do?",
+        "options": [
+          "Create new folders",
+          "Delete folders",
+          "Connect to a folder and access its files",
+          "Rename folders"
+        ]
+      },
+      {
+        "prompt": "In Power Query Online, what is the purpose of selecting an on-premises data gateway when connecting to a folder?",
+        "options": [
+          "To download additional files",
+          "To enable cloud storage",
+          "To secure the folder connection",
+          "To access online folders"
+        ]
+      },
+      {
+        "prompt": "What should you ensure when using the folder connector for combining files to avoid issues?",
+        "options": [
+          "Consistent file formats and structures",
+          "Varying file content types",
+          "Different file names",
+          "Complex folder hierarchies"
+        ]
+      },
+      {
+        "prompt": "What action should you take if you need to exclude specific files when using the folder connector for combining?",
+        "options": [
+          "Delete the files physically",
+          "Use the \"Transform data\" option",
+          "Rename the files",
+          "Change the file format"
+        ]
+      },
+      {
+        "prompt": "What is the function of the Combine Files icon next to the \"Content\" column in Power Query Editor?",
+        "options": [
+          "To delete files",
+          "To add new files",
+          "To initiate file combination",
+          "To change file formats"
+        ]
+      },
+      {
+        "prompt": "When combining files in Power Query Editor, what is the purpose of the linked exemplar and function queries?",
+        "options": [
+          "To merge queries",
+          "To create a backup of the data",
+          "To apply advanced transformations",
+          "To perform data extraction and ensure changes propagate"
+        ]
+      },
+      {
+        "prompt": "In Power Query Desktop, what  is the outcome of selecting \"Combine & Load\" when connecting to a folder?",
+        "options": [
+          "The files are combined, but not loaded into the Power Query Editor",
+          "The files are combined and loaded directly into the app",
+          "The files are loaded as-is without combining",
+          "The files are deleted"
+        ]
+      },
+      {
+        "prompt": "What is the primary advantage of connecting to a folder using the Folder connector in Power Query Desktop?",
+        "options": [
+          "Faster data extraction",
+          "Greater data security",
+          "Simplified file management",
+          "Access to cloud-based files"
+        ]
+      },
+      {
+        "prompt": "When should you use the \"Transform data\" option instead of \"Combine\" in the folder connector to ensure specific files are excluded?",
+        "options": [
+          "When you want to delete the files",
+          "When you need to perform advanced transformations",
+          "When you want to load the files directly into the app",
+          "When you want to filter and exclude files before combining"
+        ]
+      }
+    ],
+    "5.3": [
+      {
+        "prompt": "What are the two primary types of grouping operations available in Power Query?",
+        "options": [
+          "Row grouping and Page grouping",
+          "Column grouping and Row grouping",
+          "Filter grouping and Sort grouping",
+          "Aggregate grouping and Join grouping"
+        ]
+      },
+      {
+        "prompt": "Where can you find the Group by button in Power Query?",
+        "options": [
+          "Only on the Home tab",
+          "Only on the Transform tab",
+          "Only on the shortcut menu",
+          "In three places: Home tab, Transform tab, and shortcut menu"
+        ]
+      },
+      {
+        "prompt": "Which option allows you to select multiple columns for grouping in Power Query?",
+        "options": [
+          "Basic option",
+          "Standard option",
+          "Advanced option",
+          "Premium option"
+        ]
+      },
+      {
+        "prompt": "To summarize the total units sold at the country and sales channel level, which aggregate function should you use in Power Query?",
+        "options": [
+          "Average",
+          "Count",
+          "Sum",
+          "Maximum"
+        ]
+      },
+      {
+        "prompt": "In the context of Power Query, what do \"row level operation\" and \"column level operation\" refer to?",
+        "options": [
+          "The order in which operations are applied",
+          "The type of data source being used",
+          "Two categories of operations in Group by",
+          "The level of user access"
+        ]
+      },
+      {
+        "prompt": "How can you extract the top-performing product from grouped data in Power Query?",
+        "options": [
+          "By using the Filter operation",
+          "By creating a custom column with the Table.Max function",
+          "By sorting the data by product name",
+          "By using the Remove Duplicates operation"
+        ]
+      },
+      {
+        "prompt": "What is the primary goal of fuzzy grouping in Power Query?",
+        "options": [
+          "To perform exact text matching",
+          "To group data based on exact matches",
+          "To handle approximate text matching",
+          "To count the number of rows in a table"
+        ]
+      },
+      {
+        "prompt": "What is the Jaccard similarity algorithm used for in Power Query's fuzzy grouping?",
+        "options": [
+          "Measuring the similarity between pairs of text strings",
+          "Sorting data alphabetically",
+          "Calculating the sum of numeric values",
+          "Grouping data based on exact matches"
+        ]
+      },
+      {
+        "prompt": "In fuzzy grouping, what does the \"similarity threshold\" control?",
+        "options": [
+          "The maximum number of rows in a group",
+          "How similar two values must be to be grouped together",
+          "The total number of transformations applied",
+          "The minimum number of columns in a table"
+        ]
+      },
+      {
+        "prompt": "What does the \"Ignore case\" option do in fuzzy grouping?",
+        "options": [
+          "Ignores rows with missing values",
+          "Treats text strings as case-sensitive",
+          "Ignores letter case when comparing text strings",
+          "Excludes numeric columns from grouping"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Group by combining text parts\" option in fuzzy grouping?",
+        "options": [
+          "It combines numeric values within a group.",
+          "It merges text parts to form new group names.",
+          "It separates grouped data into multiple tables.",
+          "It creates subgroups within a larger group."
+        ]
+      },
+      {
+        "prompt": "What does the \"Show similarity scores\" option provide in fuzzy grouping results?",
+        "options": [
+          "It displays the total number of groups created.",
+          "It shows a visual representation of the data.",
+          "It presents similarity scores between input values and computed representative values.",
+          "It calculates the average similarity score of the grouped data."
+        ]
+      },
+      {
+        "prompt": "What is the role of a transformation table in fuzzy grouping?",
+        "options": [
+          "It defines the order of operations in fuzzy grouping.",
+          "It specifies which columns to exclude from grouping.",
+          "It maps values to replace text strings, helping to group similar entries.",
+          "It stores data for reference purposes."
+        ]
+      },
+      {
+        "prompt": "What is the minimum requirement for the column names in a transformation table used for fuzzy grouping in Power Query?",
+        "options": [
+          "They must be different from the original column names.",
+          "They must be in uppercase letters only.",
+          "They must match the original column names (\"From\" and \"To\").",
+          "They must be in reverse order compared to the original column names."
+        ]
+      },
+      {
+        "prompt": "What happens when you enable the \"Use fuzzy grouping\" option in Power Query's Group by dialog box?",
+        "options": [
+          "It triggers an exact text matching operation.",
+          "It initiates a hierarchical clustering process.",
+          "It activates numeric calculations.",
+          "It enables case sensitivity."
+        ]
+      }
+    ],
+    "5.4": [
+      {
+        "prompt": "What is the primary purpose of creating custom functions in Power Query?",
+        "options": [
+          "To design custom user interfaces",
+          "To automate data extraction from websites",
+          "To encapsulate and reuse data transformation logic",
+          "To create interactive data visualizations"
+        ]
+      },
+      {
+        "prompt": "Which connector is used to initiate the process of creating a custom function in Power Query?",
+        "options": [
+          "Web",
+          "Folder",
+          "Database",
+          "Excel"
+        ]
+      },
+      {
+        "prompt": "What should you rename a query created from the binary value of a file when setting up a custom function?",
+        "options": [
+          "Original Data",
+          "File Parameter",
+          "Transform Sample file",
+          "Sample File"
+        ]
+      },
+      {
+        "prompt": "What is the relationship between a query and a custom function in Power Query?",
+        "options": [
+          "They are entirely independent of each other.",
+          "Queries can only reference built-in functions, not custom ones.",
+          "A query can be linked to a custom function, allowing updates to propagate.",
+          "A query can only reference custom functions, not built-in ones."
+        ]
+      },
+      {
+        "prompt": "What are some common initial transformations applied to a sample query when creating a custom function?",
+        "options": [
+          "Sorting and filtering",
+          "Renaming columns",
+          "Interpreting binary data as CSV",
+          "Calculating averages"
+        ]
+      },
+      {
+        "prompt": "When updating a custom function, what happens if you manually modify the function's code?",
+        "options": [
+          "It results in an error.",
+          "It creates a new function.",
+          "It has no impact on the function.",
+          "It enhances the function's performance."
+        ]
+      },
+      {
+        "prompt": "How can you resolve parameter errors when updating a custom function in Power Query?",
+        "options": [
+          "Delete the custom function and recreate it.",
+          "Ignore the errors; they won't affect the function.",
+          "Manually enter missing parameter values.",
+          "Contact Microsoft Support for assistance."
+        ]
+      },
+      {
+        "prompt": "What is the advantage of creating reusable custom functions in Power Query?",
+        "options": [
+          "They improve query performance.",
+          "They simplify the process of data extraction.",
+          "They allow you to apply the same transformations to multiple queries.",
+          "They enable real-time data updates."
+        ]
+      },
+      {
+        "prompt": "In which scenario might creating a custom function for data transformation be useful?",
+        "options": [
+          "When working with static data",
+          "When dealing with data stored in a single file",
+          "When frequently repeating a set of data transformations",
+          "When creating complex data visualizations"
+        ]
+      },
+      {
+        "prompt": "Which connector is used to access data from a web source in Power Query?",
+        "options": [
+          "Folder",
+          "Web",
+          "Excel",
+          "Database"
+        ]
+      },
+      {
+        "prompt": "What does Power Query automatically add after promoting column headers in a data transformation?",
+        "options": [
+          "Sort step",
+          "Filter step",
+          "Changed Type step",
+          "Aggregate step"
+        ]
+      },
+      {
+        "prompt": "In Power Query, what is the purpose of referencing a parameter from a query?",
+        "options": [
+          "It locks the parameter's value.",
+          "It creates a new query.",
+          "It ensures parameter consistency.",
+          "It deletes the parameter."
+        ]
+      },
+      {
+        "prompt": "What happens when you select \"Invoke Custom Function\" in Power Query?",
+        "options": [
+          "It creates a new custom function.",
+          "It invokes all available functions.",
+          "It adds a new column based on the custom function.",
+          "It deletes the current query."
+        ]
+      },
+      {
+        "prompt": "What is the primary benefit of using a custom function to encapsulate data transformation logic in Power Query?",
+        "options": [
+          "It simplifies data extraction from web sources.",
+          "It makes query performance faster.",
+          "It allows for centralized and reusable transformations.",
+          "It enables real-time data updates."
+        ]
+      },
+      {
+        "prompt": "Which query element displays a warning when its function requires multiple parameters?",
+        "options": [
+          "The original query",
+          "The custom function",
+          "The applied steps",
+          "The parameter list"
+        ]
+      }
+    ],
+    "5.5": [
+      {
+        "prompt": "What are the two primary types of errors in Power Query?",
+        "options": [
+          "Syntax errors and runtime errors",
+          "Step-level errors and cell-level errors",
+          "Data connection errors and data transformation errors",
+          "Input errors and output errors"
+        ]
+      },
+      {
+        "prompt": "Which of the following components make up a step-level error in Power Query?",
+        "options": [
+          "Error reason, error solution, error code",
+          "Error type, error description, error summary",
+          "Error reason, error message, error detail",
+          "Error source, error impact, error resolution"
+        ]
+      },
+      {
+        "prompt": "In Power Query, what is the primary purpose of the \"Go to error\" button?",
+        "options": [
+          "It provides suggestions for fixing errors.",
+          "It displays a detailed error report.",
+          "It navigates to the first step where the error occurred.",
+          "It removes errors from the query."
+        ]
+      },
+      {
+        "prompt": "What is a common cause of the step-level error \"Can't find the source\" in Power Query?",
+        "options": [
+          "Incorrect data transformation functions",
+          "Insufficient data source credentials",
+          "Merging data from multiple sources",
+          "Unsupported file formats"
+        ]
+      },
+      {
+        "prompt": "To address a step-level error related to a missing column, what should you consider doing?",
+        "options": [
+          "Ignore the error and proceed with the query.",
+          "Rename the column in the query.",
+          "Modify the data source to include the missing column.",
+          "Delete the entire query and start over."
+        ]
+      },
+      {
+        "prompt": "What is the main purpose of cell-level errors in Power Query?",
+        "options": [
+          "To stop the query from executing",
+          "To display error values in cells",
+          "To provide suggestions for fixing errors",
+          "To improve query performance"
+        ]
+      },
+      {
+        "prompt": "When encountering cell-level errors in Power Query, what is one approach to handle them?",
+        "options": [
+          "Delete the entire column with errors.",
+          "Replace errors with a fixed value.",
+          "Ignore the errors and proceed with the query.",
+          "Convert errors into step-level errors."
+        ]
+      },
+      {
+        "prompt": "What does the \"Keep errors\" option in Power Query allow you to do?",
+        "options": [
+          "Automatically fix cell-level errors.",
+          "Retain rows with cell-level errors.",
+          "Delete all rows with errors.",
+          "Convert cell-level errors into step-level errors."
+        ]
+      },
+      {
+        "prompt": "Which of the following is a common cell-level error in Power Query?",
+        "options": [
+          "Step not found error",
+          "Data source inaccessible error",
+          "Data type conversion error",
+          "Formula.Firewall error"
+        ]
+      },
+      {
+        "prompt": "What is a possible solution for a data type conversion error in Power Query?",
+        "options": [
+          "Modify the data source to include the missing column.",
+          "Delete the entire query.",
+          "Convert the column to a different data type.",
+          "Ignore the error and proceed with the query."
+        ]
+      },
+      {
+        "prompt": "When might you encounter an operation error in Power Query?",
+        "options": [
+          "When combining data from multiple sources",
+          "When renaming a column",
+          "When applying an unsupported operation, like multiplying text by a number",
+          "When sorting data in ascending order"
+        ]
+      },
+      {
+        "prompt": "What is the primary cause of nested value errors in Power Query?",
+        "options": [
+          "Incomplete data sources",
+          "Mismatched data privacy levels",
+          "Incorrect data transformations",
+          "Formula.Firewall errors"
+        ]
+      },
+      {
+        "prompt": "Which of the following solutions is recommended for resolving nested value errors in Power Query?",
+        "options": [
+          "Remove the column that contains the error.",
+          "Flatten the tables before merging.",
+          "Convert all columns to the Any data type.",
+          "Ignore the error and continue with the query."
+        ]
+      },
+      {
+        "prompt": "What is the primary goal when handling step-level errors in Power Query?",
+        "options": [
+          "Remove all errors to ensure query execution.",
+          "Understand the error reasons, messages, and details to fix issues.",
+          "Replace errors with the \"Error\" value to maintain data integrity.",
+          "Convert step-level errors into cell-level errors."
+        ]
+      },
+      {
+        "prompt": "In Power Query, what is the recommended action when encountering a step-level error related to data source access?",
+        "options": [
+          "Delete the entire query.",
+          "Modify the error message.",
+          "Check data source credentials and accessibility.",
+          "Convert the error into a cell-level error."
+        ]
+      }
+    ],
+    "5.6": [
+      {
+        "prompt": "How can users enable data profiling tools in Power Query Editor?",
+        "options": [
+          "Through the Data tab",
+          "Through the Edit tab",
+          "Through the View tab",
+          "Through the Home tab"
+        ]
+      },
+      {
+        "prompt": "What are the five categories used by the Column Quality feature to label data values?",
+        "options": [
+          "Good, Bad, Empty, Unknown, Undecided",
+          "Valid, Invalid, Null, Unknown, Ambiguous",
+          "Valid, Error, Empty, Unknown, Unexpected Error",
+          "Correct, Incorrect, Missing, Unidentified, Abnormal"
+        ]
+      },
+      {
+        "prompt": "What is the main purpose of visual indicators and percentages when using the Column Quality feature?",
+        "options": [
+          "To add visual appeal to the data",
+          "To calculate statistical measures",
+          "To identify and address data quality issues",
+          "To create data charts"
+        ]
+      },
+      {
+        "prompt": "Which tool provides visuals depicting the frequency and distribution of column values?",
+        "options": [
+          "Column Quality",
+          "Column Profiling",
+          "Data Distribution",
+          "Column Distribution"
+        ]
+      },
+      {
+        "prompt": "What type of data characteristics can users explore when working with the Column Distribution tool?",
+        "options": [
+          "Unique identifiers",
+          "Data types",
+          "Distinct counts and unique values",
+          "Data format errors"
+        ]
+      },
+      {
+        "prompt": "What does the Column Profile feature offer in addition to value distribution charts?",
+        "options": [
+          "Data categorization",
+          "Statistical insights and value distribution",
+          "Data filtering options",
+          "Data transformation capabilities"
+        ]
+      },
+      {
+        "prompt": "How can users filter data when using the Column Profile feature?",
+        "options": [
+          "By sorting values in ascending order",
+          "By selecting distinct values",
+          "By using the ellipsis button (...)",
+          "By interacting with the value distribution chart"
+        ]
+      },
+      {
+        "prompt": "Which option allows users to copy the data displayed in either the column statistics or value distribution sections?",
+        "options": [
+          "Right-clicking",
+          "Selecting the Filter option",
+          "Using the Group by feature",
+          "Selecting the ellipsis button (...)"
+        ]
+      },
+      {
+        "prompt": "What additional feature is available when users select the ellipsis button (...) in the value distribution chart besides copying data?",
+        "options": [
+          "Renaming the column",
+          "Grouping values",
+          "Deleting the column",
+          "Group by"
+        ]
+      },
+      {
+        "prompt": "Why might a user want to group data by value using the Group by feature in the Column Profile tool?",
+        "options": [
+          "To create new columns",
+          "To merge columns",
+          "To perform advanced calculations",
+          "To analyze data based on specific characteristics"
+        ]
+      },
+      {
+        "prompt": "In Power Query Editor, where can users find the option to enable data profiling tools?",
+        "options": [
+          "Data tab",
+          "Edit tab",
+          "View tab",
+          "Transform tab"
+        ]
+      },
+      {
+        "prompt": "Which category of data values is indicated by dashed red lines in the Column Quality feature?",
+        "options": [
+          "Valid",
+          "Error",
+          "Empty",
+          "Unknown"
+        ]
+      },
+      {
+        "prompt": "What information does the Column Distribution tool display in descending order?",
+        "options": [
+          "Values with the highest quality",
+          "Values with the lowest frequency",
+          "Values with the highest frequency",
+          "Values with the lowest quality"
+        ]
+      },
+      {
+        "prompt": "What action can users perform when they hover over the value distribution chart in the Column Profile tool?",
+        "options": [
+          "Delete values",
+          "Add new values",
+          "Get information about the data in the column",
+          "Create pivot tables"
+        ]
+      },
+      {
+        "prompt": "What does the ellipsis button  (...) in the Column Profile tool allow users to do besides copying data?",
+        "options": [
+          "Export data to Excel",
+          "Perform advanced statistical analysis",
+          "Group data by value",
+          "Share data on social media"
+        ]
+      }
+    ],
+    "5.7": [
+      {
+        "prompt": "What is the primary purpose of Microsoft Power Query's \"get data\" feature?",
+        "options": [
+          "Data visualization",
+          "Data transformation and retrieval",
+          "Data encryption",
+          "Data compression"
+        ]
+      },
+      {
+        "prompt": "Which programming language is informally known as \"M\" in the context of Microsoft Power Query?",
+        "options": [
+          "Python",
+          "Java",
+          "R",
+          "M"
+        ]
+      },
+      {
+        "prompt": "In which Microsoft products can you find the integration of the Power Query formula language (M)?",
+        "options": [
+          "Word and PowerPoint",
+          "Excel, Power BI, Analysis Services, and Dataverse",
+          "Visual Studio",
+          "Windows Operating System"
+        ]
+      },
+      {
+        "prompt": "What does the lexical structure define in the M formula language?",
+        "options": [
+          "Data types",
+          "Text formats",
+          "Valid texts",
+          "Conditional statements"
+        ]
+      },
+      {
+        "prompt": "Which M language concept represents a set of name/value pairs and allows names to be written without quotes?",
+        "options": [
+          "Primitive values",
+          "Functions",
+          "Records",
+          "Lists"
+        ]
+      },
+      {
+        "prompt": "What is the primary function of the Value.Metadata function in M?",
+        "options": [
+          "Define new values",
+          "Access metadata records for values",
+          "Create records with metadata",
+          "Calculate mathematical expressions"
+        ]
+      },
+      {
+        "prompt": "What kind of values can be used as operands with operators in M expressions?",
+        "options": [
+          "Only numbers",
+          "Only text values",
+          "Numbers, text values, and records",
+          "Only records"
+        ]
+      },
+      {
+        "prompt": "What is the primary role of Let expressions in M?",
+        "options": [
+          "Define new functions",
+          "Handle errors",
+          "Create metadata records",
+          "Define auxiliary values for complex expressions"
+        ]
+      },
+      {
+        "prompt": "Which evaluation model in M  is similar to spreadsheet calculations, where order  is determined by dependencies?",
+        "options": [
+          "Eager evaluation",
+          "Lazy evaluation",
+          "Spreadsheet evaluation",
+          "Conditional evaluation"
+        ]
+      },
+      {
+        "prompt": "How are errors managed in M expressions?",
+        "options": [
+          "Errors are ignored",
+          "Errors are automatically corrected",
+          "Errors are handled using the try expression",
+          "Errors terminate the evaluation process"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of If expressions in M?",
+        "options": [
+          "Defining functions",
+          "Handling metadata",
+          "Conditional evaluation",
+          "Creating lists"
+        ]
+      },
+      {
+        "prompt": "In M, what are sections primarily used for?",
+        "options": [
+          "Creating metadata",
+          "Defining functions",
+          "Organizing records",
+          "Modularity (not yet leveraged by Power Query)"
+        ]
+      },
+      {
+        "prompt": "What does the M formula language aim to achieve for computer language theorists?",
+        "options": [
+          "Pure functional programming",
+          "Object-oriented programming",
+          "Imperative programming",
+          "Procedural programming"
+        ]
+      },
+      {
+        "prompt": "What does the Value.Metadata function allow you to access in M?",
+        "options": [
+          "Metadata records",
+          "Records within lists",
+          "Values within tables",
+          "Functions within expressions"
+        ]
+      },
+      {
+        "prompt": "What does the try expression convert errors and proper values into in M?",
+        "options": [
+          "New expressions",
+          "Metadata records",
+          "Lazy evaluations",
+          "Record values indicating error handling"
+        ]
+      }
+    ],
+    "5.8": [
+      {
+        "prompt": "What is the primary purpose of the \"Parameter Values\" parameter in table functions?",
+        "options": [
+          "Sorting data",
+          "Naming output columns",
+          "Filtering rows",
+          "Handling missing columns"
+        ]
+      },
+      {
+        "prompt": "In table functions, what are the various options for specifying the sort order in the \"Comparison Criteria\"?",
+        "options": [
+          "Numeric values, key selectors, comparer functions, and custom logic",
+          "Text values only",
+          "Date and time values only",
+          "Logical values only"
+        ]
+      },
+      {
+        "prompt": "How is the count of rows to be returned determined in table functions that use \"Count or Condition Criteria\"?",
+        "options": [
+          "It is determined randomly",
+          "It is specified as a condition",
+          "It is specified as a numeric value",
+          "It depends on the number of columns in the table"
+        ]
+      },
+      {
+        "prompt": "What does the \"Handling of extra values\" parameter in table functions indicate?",
+        "options": [
+          "How to handle missing values",
+          "How to handle values that exceed a certain limit",
+          "How to handle extra values in a row",
+          "How to handle duplicate values"
+        ]
+      },
+      {
+        "prompt": "When and where is the \"Missing Column Handling\" parameter typically used in table functions?",
+        "options": [
+          "In row operations",
+          "In sorting operations",
+          "In column or transformation operations",
+          "In list functions only"
+        ]
+      },
+      {
+        "prompt": "What are the two options mapped by the \"Sort Order\" parameter in table functions?",
+        "options": [
+          "Ascending and descending",
+          "Random and sequential",
+          "Increasing and decreasing",
+          "Odd and even"
+        ]
+      },
+      {
+        "prompt": "In the context of table functions, what are \"Equation Criteria,\" and how can they be specified?",
+        "options": [
+          "Criteria for mathematical equations",
+          "Criteria for sorting tables",
+          "Criteria for filtering rows",
+          "Criteria for equality comparisons, specified using key selectors or comparer functions"
+        ]
+      },
+      {
+        "prompt": "Which of the following data types is NOT considered a comparable data type in ordering functions for lists?",
+        "options": [
+          "Number",
+          "Text",
+          "Logical",
+          "Currency"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Occurrence Specification\" parameter in list functions, and what are its possible values?",
+        "options": [
+          "It specifies column names in lists (values, keys)",
+          "It determines the occurrence of specific values in lists",
+          "It sets the order of sorting in lists",
+          "It specifies how many occurrences to consider (First, Last, All)"
+        ]
+      },
+      {
+        "prompt": "How are replacement operations defined in list functions, and what should each item in the replacement list contain?",
+        "options": [
+          "Defined by specifying the old and new values; each item in the list contains two values",
+          "Defined by specifying the old and new columns; each item in the list contains column names",
+          "Defined by specifying numeric values; each item in the list contains a single number",
+          "Defined by specifying sorting criteria; each item in the list contains sorting rules"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Comparison Criteria\" in table functions?",
+        "options": [
+          "To specify column names",
+          "To control the order of rows",
+          "To determine the number of rows",
+          "To define how values are compared and sorted"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a possible value for the \"Handling of extra values\" parameter in table functions?",
+        "options": [
+          "ExtraValues.List",
+          "ExtraValues.Error",
+          "ExtraValues.Skip",
+          "ExtraValues.Ignore"
+        ]
+      },
+      {
+        "prompt": "In list functions, what is the primary purpose of the \"Sort Order\" parameter?",
+        "options": [
+          "To control the order of rows",
+          "To specify column names",
+          "To indicate how the results should be sorted",
+          "To filter rows based on conditions"
+        ]
+      },
+      {
+        "prompt": "What are the key factors that determine whether values are comparable in list functions?",
+        "options": [
+          "Values must belong to the same datatype and cannot include null",
+          "Values must be numeric and not include null",
+          "Values must be sorted in ascending order",
+          "Values must include null to be comparable"
+        ]
+      },
+      {
+        "prompt": "In replacement operations within list functions, what does each item in the replacement list contain?",
+        "options": [
+          "A single value to be replaced",
+          "A key selector for sorting",
+          "Two items: the old value to be replaced and the new value to replace it",
+          "A condition to determine replacements"
+        ]
+      }
+    ],
+    "5.9": [
+      {
+        "prompt": "What is the primary purpose of shaping data in Power Query Editor?",
+        "options": [
+          "To modify the original data source",
+          "To adjust the data for presentation",
+          "To delete the original data",
+          "To create a new data source"
+        ]
+      },
+      {
+        "prompt": "Where are the steps for shaping data recorded in Power Query Editor?",
+        "options": [
+          "In the original data source",
+          "In the Applied Steps list",
+          "In the Transform ribbon",
+          "In the Navigator window"
+        ]
+      },
+      {
+        "prompt": "How can you change the data type of a column in Power Query Editor?",
+        "options": [
+          "Right-click the column header and select \"Delete\"",
+          "Select the column and press Ctrl+C",
+          "Right-click the column header and select \"Change Type\"",
+          "Click the column header and press Enter"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Transform\" tab in Power Query Editor?",
+        "options": [
+          "To delete columns",
+          "To rename tables",
+          "To change data types",
+          "To filter rows"
+        ]
+      },
+      {
+        "prompt": "How can you remove a step from the shaping process in Power Query Editor?",
+        "options": [
+          "Right-click the step and select \"Delete\"",
+          "Press Ctrl+Z",
+          "Use the Ctrl key to select the step and press Delete",
+          "Select the step and press Enter"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"New Source > Web\" option in Power Query Editor?",
+        "options": [
+          "To delete web data",
+          "To add web data as a data source",
+          "To rename a web data source",
+          "To change the data type of web data"
+        ]
+      },
+      {
+        "prompt": "How do you remove the top three rows from a table in Power Query Editor?",
+        "options": [
+          "Right-click the rows and select \"Delete\"",
+          "Use the Ctrl key to select the rows and press Delete",
+          "Select the rows and press Enter",
+          "Use the \"Remove rows > Remove Top Rows\" option"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of filtering out Washington, DC in Power Query Editor?",
+        "options": [
+          "To add it to the list",
+          "To exclude it from the list",
+          "To change its data type",
+          "To rename it"
+        ]
+      },
+      {
+        "prompt": "How do you rename a column in Power Query Editor?",
+        "options": [
+          "Right-click the column header and select \"Rename\"",
+          "Select the column and press Ctrl+R",
+          "Use the \"Rename Columns\" option in the Transform tab",
+          "Use the \"Use first row as headers\" option"
+        ]
+      },
+      {
+        "prompt": "What are the two primary ways of combining queries in Power Query Editor?",
+        "options": [
+          "Renaming and appending",
+          "Merging and deleting",
+          "Shaping and transforming",
+          "Merging and appending"
+        ]
+      },
+      {
+        "prompt": "When should you use the \"Merge Queries\" option in Power Query Editor?",
+        "options": [
+          "To add rows to an existing query",
+          "To rename columns in a query",
+          "To combine data from different sources",
+          "To delete queries"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Expand\" step when merging queries?",
+        "options": [
+          "To delete rows",
+          "To combine columns",
+          "To include selected columns from the merged query",
+          "To change data types"
+        ]
+      },
+      {
+        "prompt": "How can you undo an unwanted expansion of a merged table in Power Query Editor?",
+        "options": [
+          "Press Ctrl+Z",
+          "Delete the merged table",
+          "Remove the \"Expand\" step from the Applied Steps list",
+          "Close and reopen Power Query Editor"
+        ]
+      },
+      {
+        "prompt": "What is the final step to apply changes in Power Query Editor and load them into Power BI Desktop?",
+        "options": [
+          "Close and Apply",
+          "Delete and Discard",
+          "Save and Exit",
+          "Reset and Reopen"
+        ]
+      },
+      {
+        "prompt": "In Power BI Desktop, which of the following is NOT one of the three main views?",
+        "options": [
+          "Report",
+          "Data",
+          "Model",
+          "Query"
+        ]
+      }
+    ],
+    "5.10": [
+      {
+        "prompt": "What is one of the key features of publishing a Power BI report to the Power BI Service?",
+        "options": [
+          "Creating static snapshots",
+          "Collaboration and sharing with other users",
+          "Exporting data to PowerPoint",
+          "Embedding in custom applications"
+        ]
+      },
+      {
+        "prompt": "Which output option in Power BI is best suited for creating static snapshots of your report for sharing, printing, or archiving?",
+        "options": [
+          "Export to PDF",
+          "Export to Excel",
+          "Publish to Web",
+          "Power BI Embedded"
+        ]
+      },
+      {
+        "prompt": "Which Power BI output option generates a PowerPoint presentation based on your report visuals for presentations?",
+        "options": [
+          "Publish to Power BI Service",
+          "Export to PowerPoint",
+          "Export Data",
+          "Email Subscription"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of exporting data from a visual in a Power BI report?",
+        "options": [
+          "Creating PowerPoint presentations",
+          "Sharing with the public",
+          "Further analysis in Excel or CSV",
+          "Setting up email subscriptions"
+        ]
+      },
+      {
+        "prompt": "Which Power BI output option should you use when you want to share your report publicly or embed it in a website or blog?",
+        "options": [
+          "Export to Excel",
+          "Publish to Web",
+          "Print Reports",
+          "File Distribution"
+        ]
+      },
+      {
+        "prompt": "What can users do with the \"Publish to web\" option in Power BI?",
+        "options": [
+          "Collaborate with others",
+          "Share the .PBIX file",
+          "Embed the report in custom applications",
+          "Access the report publicly on the internet"
+        ]
+      },
+      {
+        "prompt": "Which Power BI output option is beneficial for users who prefer working with data in Excel or need to perform additional analysis?",
+        "options": [
+          "Export to PowerPoint",
+          "Export Data",
+          "Email Subscription",
+          "Power BI Embedded"
+        ]
+      },
+      {
+        "prompt": "What can you do with the email subscription feature in Power BI?",
+        "options": [
+          "Export the report to PDF",
+          "Set up automatic data refresh schedules",
+          "Share the .PBIX file",
+          "Receive regular email updates with a link to the report"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of the \"Print Reports\" option in Power BI?",
+        "options": [
+          "Exporting the report to Excel",
+          "Creating physical copies for meetings or documentation",
+          "Sharing with the public",
+          "Embedding in custom applications"
+        ]
+      },
+      {
+        "prompt": "What is Power BI Embedded mainly used for?",
+        "options": [
+          "Exporting reports to PDF",
+          "Creating static snapshots",
+          "Embedding Power BI reports into custom applications",
+          "Collaborating with other users"
+        ]
+      },
+      {
+        "prompt": "When might you share the .PBIX file of your Power BI report with others?",
+        "options": [
+          "For setting up email subscriptions",
+          "To publish to the Power BI Service",
+          "To embed in a website",
+          "For collaborative work using Power BI Desktop"
+        ]
+      },
+      {
+        "prompt": "Which output option allows you to create interactive access to your Power BI report via a web browser?",
+        "options": [
+          "Export to PDF",
+          "Publish to Web",
+          "Export Data",
+          "File Distribution"
+        ]
+      },
+      {
+        "prompt": "What does Power BI's \"Export to Excel\" option allow you to do?",
+        "options": [
+          "Share your report on the internet",
+          "Export underlying data from visuals to Excel",
+          "Create PowerPoint presentations",
+          "Set up email subscriptions"
+        ]
+      },
+      {
+        "prompt": "Which Power BI output option requires development and Azure resources for integration into custom applications?",
+        "options": [
+          "Publish to Power BI Service",
+          "Export to Excel",
+          "Power BI Embedded",
+          "Print Reports"
+        ]
+      },
+      {
+        "prompt": "What is the primary advantage of exporting a Power BI report to the Power BI Service?",
+        "options": [
+          "Creating static snapshots",
+          "Collaborative access and sharing",
+          "Embedding in custom applications",
+          "Exporting data to Excel"
+        ]
+      }
+    ]
+  },
+  "python": {
+    "Chapter 1": [
+      {
+        "prompt": "Which of the following is the correct way to concatenate two lists, list1 and list2, in Python?",
+        "options": [
+          "list1.append(list2)",
+          "list1.extend(list2)",
+          "list1 + list2",
+          "list1.merge(list2)"
+        ]
+      },
+      {
+        "prompt": "Which keyword is used to start a for loop in Python?",
+        "options": [
+          "start",
+          "begin",
+          "for",
+          "loop"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a valid way to assign the value 25 to a variable named x in Python?",
+        "options": [
+          "x = 25",
+          "x == 25",
+          "25 = x",
+          "x: = 25"
+        ]
+      },
+      {
+        "prompt": "Which mode is used to open a file for reading in Python?",
+        "options": [
+          "r",
+          "w",
+          "a",
+          "x"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a for loop in Python?",
+        "options": [
+          "To print the numbers from 1 to N.",
+          "To execute a block of code repeatedly until a condition is met.",
+          "To define a function in Python.",
+          "To iterate over a sequence and perform a specific action for each item."
+        ]
+      }
+    ],
+    "Chapter 2": [
+      {
+        "prompt": "What does NumPy stand for?",
+        "options": [
+          "Numerical Python",
+          "Numeric Processing",
+          "Number Processing",
+          "Numeric Manipulation"
+        ]
+      },
+      {
+        "prompt": "Which data structure is fundamental to NumPy for handling numerical data efficiently?",
+        "options": [
+          "Lists",
+          "Tuples",
+          "Arrays",
+          "Dictionaries"
+        ]
+      },
+      {
+        "prompt": "Which statistical method is commonly used to detect outliers in a numeric dataset?",
+        "options": [
+          "Standardization",
+          "Interquartile Range (IQR)",
+          "Mode calculation",
+          "Z-Score calculation"
+        ]
+      },
+      {
+        "prompt": "Which data balancing technique aims to increase the size of the minority class by generating synthetic data points?",
+        "options": [
+          "Oversampling",
+          "Under sampling",
+          "Feature engineering",
+          "Principal Component Analysis (PCA)"
+        ]
+      },
+      {
+        "prompt": "What is the main purpose of exploratory data analysis (EDA)?",
+        "options": [
+          "To make predictions about future data.",
+          "To uncover insights and patterns in data.",
+          "To preprocess data for machine learning models.",
+          "To create visualizations for presentations."
+        ]
+      }
+    ],
+    "Chapter 4": [
+      {
+        "prompt": "Which type of plot is best suited for visualizing the relationship between two continuous variables?",
+        "options": [
+          "Line plot",
+          "Scatter plot",
+          "Histogram",
+          "Bar chart"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of a scatter plot?",
+        "options": [
+          "Displaying the frequency distribution of data",
+          "Showing the relationship between two or more variables",
+          "Comparing categories or groups",
+          "Visualizing the central tendency of data"
+        ]
+      },
+      {
+        "prompt": "In a bar chart, what type of variable is typically displayed on the x-axis?",
+        "options": [
+          "Continuous variable",
+          "Ordinal variable",
+          "Categorical variable",
+          "Time variable"
+        ]
+      },
+      {
+        "prompt": "What type of time series plot is used to identify potential outliers or anomalies in the data?",
+        "options": [
+          "Line plot",
+          "Scatter plot",
+          "Box plot",
+          "Autocorrelation plot"
+        ]
+      },
+      {
+        "prompt": "What does the length of the whiskers in a box plot represent?",
+        "options": [
+          "The interquartile range (IQR) of the data",
+          "The range of the data",
+          "The mean of the data",
+          "The mode of the data"
+        ]
+      }
+    ]
+  },
+  "knime": {
+    "Chapter 1": [
+      {
+        "prompt": "What is KNIME Analytics Platform primarily designed for?",
+        "options": [
+          "Video editing",
+          "Data analytics and machine learning",
+          "Music production",
+          "Web development"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a step typically involved in KNIME installation and setup?",
+        "options": [
+          "Choosing a data visualization tool",
+          "Installing a web browser",
+          "Selecting an installation directory",
+          "Setting up an email account"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what does the \"Workbench\" refer to?",
+        "options": [
+          "A physical bench where you work",
+          "The main interface for creating and editing workflows",
+          "A tool for web development",
+          "A software development environment"
+        ]
+      },
+      {
+        "prompt": "What are nodes in KNIME?",
+        "options": [
+          "Nodes are celestial bodies in space.",
+          "Nodes are individual processing units that perform specific tasks in a workflow.",
+          "Nodes are elements of a musical composition.",
+          "Nodes are web browser tabs."
+        ]
+      },
+      {
+        "prompt": "What file format is commonly used for saving KNIME workflows?",
+        "options": [
+          ".doc",
+          ".pdf",
+          ".knar",
+          ".jpg"
+        ]
+      },
+      {
+        "prompt": "What is a typical use case for KNIME workflows?",
+        "options": [
+          "Sending emails",
+          "Creating 3D animations",
+          "Data preprocessing and analysis",
+          "Writing code in multiple programming languages"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what is a component that stores information about data sources, files, and settings?",
+        "options": [
+          "Node",
+          "Workflow",
+          "Data Repository",
+          "Canvas"
+        ]
+      },
+      {
+        "prompt": "What does the term \"Terminology\" refer to in the context of KNIME?",
+        "options": [
+          "A glossary of terms used within the platform",
+          "The termination of a workflow",
+          "The software's shutdown process",
+          "A programming language used in KNIME"
+        ]
+      },
+      {
+        "prompt": "Which menu in KNIME allows you to access various data preprocessing and analysis tools?",
+        "options": [
+          "File",
+          "Edit",
+          "Data",
+          "Help"
+        ]
+      },
+      {
+        "prompt": "What is the primary function of the \"Workflow Editor\" in KNIME?",
+        "options": [
+          "Editing images",
+          "Writing poetry",
+          "Creating and modifying workflows",
+          "Editing videos"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of the \"Node Repository\" in KNIME?",
+        "options": [
+          "To store physical objects",
+          "To organize and access nodes for building workflows",
+          "To create new workflows",
+          "To browse the internet"
+        ]
+      },
+      {
+        "prompt": "What does the \"Canvas\" represent in KNIME?",
+        "options": [
+          "A type of painting material",
+          "The main area where you design workflows",
+          "A type of fabric",
+          "A web browser interface"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a typical component of KNIME?",
+        "options": [
+          "Node",
+          "Workflow",
+          "Spreadsheet",
+          "Database"
+        ]
+      },
+      {
+        "prompt": "What is the recommended first step when setting up KNIME Analytics Platform?",
+        "options": [
+          "Open a new blank project",
+          "Install additional plugins",
+          "Choose the installation directory",
+          "Create a new email account"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a common use of KNIME Analytics Platform?",
+        "options": [
+          "Predictive analytics",
+          "Data visualization",
+          "Video editing",
+          "Data cleansing"
+        ]
+      }
+    ],
+    "Chapter 2": [
+      {
+        "prompt": "What is the first step in building a basic KNIME workflow?",
+        "options": [
+          "Adding nodes",
+          "Configuring nodes",
+          "Connecting nodes",
+          "Running the workflow"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what is the purpose of connecting nodes in a workflow?",
+        "options": [
+          "To rearrange nodes",
+          "To create visual designs",
+          "To establish data flow",
+          "To change node colors"
+        ]
+      },
+      {
+        "prompt": "What is the benefit of organizing nodes logically in a KNIME workflow?",
+        "options": [
+          "It improves the aesthetic appeal.",
+          "It enhances node performance.",
+          "It creates clear data flow.",
+          "It adds animation to the workflow."
+        ]
+      },
+      {
+        "prompt": "Where do you typically design and edit KNIME workflows?",
+        "options": [
+          "Spreadsheet",
+          "Workflow Editor",
+          "Web browser",
+          "Email client"
+        ]
+      },
+      {
+        "prompt": "What can you do to customize the appearance of a KNIME workflow in the editor?",
+        "options": [
+          "Change the font size",
+          "Apply filters to the data",
+          "Adjust the canvas size",
+          "Send the workflow as an email attachment"
+        ]
+      },
+      {
+        "prompt": "Which part  of the Workflow  Editor interface allows you to search  for nodes and components?",
+        "options": [
+          "The Canvas",
+          "The Toolbar",
+          "The Node Repository",
+          "The Node Settings panel"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what does data flow refer to?",
+        "options": [
+          "The movement of data between nodes in a workflow",
+          "The speed of data processing",
+          "The color of data visualizations",
+          "The file format used to store data"
+        ]
+      },
+      {
+        "prompt": "What happens when you connect the output of one node to the input of another node in KNIME?",
+        "options": [
+          "A mathematical equation is formed.",
+          "Data is transferred from one node to another.",
+          "The workflow becomes invalid.",
+          "The nodes change color."
+        ]
+      },
+      {
+        "prompt": "Which of the following is a common data manipulation task in KNIME?",
+        "options": [
+          "Browsing the internet",
+          "Playing audio files",
+          "Filtering and transforming data",
+          "Editing images"
+        ]
+      },
+      {
+        "prompt": "How can you configure the input data for a KNIME workflow?",
+        "options": [
+          "By changing the canvas color",
+          "By configuring node parameters",
+          "By sending an email",
+          "By adding more nodes"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of executing a KNIME workflow?",
+        "options": [
+          "To change the workflow's layout",
+          "To create a new workflow",
+          "To generate results based on the workflow's logic",
+          "To edit node settings"
+        ]
+      },
+      {
+        "prompt": "How can you save and export a KNIME workflow for sharing with others?",
+        "options": [
+          "By taking a screenshot",
+          "By printing it on paper",
+          "By using the \"File\" menu options",
+          "By copying and pasting nodes"
+        ]
+      }
+    ],
+    "Chapter 3": [
+      {
+        "prompt": "How can you import data into KNIME?",
+        "options": [
+          "By using a web browser",
+          "By sending an email",
+          "By configuring node parameters",
+          "By changing the canvas size"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of configuring data import settings in KNIME?",
+        "options": [
+          "To change the color of nodes",
+          "To handle missing data",
+          "To create visual designs",
+          "To rearrange nodes"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a common source for importing data into KNIME?",
+        "options": [
+          "A video game console",
+          "A music player",
+          "An external spreadsheet files",
+          "A digital camera"
+        ]
+      },
+      {
+        "prompt": "What is the objective of data cleaning in KNIME?",
+        "options": [
+          "To introduce errors into the data",
+          "To remove duplicate data points",
+          "To generate more data",
+          "To change the canvas color"
+        ]
+      },
+      {
+        "prompt": "How can you address missing data in KNIME?",
+        "options": [
+          "By ignoring it and proceeding with the analysis",
+          "By replacing missing values with appropriate data",
+          "By deleting the entire dataset",
+          "By changing the font size"
+        ]
+      },
+      {
+        "prompt": "What is a common task in data preparation in KNIME?",
+        "options": [
+          "Playing audio files",
+          "Handling outliers",
+          "Creating 3D animations",
+          "Sending emails"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what does data integration involve?",
+        "options": [
+          "Splitting data into smaller parts",
+          "Combining data from multiple sources",
+          "Deleting data",
+          "Changing node colors"
+        ]
+      },
+      {
+        "prompt": "What is data transformation in KNIME?",
+        "options": [
+          "The process of converting data into images",
+          "The process of modifying data for analysis",
+          "The process of sending data to external devices",
+          "The process of creating websites"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a common data transformation task in KNIME?",
+        "options": [
+          "Playing video games",
+          "Painting pictures",
+          "Aggregating data",
+          "Browsing the internet"
+        ]
+      },
+      {
+        "prompt": "What is the purpose of exporting data from KNIME?",
+        "options": [
+          "To change the canvas layout",
+          "To create new data",
+          "To save data for use in other tools or reports",
+          "To edit node settings"
+        ]
+      },
+      {
+        "prompt": "How can you share data with others effectively from KNIME?",
+        "options": [
+          "By taking a screenshot of the data",
+          "By printing it on paper",
+          "By exporting it in various formats",
+          "By playing a video"
+        ]
+      },
+      {
+        "prompt": "Which menu option in KNIME allows you to export data?",
+        "options": [
+          "File",
+          "Edit",
+          "Data",
+          "Help"
+        ]
+      }
+    ],
+    "Chapter 4": [
+      {
+        "prompt": "What does the term \"Big Data\" generally refer to?",
+        "options": [
+          "Small and manageable datasets",
+          "Extremely large and complex datasets",
+          "Structured data only",
+          "Data from a single source"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what does \"connecting to Big Data sources\" primarily involve?",
+        "options": [
+          "Creating animations",
+          "Importing data from spreadsheets",
+          "Establishing connections to large-scale data systems",
+          "Printing documents"
+        ]
+      },
+      {
+        "prompt": "Why is it important to connect to Big Data sources in KNIME?",
+        "options": [
+          "To generate random data",
+          "To create 3D models",
+          "To access and analyse massive datasets",
+          "To change node colors"
+        ]
+      },
+      {
+        "prompt": "What does \"handling Big Data in KNIME\" refer to?",
+        "options": [
+          "Cleaning data",
+          "Working with small datasets",
+          "Efficiently processing and analysing large-scale data",
+          "Playing music files"
+        ]
+      },
+      {
+        "prompt": "What is one benefit of efficiently handling Big Data in KNIME?",
+        "options": [
+          "Slower data processing",
+          "Increased hardware requirements",
+          "Improved performance and resource utilization",
+          "Reduced access to data"
+        ]
+      },
+      {
+        "prompt": "What is the primary goal of distributed data processing?",
+        "options": [
+          "To make data analysis easier",
+          "To handle data from a single source",
+          "To process data on a single machine",
+          "To improve scalability and parallelism"
+        ]
+      },
+      {
+        "prompt": "In the context of distributed data processing, what does \"parallelization\" mean?",
+        "options": [
+          "Running tasks sequentially",
+          "Running tasks concurrently on multiple machines or processors",
+          "Ignoring data",
+          "Transforming data into images"
+        ]
+      },
+      {
+        "prompt": "How can KNIME facilitate Big Data analytics?",
+        "options": [
+          "By limiting data access",
+          "By restricting data transformations",
+          "By providing tools for data exploration, modeling, and analysis",
+          "By sending emails"
+        ]
+      },
+      {
+        "prompt": "What is a common step in Big Data analytics with KNIME?",
+        "options": [
+          "Creating visual designs",
+          "Modeling data",
+          "Adding unnecessary complexity",
+          "Deleting data"
+        ]
+      },
+      {
+        "prompt": "What is the primary focus of Big Data analytics using KNIME?",
+        "options": [
+          "Generating random data",
+          "Extracting insights and patterns from large and complex datasets",
+          "Changing node colors",
+          "Playing video games"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a benefit of connecting to Big Data sources in KNIME?",
+        "options": [
+          "Access to massive datasets",
+          "Improved data quality",
+          "Enhanced data analysis capabilities",
+          "Faster computer processing speed"
+        ]
+      },
+      {
+        "prompt": "In KNIME, how does efficient handling of Big Data impact workflow performance?",
+        "options": [
+          "It slows down data processing.",
+          "It increases the complexity of the workflow.",
+          "It improves performance by optimizing resource usage.",
+          "It has no effect on workflow performance."
+        ]
+      },
+      {
+        "prompt": "What is a key advantage of distributed data processing in KNIME?",
+        "options": [
+          "It simplifies data analysis.",
+          "It reduces the need for powerful hardware.",
+          "It enhances scalability for processing large datasets.",
+          "It makes data inaccessible."
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a typical step in Big Data analytics with KNIME?",
+        "options": [
+          "Data exploration",
+          "Parallelization of tasks",
+          "Data modeling",
+          "Sending emails"
+        ]
+      },
+      {
+        "prompt": "What does \"resource utilization\" refer to in the context of Big Data handling in KNIME?",
+        "options": [
+          "The process of collecting data",
+          "The efficient use of computing resources like CPU and memory",
+          "The creation of 3D models",
+          "The management of data sources"
+        ]
+      }
+    ],
+    "Chapter 5": [
+      {
+        "prompt": "What is the primary purpose of data transformation and manipulation in KNIME?",
+        "options": [
+          "To create visual designs",
+          "To prepare raw data for analysis",
+          "To generate random data",
+          "To print documents"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what do statistical analysis techniques help users accomplish?",
+        "options": [
+          "Play video games",
+          "Explore data patterns and trends",
+          "Design 3D animations",
+          "Edit images"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a common statistical analysis task in KNIME?",
+        "options": [
+          "Descriptive statistics",
+          "Inferential statistics",
+          "Creating websites",
+          "Hypothesis testing"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of machine learning workflows in KNIME?",
+        "options": [
+          "To send emails",
+          "To create data visualizations",
+          "To predict future outcomes based on historical data",
+          "To browse the internet"
+        ]
+      },
+      {
+        "prompt": "In the context of machine learning, what does \"classification\" refer to?",
+        "options": [
+          "Arranging data in alphabetical order",
+          "Grouping data into categories or classes",
+          "Deleting data",
+          "Changing node colors"
+        ]
+      },
+      {
+        "prompt": "What is the primary goal of predictive analytics in KNIME?",
+        "options": [
+          "To create 3D models",
+          "To perform data transformations",
+          "To extract valuable insights and patterns from data",
+          "To generate random data points"
+        ]
+      },
+      {
+        "prompt": "What is data mining in KNIME?",
+        "options": [
+          "The process of browsing websites",
+          "The process of transforming data into images",
+          "The process of extracting hidden knowledge and patterns from data",
+          "The process of sending emails"
+        ]
+      },
+      {
+        "prompt": "Which  type  of  statistical  analysis  helps  in  summarizing and  describing  data characteristics?",
+        "options": [
+          "Descriptive statistics",
+          "Inferential statistics",
+          "Data visualization",
+          "Data manipulation"
+        ]
+      },
+      {
+        "prompt": "Which part of KNIME is typically used for building machine learning workflows?",
+        "options": [
+          "Spreadsheet editor",
+          "Workflow editor",
+          "Image editor",
+          "Web browser"
+        ]
+      },
+      {
+        "prompt": "In machine learning, what does \"regression\" refer to?",
+        "options": [
+          "Predicting categories or classes",
+          "Predicting numerical values or quantities",
+          "Predicting data transformations",
+          "Predicting data visualization patterns"
+        ]
+      },
+      {
+        "prompt": "What is a common technique in predictive analytics to handle imbalanced datasets?",
+        "options": [
+          "Deleting data",
+          "Oversampling the minority class",
+          "Changing font size",
+          "Creating animations"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a common step in machine learning workflows?",
+        "options": [
+          "Data preprocessing",
+          "Model training and evaluation",
+          "Statistical analysis",
+          "Predictive modeling"
+        ]
+      },
+      {
+        "prompt": "What is clustering in the context of data mining?",
+        "options": [
+          "Deleting data",
+          "Grouping data points into similar clusters or groups",
+          "Sending emails",
+          "Creating 3D animations"
+        ]
+      },
+      {
+        "prompt": "What is an essential outcome of predictive analytics in KNIME?",
+        "options": [
+          "Generating random data",
+          "Extracting valuable patterns and insights from data",
+          "Editing images",
+          "Creating websites"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a common machine learning algorithm used in KNIME?",
+        "options": [
+          "Decision trees",
+          "K-means clustering",
+          "Web scraping",
+          "Support vector machines"
+        ]
+      }
+    ],
+    "Chapter 6": [
+      {
+        "prompt": "What is the primary purpose of data visualization in KNIME?",
+        "options": [
+          "To generate random data",
+          "To create 3D animations",
+          "To convey insights through visual representations",
+          "To send emails"
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a common type of data visualization in KNIME?",
+        "options": [
+          "Bar chart",
+          "Scatter plot",
+          "Musical composition",
+          "Line chart"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what do interactive dashboards allow users to do?",
+        "options": [
+          "Watch videos",
+          "Explore data dynamically and interact with visual elements",
+          "Create 3D models",
+          "Change node colors"
+        ]
+      },
+      {
+        "prompt": "What is the primary goal of model deployment and integration in KNIME?",
+        "options": [
+          "To create data visualizations",
+          "To send emails to stakeholders",
+          "To translate predictive models into real-world applications",
+          "To perform data transformations"
+        ]
+      },
+      {
+        "prompt": "How does KNIME facilitate the deployment of machine learning models?",
+        "options": [
+          "By creating animated videos",
+          "By generating random data",
+          "By providing integration options for deploying models in production environments",
+          "By changing font size"
+        ]
+      },
+      {
+        "prompt": "What does automation in KNIME refer to?",
+        "options": [
+          "The process of creating interactive dashboards",
+          "The process of generating random data",
+          "The automatic execution of workflows and tasks",
+          "The creation of 3D animations"
+        ]
+      },
+      {
+        "prompt": "Which of the following is a benefit of using interactive dashboards in data analysis?",
+        "options": [
+          "Slower data exploration",
+          "Deeper insights through user interaction",
+          "Increased complexity",
+          "Deleting data"
+        ]
+      },
+      {
+        "prompt": "In KNIME, what is the purpose of reporting features?",
+        "options": [
+          "To change node colors",
+          "To create interactive dashboards",
+          "To streamline data analysis workflows and generate reports",
+          "To send emails to colleagues"
+        ]
+      },
+      {
+        "prompt": "Which visualization type is often used to display trends over time in KNIME?",
+        "options": [
+          "Pie chart",
+          "Bar chart",
+          "Line chart",
+          "Scatter plot"
+        ]
+      },
+      {
+        "prompt": "What is the primary advantage of interactive dashboards in KNIME?",
+        "options": [
+          "They make data exploration static and non-interactive.",
+          "They allow users to explore data dynamically and gain deeper insights.",
+          "They generate random data.",
+          "They create 3D animations."
+        ]
+      },
+      {
+        "prompt": "How does model deployment support decision-making in real-world applications?",
+        "options": [
+          "It hinders the deployment of models.",
+          "It allows models to remain in a testing phase.",
+          "It translates predictive insights into actionable outcomes.",
+          "It generates random data for decision-making."
+        ]
+      },
+      {
+        "prompt": "Which of the following is NOT a common visualization element in KNIME?",
+        "options": [
+          "Data tables",
+          "Interactive sliders",
+          "Augmented reality simulations",
+          "Bar charts"
+        ]
+      },
+      {
+        "prompt": "What role does automation play in reporting in KNIME?",
+        "options": [
+          "It creates animated videos.",
+          "It sends emails to stakeholders.",
+          "It streamlines data analysis workflows by automating repetitive tasks.",
+          "It generates random data for reports."
+        ]
+      },
+      {
+        "prompt": "In KNIME, how can you ensure that reports are generated consistently and on schedule?",
+        "options": [
+          "By manually generating reports when needed",
+          "By changing node colors",
+          "By automating report generation tasks",
+          "By sending emails to the reporting team"
+        ]
+      },
+      {
+        "prompt": "What is the primary purpose of integrating machine learning models into real-world applications in KNIME?",
+        "options": [
+          "To create interactive dashboards",
+          "To visualize data patterns",
+          "To translate predictive insights into practical decision support",
+          "To generate random data for applications"
+        ]
+      }
+    ]
+  },
+  "forensic-accounting": {
+    "Chapter 1": [
+      {
+        "prompt": "For ascertaining the ownership and value of vehicles owned",
+        "options": [
+          "RC Book is considered",
+          "Insurance is considered",
+          "Details from Vahan Portal is considered",
+          "All of the above"
+        ]
+      },
+      {
+        "prompt": "The credibility of a person is well ascertained from the (Choose the Most appropriate answer)",
+        "options": [
+          "Life Insurance-Sum assured",
+          "Village office-Income Certificate",
+          "Credit Card-Credit Limit",
+          "Demat Account Statement"
+        ]
+      },
+      {
+        "prompt": "Living Expenses of a person include 1.    Payment for Utilities 2.   Payment for Repair of House 3.    Investment in Shares 4.    Donations, Charity",
+        "options": [
+          "1 Only",
+          "All of the above",
+          "1,2 and 3 only",
+          "1 and 4 only"
+        ]
+      },
+      {
+        "prompt": "In Expenditure theory, the excess of Cash uses over Cash sources reflects",
+        "options": [
+          "Estimated Funds from Unknown Sources",
+          "Cash inflows from operations",
+          "Net Income from Operations",
+          "Funds from Operations"
+        ]
+      },
+      {
+        "prompt": "Background of the person  is deeply analysed in which of the following methods of investigation (Choose the most appropriate one)",
+        "options": [
+          "Investigation using Intelligence",
+          "Investigation using Financial Data",
+          "Ratio Analysis",
+          "Investigation using CAAT tools"
+        ]
+      }
+    ],
+    "Chapter 2": [
+      {
+        "prompt": "As per Section______ of the Insurance Act, 1938 IRDAI can direct investigation into the affairs of an insurer",
+        "options": [
+          "31",
+          "32",
+          "33",
+          "34"
+        ]
+      },
+      {
+        "prompt": "Section 69C of the Income Tax Act,1961 Covers",
+        "options": [
+          "Unexplained Expenditure",
+          "Unexplained Money",
+          "Unexplained Investments",
+          "Cash Credits"
+        ]
+      },
+      {
+        "prompt": "FAIS 140 Deals with",
+        "options": [
+          "Applying Hypothesis",
+          "Engaging with Agencies",
+          "Conducting Interviews",
+          "Review and Supervision"
+        ]
+      },
+      {
+        "prompt": "Extent of Supervision as per FAIS 350 Depends on (Choose the most appropriate answer) 1.    Nature of Company and its size 2.    Nature of assigned work 3.   Knowledge, skill of each team member 4.    Nature, size of data",
+        "options": [
+          "1,2,3 and 4",
+          "1,2 and 3",
+          "1 and 2 Only",
+          "2 and 3 Only"
+        ]
+      },
+      {
+        "prompt": "As laid down in FAIS 360 when the Testification happens before a competent authority (Choose the most appropriate answer)",
+        "options": [
+          "Primary Duty is towards the Stakeholder who has appointed the Forensic Accountant",
+          "Primary Duty is towards the Entity for whom the assignment is carried out",
+          "Primary Duty is towards the Competent authority to whom the Testification happens",
+          "Primary Duty is towards the Top Management of the entity for whom assignment is carried out"
+        ]
+      }
+    ],
+    "Chapter 3": [
+      {
+        "prompt": "The Fraud Scheme where the money collected from the new investors are used for paying the old investors is (Choose the Most Appropriate Answer)",
+        "options": [
+          "Pyramid Scheme",
+          "Ponzi Scheme",
+          "Money Laundering",
+          "Deposit Scheme"
+        ]
+      },
+      {
+        "prompt": "A Fraud Scheme wherein Investors at each stage, charge a fee called initiation fee, which is paid by next layer of investors-a portion of the same is paid to the ones at the top layer and a portion is given to them is known as",
+        "options": [
+          "Pyramid Scheme",
+          "Ponzi Scheme",
+          "Money Laundering",
+          "Deposit Scheme"
+        ]
+      },
+      {
+        "prompt": "Commonly used Forensic Accounting Softwares include all except",
+        "options": [
+          "Caseware Idea",
+          "Zauba Corp",
+          "Ocrolus",
+          "Fraud Finder"
+        ]
+      }
+    ],
+    "Chapter 4": [
+      {
+        "prompt": "To get the Company Master Information from the MCA portal (Choose the most appropriate answer)",
+        "options": [
+          "One need to be a registered user in the Portal",
+          "One need not be a registered user in the Portal",
+          "One need to have a valid DIN",
+          "One need to be a professional of ICAI, ICSI or ICMAI."
+        ]
+      },
+      {
+        "prompt": "To access details of a registered person under GST in GST Portal, (Choose the Most Appropriate Answer)",
+        "options": [
+          "GSTIN is mandatory",
+          "PAN is sufficient",
+          "GSTIN along with OTP to the registered person’s Mobile number is needed",
+          "GST Portal user ID and password of the registered person is needed."
+        ]
+      }
+    ],
+    "Chapter 5": [
+      {
+        "prompt": "The Additional factor included in Fraud Diamond apart from the ones which are there in Fraud Triangle is",
+        "options": [
+          "Opportunity",
+          "Incentive",
+          "Rationalisation",
+          "Capability"
+        ]
+      },
+      {
+        "prompt": "Seggregation of Duties would prevent which one of the dimensions within fraud diamond to happen",
+        "options": [
+          "Opportunity",
+          "Incentive",
+          "Rationalisation",
+          "Capability"
+        ]
+      },
+      {
+        "prompt": "Rationalisation in Fraud Triangle refers to",
+        "options": [
+          "The inner urge within a person that what that person is doing is right",
+          "The factors leading the person to commit a fraud",
+          "Weak internal controls within the organisation promoting a fraud",
+          "Poor tone at the top leading to a fraud"
+        ]
+      }
+    ]
+  }
+}

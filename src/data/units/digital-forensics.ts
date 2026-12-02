@@ -45,6 +45,6 @@ export const digitalForensics = unit('1', 'Digital Forensics and Cyber Security'
   ...practice(8, [['An investigator needs only payment approvals for the affected dates. What principle supports restricting exports to that scope?', 'Data minimisation', 'Unlimited preservation', 'Publish to web', 'Permanent access delegation', 'Minimisation limits collected information to what the investigation needs.', '166–172']]),
 ], 'digital-forensics', {
   'Chapter 4/2': { explanation: 'The key chooses encryption. Chapter 4 lists evidence disciplines separately from phases or protective technologies.', trap: 'Read “branch” literally. Encryption is a technique and a challenge during acquisition.' },
-  'Chapter 5/14': { explanation: 'The printed key gives Examination. The narrative separates examination from analysis and documents both.', trap: 'The question asks using the book’s process terminology. Look up the phase wording on pp. 113–118 before relying on similar labels.' },
+  'Chapter 5/14': { explanation: 'The printed key gives Examination. The narrative separates examination from analysis and documents both.', trap: 'In this workflow, examination extracts and organises artefacts. Analysis interprets those artefacts and explains what they mean for the case.' },
   'Chapter 8/9': { explanation: 'Use the key on p. 203 and compare it with the privacy and governance discussion on pp. 166–172.', trap: 'Data collection must be scoped and justified even when digital evidence could improve the audit.' },
 })

@@ -1,0 +1,172 @@
+{
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Diagnosing Ledger Mismatches for ERP Readiness",
+      "page": 208,
+      "scenario": "Kaveri Traders tracks billing in a standalone Sales Register, re-enters totals manually into an Accounts Ledger, and records dispatches in Stock Issue Notes. Every unit sells for INR 1,000, and INV-102 includes a INR 500 freight charge. An invoice fails reconciliation if Sales, Accounts, or Stock value (units times INR 1,000 plus applicable freight) disagree. Management plans a Year 1 ERP budget of INR 180,000 for computers and setup, while clerks worry about losing jobs and spending extra time entering integrated fields.",
+      "data": {
+        "headers": [
+          "Invoice Ref",
+          "Sales Register (INR)",
+          "Accounts Ledger (INR)",
+          "Stock Issue Note"
+        ],
+        "rows": [
+          [
+            "INV-101",
+            "12000",
+            "12000",
+            "12 units"
+          ],
+          [
+            "INV-102",
+            "8500",
+            "5800",
+            "8 units"
+          ],
+          [
+            "INV-103",
+            "15000",
+            "15000",
+            "15 units"
+          ],
+          [
+            "INV-104",
+            "9000",
+            "0",
+            "9 units"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Reconcile all four invoices and calculate the total understatement in the Accounts Ledger.",
+          "answer": "INR 11,700 total understatement; INV-102 is short by INR 2,700 (8,500 minus 5,800) and INV-104 is missing INR 9,000, while INV-101 and INV-103 match."
+        },
+        {
+          "instruction": "Name two core ERP advantages that prevent these cross-register errors automatically.",
+          "answer": "An integrated transaction system and one version of truth link sales, inventory, and accounting directly, stopping manual re-posting mismatches."
+        },
+        {
+          "instruction": "Classify Kaveri Traders' three rollout hurdles and recommend one action for employee resistance.",
+          "answer": "The hurdles are higher IT costs, change management resistance, and extra data entry; clear communication about ERP capabilities reduces staff job-loss fears."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Evaluating RPA Scope and Year 1 Payback",
+      "page": 213,
+      "scenario": "Mehta Logistics pays INR 400 per staff hour across four monthly accounts tasks. Policy permits RPA only for fixed-rule tasks, leaving judgment work for humans. RPA cuts annual operating cost on automated tasks by 40 percent before deducting INR 180,000 for initial software and hardware setup and INR 36,000 for recurring annual maintenance.",
+      "data": {
+        "headers": [
+          "Task",
+          "Monthly Hours",
+          "Rule Clarity",
+          "Input Source"
+        ],
+        "rows": [
+          [
+            "Vendor Invoice Entry",
+            "80",
+            "Fixed rules",
+            "PDF email attachments"
+          ],
+          [
+            "Bank Reconciliation",
+            "40",
+            "Fixed rules",
+            "Bank web portal CSV"
+          ],
+          [
+            "Payment Reminders",
+            "20",
+            "Fixed rules",
+            "ERP overdue report"
+          ],
+          [
+            "Contract Negotiation",
+            "30",
+            "Judgment",
+            "Unstructured meetings"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Select the eligible tasks, compute their current annual cost, and find the 40 percent gross annual saving.",
+          "answer": "Automate Vendor Invoice Entry, Bank Reconciliation, and Payment Reminders (140 hours monthly); annual cost is INR 672,000 (140 times 400 times 12), giving INR 268,800 gross saving."
+        },
+        {
+          "instruction": "Compute Year 1 net gain after setup and maintenance, and state whether Year 1 breaks even.",
+          "answer": "Year 1 net gain is INR 52,800 (268,800 minus 180,000 setup and 36,000 maintenance), so the project breaks even in Year 1."
+        },
+        {
+          "instruction": "Write a three-stage RPA workflow (Collect, Process, Publish) for Vendor Invoice Entry.",
+          "answer": "Collect PDF attachments from emails, process by extracting values and checking fixed totals for anomalies, and publish validated entries into the accounting ERP."
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Auditing Reconciliation Hub Rules Before Close",
+      "page": 218,
+      "scenario": "Deccan Components runs an ERP-agnostic Reconciliation Hub matching intercompany payables in ERP-A against receivables in ERP-B. Policy sets the matching expression abs(ERP-A minus ERP-B) less than or equal to INR 50 for auto-clearing; larger gaps must be flagged as exceptions. During initial rollout, an accountant reviews the bot audit log before financial close. Separately, a tax authority changes its quarterly return layout.",
+      "data": {
+        "headers": [
+          "Batch Ref",
+          "ERP-A Payable (INR)",
+          "ERP-B Receivable (INR)",
+          "Audit Log Status"
+        ],
+        "rows": [
+          [
+            "IC-401",
+            "50000",
+            "50000",
+            "Exact Match"
+          ],
+          [
+            "IC-402",
+            "24500",
+            "24470",
+            "Auto-Cleared"
+          ],
+          [
+            "IC-403",
+            "18000",
+            "17200",
+            "Auto-Cleared"
+          ],
+          [
+            "IC-404",
+            "32000",
+            "32040",
+            "Auto-Cleared"
+          ],
+          [
+            "IC-405",
+            "41000",
+            "38500",
+            "Flagged Exception"
+          ]
+        ]
+      },
+      "tasks": [
+        {
+          "instruction": "Test every batch against the tolerance expression, spot the wrongly cleared item, and sum total absolute variance needing accountant review.",
+          "answer": "IC-403 (INR 800 gap) was wrongly auto-cleared; with IC-405 (INR 2,500), INR 3,300 needs review, while IC-401 (0), IC-402 (30), and IC-404 (40) pass."
+        },
+        {
+          "instruction": "Diagnose the financial-close risk if this unverified script runs unchecked across high monthly volumes.",
+          "answer": "At bot speed, an untested rule multiplies inaccurate entries across balances, creating restatement, regulatory penalty, and costly rework risks."
+        },
+        {
+          "instruction": "Decide how to handle the changed quarterly tax form using intelligent automation instead of standard RPA alone.",
+          "answer": "A model can extract proposed field mappings from the revised tax form, but an accountant must review the revisions, test them against fixtures, and formally approve the version and release before production."
+        }
+      ]
+    }
+  ]
+}
