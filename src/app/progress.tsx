@@ -27,6 +27,7 @@ type Theme = 'light' | 'dark'
 
 interface Progress {
   chapters: string[]
+  pythonTasks: string[]
   days: number[]
   dayBook: Partial<Record<number, string>>
   bookmarks: string[]
@@ -38,7 +39,7 @@ interface Progress {
 }
 
 type RecordValue =
-  | { kind: 'chapter' | 'bookmark'; value: string }
+  | { kind: 'chapter' | 'bookmark' | 'python-task'; value: string }
   | { kind: 'day'; value: number }
   | { kind: 'day-book'; value: { day: number; text: string } }
   | { kind: 'saved-item'; value: SavedItem }
@@ -47,7 +48,7 @@ type RecordValue =
   | { kind: 'attempt'; value: Attempt }
   | { kind: 'recent'; value: NonNullable<Progress['recent']> }
 
-const empty: Progress = { chapters: [], days: [], dayBook: {}, bookmarks: [], savedItems: [], attempts: [] }
+const empty: Progress = { chapters: [], pythonTasks: [], days: [], dayBook: {}, bookmarks: [], savedItems: [], attempts: [] }
 
 interface ProgressContext {
   progress: Progress
@@ -55,6 +56,7 @@ interface ProgressContext {
   toggleChapter: (id: string) => void
   toggleDay: (day: number) => void
   toggleBookmark: (id: string) => void
+  completePythonTask: (id: string) => Promise<void>
   saveDayBook: (day: number, text: string) => Promise<void>
   saveItem: (id: string, item: SavedItemFields) => Promise<void>
   removeItem: (id: string) => Promise<void>
@@ -99,6 +101,7 @@ export function ProgressProvider({ children, uid }: { children: ReactNode; uid: 
     toggleChapter: id => writeRemote(`chapter-${encodeURIComponent(id)}`, progress.chapters.includes(id) ? undefined : { kind: 'chapter', value: id }),
     toggleDay: day => writeRemote(`day-${day}`, progress.days.includes(day) ? undefined : { kind: 'day', value: day }),
     toggleBookmark: id => writeRemote(`bookmark-${encodeURIComponent(id)}`, progress.bookmarks.includes(id) ? undefined : { kind: 'bookmark', value: id }),
+    completePythonTask: id => writeRemote(`python-task-${id}`, { kind: 'python-task', value: id }),
     saveDayBook: (day, text) => writeRemote(`day-book-${day}`, text ? { kind: 'day-book', value: { day, text } } : undefined),
     saveItem: (id, item) => writeRemote(`saved-item-${id}`, { kind: 'saved-item', value: { ...item, id, updatedAt: Date.now() } }),
     removeItem: id => writeRemote(`saved-item-${id}`),
@@ -109,10 +112,11 @@ export function ProgressProvider({ children, uid }: { children: ReactNode; uid: 
 }
 
 function readCloudProgress(records: RecordValue[]): Progress {
-  const current: Progress = { chapters: [], days: [], dayBook: {}, bookmarks: [], savedItems: [], attempts: [] }
+  const current: Progress = { chapters: [], pythonTasks: [], days: [], dayBook: {}, bookmarks: [], savedItems: [], attempts: [] }
   for (const record of records) {
     switch (record.kind) {
       case 'chapter': current.chapters.push(record.value); break
+      case 'python-task': current.pythonTasks.push(record.value); break
       case 'day': current.days.push(record.value); break
       case 'day-book': current.dayBook[record.value.day] = record.value.text; break
       case 'saved-item': current.savedItems.push(record.value); break

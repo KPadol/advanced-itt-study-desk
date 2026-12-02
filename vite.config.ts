@@ -9,6 +9,7 @@ const pythonRuntime = dirname(fileURLToPath(import.meta.resolve('pyodide')))
 const pythonFiles = ['pyodide.asm.mjs', 'pyodide.asm.wasm', 'pyodide-lock.json', 'python_stdlib.zip']
 
 export default defineConfig({
+  server: { cors: { origin: [/^null$/, /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/] } },
   plugins: [react(), tailwindcss(), viteStaticCopy({ targets: [{
     src: pythonFiles.map(file => normalizePath(join(pythonRuntime, file))),
     dest: 'assets/pyodide',

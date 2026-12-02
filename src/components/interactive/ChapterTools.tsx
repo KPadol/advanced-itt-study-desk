@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { ChevronDown, ChevronUp, CodeXml, FlaskConical, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '../ui/StudyUI'
+import { CodeBlock } from '../ui/CodeBlock'
 import { knimeCases } from '../../data/units/knime'
 
 function Lab({ title, children }: { title: string; children: ReactNode }) {
@@ -96,7 +97,7 @@ const querySteps = [
 function QueryLab() {
   const [step, setStep] = useState(0)
   const preview = step === 0 ? amounts : step === 1 ? amounts.map(([vendor, amount]) => [vendor, amount === '' ? 'null' : amount === 'N/A' ? 'Error' : amount]) : step === 2 ? amounts.slice(0, 3) : [['Apex', '17500'], ['Bright', '8300']]
-  return <Lab title="Power Query applied-steps inspector"><div className="segmented wrap" aria-label="Applied steps">{querySteps.map((item, index) => <button type="button" key={item.name} aria-pressed={step === index} onClick={() => setStep(index)}>{item.name}</button>)}</div><div className="sim-code" aria-live="polite"><code>{querySteps[step].formula}</code><p>{querySteps[step].info}</p></div><div className="table-scroll"><table><caption className="sr-only">Preview after applied step</caption><thead><tr><th>Vendor</th><th>{step === 3 ? 'Total' : 'Amount'}</th></tr></thead><tbody>{preview.map(([vendor, amount], i) => <tr key={i}><td>{vendor}</td><td className={amount === 'Error' ? 'account-error' : 'mono'}>{amount || '—'}</td></tr>)}</tbody></table></div></Lab>
+  return <Lab title="Power Query applied-steps inspector"><div className="segmented wrap" aria-label="Applied steps">{querySteps.map((item, index) => <button type="button" key={item.name} aria-pressed={step === index} onClick={() => setStep(index)}>{item.name}</button>)}</div><div className="sim-code" aria-live="polite"><CodeBlock language="Power Query M" code={querySteps[step].formula} /><p>{querySteps[step].info}</p></div><div className="table-scroll"><table><caption className="sr-only">Preview after applied step</caption><thead><tr><th>Vendor</th><th>{step === 3 ? 'Total' : 'Amount'}</th></tr></thead><tbody>{preview.map(([vendor, amount], i) => <tr key={i}><td>{vendor}</td><td className={amount === 'Error' ? 'account-error' : 'mono'}>{amount || '—'}</td></tr>)}</tbody></table></div></Lab>
 }
 
 function ProfileLab() {

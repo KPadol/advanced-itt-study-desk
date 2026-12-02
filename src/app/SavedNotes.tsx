@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Share2 } from 'lucide-react'
 import { Badge } from '../components/ui/StudyUI'
 import { liveUnits } from '../data/syllabus-registry'
 import type { SavedItem, SavedItemFields } from './progress'
 import { useProgress } from './progress'
+import { useSharing } from './sharing'
 
 const emptyFields: SavedItemFields = { title: '', note: '', url: '' }
 
@@ -20,6 +21,7 @@ function webLink(value: string) {
 
 export function SavedNotes() {
   const { progress, saveItem, removeItem, toggleBookmark } = useProgress()
+  const { share } = useSharing()
   const [fields, setFields] = useState(emptyFields)
   const [editing, setEditing] = useState<string>()
   const [confirmingRemoval, setConfirmingRemoval] = useState<string>()
@@ -124,6 +126,7 @@ export function SavedNotes() {
               <button className="button secondary" type="button" disabled={busy} onClick={() => setConfirmingRemoval(undefined)}>Cancel</button>
             </> : <>
               <button className="button secondary" type="button" disabled={busy} onClick={() => edit(item)}>Edit</button>
+              <button className="button secondary" type="button" onClick={() => share({ kind: 'note', title: item.title, text: item.note, url })}><Share2 size={16} aria-hidden="true" /> Share</button>
               <button className="button secondary" type="button" disabled={busy} onClick={() => setConfirmingRemoval(item.id)}>Remove</button>
             </>}
           </div>
@@ -137,7 +140,10 @@ export function SavedNotes() {
         const id = `${unit.id}/${question.id}`
         return <article className="panel standalone saved-note" key={id}>
           <Badge kind="trap" /><h3>{question.prompt}</h3><p>{question.trap}</p><p className="source-note">{unit.title} · p. {question.page}</p>
-          <button type="button" className="button secondary" onClick={() => toggleBookmark(id)}>Remove quiz note</button>
+          <div className="entry-actions">
+            <button type="button" className="button secondary" onClick={() => share({ kind: 'note', title: question.prompt.slice(0, 120), text: question.trap })}><Share2 size={16} aria-hidden="true" /> Share</button>
+            <button type="button" className="button secondary" onClick={() => toggleBookmark(id)}>Remove quiz note</button>
+          </div>
         </article>
       })}</div>
     </section>}

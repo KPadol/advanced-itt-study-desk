@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
-import { Bookmark, CalendarDays, ClipboardList, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Link2, Menu, Moon, Search as SearchIcon, Sun, UserRound, X } from 'lucide-react'
+import { Bookmark, CalendarDays, ClipboardList, CodeXml, Gamepad2, LayoutDashboard, LibraryBig, Link2, Menu, Moon, Search as SearchIcon, Share2, Sun, UserRound, UsersRound, X } from 'lucide-react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Dashboard, Syllabus, TrainingTracker } from './Dashboard'
 import { SavedNotes } from './SavedNotes'
@@ -8,10 +8,12 @@ import { ProgressProvider, useProgress } from './progress'
 import { useAuth } from './auth'
 import { Account, AccountGate } from './Account'
 import { StudentProfile } from './StudentProfile'
+import { SharingProvider, useSharing } from './sharing'
 import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
 
 const UnitWorkspace = lazy(() => import('./UnitWorkspace').then(module => ({ default: module.UnitWorkspace })))
 const PythonLab = lazy(() => import('../components/interactive/PythonLab'))
+const Friends = lazy(() => import('./Friends'))
 const StudyDuel = lazy(() => import('../components/interactive/StudyDuel').then(module => ({ default: module.StudyDuel })))
 const MCQArena = lazy(() => import('../components/interactive/Quiz').then(module => ({ default: module.MCQArena })))
 
@@ -22,6 +24,7 @@ const navigation = [
   { label: 'Saved Notes/Links', to: '/bookmarks', icon: Bookmark },
   { label: 'MCQ Arena', to: '/mcq-arena', icon: ClipboardList },
   { label: 'Python playground', to: '/python-lab', icon: CodeXml },
+  { label: 'Friends', to: '/friends', icon: UsersRound },
   { label: 'Study Duel', to: '/duel', icon: Gamepad2 },
 ]
 
@@ -30,7 +33,7 @@ export function App() {
   if (!user) return <AccountGate status={status} />
 
   return <StudentProfile key={user.uid} uid={user.uid}>{username => (
-    <ProgressProvider uid={user.uid}><StudyWorkspace username={username} /></ProgressProvider>
+    <ProgressProvider uid={user.uid}><SharingProvider username={username}><StudyWorkspace username={username} /></SharingProvider></ProgressProvider>
   )}</StudentProfile>
 }
 
@@ -82,7 +85,7 @@ function StudyWorkspace({ username }: { username: string }) {
     </aside>
     {menu && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <div className="main-shell">
-      <header className="topbar"><div className="topbar-title"><button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button><span>{current}</span></div><div className="topbar-actions"><button type="button" className="search-trigger" onClick={() => setSearch(true)}><SearchIcon size={17} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button><SharePage key={pathname + routeQuery} /></div></header>
+      <header className="topbar"><div className="topbar-title"><button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button><span>{current}</span></div><div className="topbar-actions"><button type="button" className="search-trigger" onClick={() => setSearch(true)}><SearchIcon size={17} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button><SharePage key={pathname + routeQuery} current={current} canShare={!['/friends', '/account', '/bookmarks', '/training'].includes(pathname) && !new URLSearchParams(routeQuery).has('shared')} /></div></header>
       <main id="main-content" tabIndex={-1} className="content">
         <Suspense fallback={<p role="status">Loading workspace…</p>}><Routes>
           <Route path="/" element={<Dashboard />} />
@@ -93,6 +96,7 @@ function StudyWorkspace({ username }: { username: string }) {
           <Route path="/history" element={<Navigate to="/mcq-arena?view=scores" replace />} />
           <Route path="/account" element={<Account username={username} />} />
           <Route path="/python-lab" element={<PythonLab />} />
+          <Route path="/friends" element={<Friends />} />
           <Route path="/duel" element={<StudyDuel />} />
           <Route path="/mock-exam" element={<Navigate to="/mcq-arena?view=mock" replace />} />
           <Route path="/modules/:moduleId/:unitId/:mode?" element={<UnitWorkspace />} />
@@ -104,11 +108,19 @@ function StudyWorkspace({ username }: { username: string }) {
   </div>
 }
 
-function SharePage() {
+function SharePage({ current, canShare }: { current: string; canShare: boolean }) {
   const [status, setStatus] = useState('')
+  const { share } = useSharing()
   async function copy() {
     try { await navigator.clipboard.writeText(window.location.href); setStatus('Page link copied.') }
     catch { setStatus('Copy the current URL from your address bar.') }
   }
-  return <div className="share-control"><button type="button" className="icon-button" aria-label="Copy page link" title="Copy page link" onClick={() => void copy()}><Link2 size={19} aria-hidden="true" /></button>{status && <span className="share-status" role="status">{status}</span>}</div>
+  return <div className="share-control">
+    {canShare && <button type="button" className="icon-button share-page-button" aria-label="Share page with a friend" title="Share page with a friend" onClick={() => {
+      const heading = document.querySelector('#main-content h1')?.textContent?.trim()
+      share({ kind: 'link', title: (heading || current).slice(0, 120), url: window.location.href })
+    }}><Share2 size={17} aria-hidden="true" /></button>}
+    <button type="button" className="icon-button" aria-label="Copy page link" title="Copy page link" onClick={() => void copy()}><Link2 size={19} aria-hidden="true" /></button>
+    {status && <span className="share-status" role="status">{status}</span>}
+  </div>
 }

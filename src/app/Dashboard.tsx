@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bookmark, BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FileText, Gamepad2, Layers3, LockKeyhole, NotebookPen, X } from 'lucide-react'
+import { Bookmark, BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FileText, Gamepad2, Layers3, LockKeyhole, NotebookPen, Share2, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { chapterKey, liveUnits, modules, unitPath, units } from '../data/syllabus-registry'
@@ -8,11 +8,13 @@ import type { Unit } from '../data/types'
 import { unitIcons } from '../components/ui/StudyUI'
 import { useProgress } from './progress'
 import { TrainingBuddy } from './TrainingBuddy'
+import { useSharing } from './sharing'
 
 const trainingDays = Array.from({ length: 15 }, (_, index) => index + 1)
 
 function DayGrid() {
   const { progress, toggleDay } = useProgress()
+  const { share } = useSharing()
   const [entryDay, setEntryDay] = useState<number>()
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useId()
@@ -54,9 +56,14 @@ function DayGrid() {
           <button type="button" className="icon-button" aria-label="Close day-book entry" onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>
         </header>
         <p className="day-entry-text">{progress.dayBook[entryDay] || 'No saved entry for this day.'}</p>
-        <button type="button" className="button secondary" aria-pressed={entryDone} onClick={() => toggleDay(entryDay)}>
-          <Check size={16} aria-hidden="true" />{entryDone ? 'Undo completion' : 'Mark day complete'}
-        </button>
+        <div className="entry-actions">
+          <button type="button" className="button secondary" aria-pressed={entryDone} onClick={() => toggleDay(entryDay)}>
+            <Check size={16} aria-hidden="true" />{entryDone ? 'Undo completion' : 'Mark day complete'}
+          </button>
+          {progress.dayBook[entryDay] && <button type="button" className="button secondary" onClick={() => share({
+            kind: 'day-book', title: `Training day ${entryDay}`, text: progress.dayBook[entryDay],
+          })}><Share2 size={16} aria-hidden="true" /> Share entry</button>}
+        </div>
       </div>}
     </dialog>
   </>
@@ -133,6 +140,7 @@ type DayBookStatus = 'saving' | 'saved' | 'removed' | 'failed'
 
 function DayBook() {
   const { progress, saveDayBook } = useProgress()
+  const { share } = useSharing()
   const [selectedDay, setSelectedDay] = useState<number>()
   const [drafts, setDrafts] = useState<Partial<Record<number, string>>>({})
   const [statuses, setStatuses] = useState<Partial<Record<number, DayBookStatus>>>({})
@@ -179,6 +187,9 @@ function DayBook() {
         <button className="button primary" type="submit" disabled={!changed || saving}>
           {saving ? 'Saving…' : !text.trim() && entry ? 'Remove entry' : 'Save entry'}
         </button>
+        {entry && <button type="button" className="button secondary" onClick={() => share({ kind: 'day-book', title: `Training day ${day}`, text: entry })}>
+          <Share2 size={16} aria-hidden="true" /> Share saved entry
+        </button>}
         {status === 'saved' && <span role="status">Entry saved to your account.</span>}
         {status === 'removed' && <span role="status">Entry removed.</span>}
         {status === 'failed' && <span className="account-error" role="alert">Couldn’t save this change. Try again.</span>}
