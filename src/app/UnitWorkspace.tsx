@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, BookOpen, Check, ClipboardList, Clock3, ExternalLink, FileText, FlaskConical, Layers3, Printer } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, ClipboardList, Clock3, ExternalLink, FileText, FlaskConical, Printer } from 'lucide-react'
 import { Link, Navigate, NavLink, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { chapterKey, getUnit, unitOpeningPage, unitPath } from '../data/syllabus-registry'
 import type { Chapter, Unit, UnitContent } from '../data/types'
@@ -29,10 +29,13 @@ export function UnitWorkspace() {
 }
 
 function ActiveUnit({ unit, content, mode }: { unit: Unit; content: UnitContent; mode?: string }) {
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const { progress, setRecent, toggleChapter } = useProgress()
   const base = unitPath(unit)
-  const chapter = content.chapters.find(item => item.id === params.get('chapter')) ?? content.chapters[0]
+  const chapterIndex = Math.max(0, content.chapters.findIndex(item => item.id === params.get('chapter')))
+  const chapter = content.chapters[chapterIndex]
+  const previous = content.chapters[chapterIndex - 1]
+  const next = content.chapters[chapterIndex + 1]
   const key = chapterKey(unit, chapter.id)
   const done = progress.chapters.includes(key)
   const complete = content.chapters.filter(item => progress.chapters.includes(chapterKey(unit, item.id))).length
@@ -44,9 +47,17 @@ function ActiveUnit({ unit, content, mode }: { unit: Unit; content: UnitContent;
   const chapterUrl = sourceLink(chapter.pages)
   const startsAt = sourceLink(unitOpeningPage(unit))
 
-  useEffect(() => { if (mode !== 'mcq-arena') setRecent(unit.id, chapter.id) }, [mode, unit.id, chapter.id, setRecent])
+  useEffect(() => { if (!mode) setRecent(unit.id, chapter.id) }, [mode, unit.id, chapter.id, setRecent])
 
-  return <div className={sheet && study ? 'unit-workspace is-printable' : 'unit-workspace'}>
+  function selectChapter(id: string) {
+    setParams(current => {
+      const updated = new URLSearchParams(current)
+      updated.set('chapter', id)
+      return updated
+    })
+  }
+
+  return <div className={sheet ? 'unit-workspace is-printable' : 'unit-workspace'}>
     <Link to="/syllabus" className="back-link"><ArrowLeft size={17} aria-hidden="true" /> Syllabus</Link>
     <header className={`unit-header unit-theme-${unit.icon}`}>
       <div><p className="eyebrow">Module {unit.moduleId} · Unit {unit.number}</p><h1>{unit.title}</h1></div>
@@ -54,39 +65,45 @@ function ActiveUnit({ unit, content, mode }: { unit: Unit; content: UnitContent;
     </header>
     <nav className="study-modes" aria-label="Learning mode">{studyModes.map(({ name, path, icon: ModeIcon }) => <NavLink key={path} end to={`${base}${path}${query}`}><ModeIcon size={18} aria-hidden="true" />{name}</NavLink>)}</nav>
     {mode === 'mcq-arena' ? <Quiz key={query} unitId={unit.id} content={content} initialChapter={params.has('chapter') ? chapter.id : 'all'} /> :
-      <div className="workspace-grid">
-        <aside className="panel chapter-nav">
-          <div className="chapter-nav-title"><Layers3 size={16} aria-hidden="true" /> Chapters <span>{complete}/{content.chapters.length}</span></div>
-          <progress className="progress-line" aria-label="Unit chapters reviewed" value={complete} max={content.chapters.length} />
-          <nav aria-label="Chapters">{content.chapters.map(item => <Link key={item.id} to={`${base}${sheet ? '/cheat-sheet' : ''}?chapter=${item.id}`} aria-current={item.id === chapter.id ? 'page' : undefined}><span className="chapter-number">{item.id.padStart(2, '0')}</span>{item.shortTitle}{progress.chapters.includes(chapterKey(unit, item.id)) && <Check size={15} aria-label="Reviewed" />}</Link>)}</nav>
-        </aside>
+      sheet ? <UnitCheatSheets unit={unit} chapters={content.chapters} sourceLink={sourceLink} /> : <>
+        <nav className="panel chapter-switcher" aria-label="Chapter navigation">
+          <label className="chapter-select">
+            <span>Chapter</span>
+            <select value={chapter.id} onChange={event => selectChapter(event.target.value)}>
+              {content.chapters.map(item => <option key={item.id} value={item.id}>{item.id.padStart(2, '0')} · {item.shortTitle}</option>)}
+            </select>
+          </label>
+          <div className="chapter-switcher-arrows">
+            <button type="button" className="icon-button" aria-label="Previous chapter" disabled={!previous} onClick={() => previous && selectChapter(previous.id)}><ChevronLeft size={19} aria-hidden="true" /></button>
+            <button type="button" className="icon-button" aria-label="Next chapter" disabled={!next} onClick={() => next && selectChapter(next.id)}><ChevronRight size={19} aria-hidden="true" /></button>
+          </div>
+          <span className="chapter-progress">{complete}/{content.chapters.length} reviewed</span>
+        </nav>
         <div key={chapter.id} className="chapter-content">
-          {sheet ? (study ? <CheatSheet unit={unit} chapter={chapter} study={study} chapterUrl={chapterUrl} /> : <section className="panel standalone"><h2>{chapter.title}</h2><p className="muted">The cheat sheet for this chapter is pending.</p></section>) : <>
-            <section className="panel standalone chapter-intro">
-              <p className="eyebrow">Chapter {chapter.id} · pp. {chapter.pages}</p>
-              <h2>{chapter.title}</h2>
-              <p className="chapter-overview">{study?.overview ?? chapter.summary}</p>
-              <div className="chapter-actions">
-                <button type="button" className={`button ${done ? 'secondary' : 'primary'}`} aria-pressed={done} onClick={() => toggleChapter(key)}><Check size={17} aria-hidden="true" />{done ? 'Reviewed' : 'Mark as reviewed'}</button>
-                <a className="button secondary" href={chapterUrl} target="_blank" rel="noreferrer"><ExternalLink size={15} aria-hidden="true" /> Open ICAI PDF</a>
-                {study && <span className="reading-time"><Clock3 size={15} aria-hidden="true" />{studyMinutes(study)} min with recall</span>}
-              </div>
-            </section>
-            <section className="chapter-summary-grid" aria-label="Chapter summary">
-              {(study?.cards ?? chapter.blocks).map((card, index) => {
-                const visuals = study?.visuals?.filter(item => item.cardIndex === index) ?? []
-                return <article className={`panel chapter-summary-card${visuals.some(visual => visual.kind === 'table') ? ' summary-table-card' : ''}`} key={card.title}>
-                  <header><h3>{card.title}</h3><a className="source-note" href={sourceLink(card.page)} target="_blank" rel="noreferrer" aria-label={`Open ICAI source at page ${card.page}`}>{typeof card.page === 'number' ? 'p.' : 'pp.'} {card.page}</a></header>
-                  {(!visuals.length || visuals.some(visual => visual.kind === 'bars')) && <div className="summary-paragraphs">{card.points.map((point, index) => <p key={index}>{point}</p>)}</div>}
-                  {visuals.length > 0 && <div className="summary-visuals">{visuals.map(visual => <SummaryVisual key={visual.kind} visual={visual} title={card.title} />)}</div>}
-                </article>
-              })}
-            </section>
-            <Practice unitId={unit.id} chapter={chapter} />
-            <Link to={`${base}/mcq-arena?chapter=${chapter.id}`} className="button primary"><ClipboardList size={17} aria-hidden="true" /> Practise this chapter</Link>
-          </>}
+          <section className="panel standalone chapter-intro">
+            <p className="eyebrow">Chapter {chapter.id} · pp. {chapter.pages}</p>
+            <h2>{chapter.title}</h2>
+            <p className="chapter-overview">{study?.overview ?? chapter.summary}</p>
+            <div className="chapter-actions">
+              <button type="button" className={`button ${done ? 'secondary' : 'primary'}`} aria-pressed={done} onClick={() => toggleChapter(key)}><Check size={17} aria-hidden="true" />{done ? 'Reviewed' : 'Mark as reviewed'}</button>
+              <a className="button secondary" href={chapterUrl} target="_blank" rel="noreferrer"><ExternalLink size={15} aria-hidden="true" /> Open ICAI PDF</a>
+              {study && <span className="reading-time"><Clock3 size={15} aria-hidden="true" />{studyMinutes(study)} min with recall</span>}
+            </div>
+          </section>
+          <section className="chapter-summary-grid" aria-label="Chapter summary">
+            {(study?.cards ?? chapter.blocks).map((card, index) => {
+              const visuals = study?.visuals?.filter(item => item.cardIndex === index) ?? []
+              return <article className="panel chapter-summary-card" key={card.title}>
+                <header><h3>{card.title}</h3><a className="source-note" href={sourceLink(card.page)} target="_blank" rel="noreferrer" aria-label={`Open ICAI source at page ${card.page}`}>{typeof card.page === 'number' ? 'p.' : 'pp.'} {card.page}</a></header>
+                {(!visuals.length || visuals.some(visual => visual.kind === 'bars')) && <div className="summary-paragraphs">{card.points.map((point, index) => <p key={index}>{point}</p>)}</div>}
+                {visuals.length > 0 && <div className="summary-visuals">{visuals.map(visual => <SummaryVisual key={visual.kind} visual={visual} title={card.title} />)}</div>}
+              </article>
+            })}
+          </section>
+          <Practice unitId={unit.id} chapter={chapter} />
+          <Link to={`${base}/mcq-arena?chapter=${chapter.id}`} className="button primary"><ClipboardList size={17} aria-hidden="true" /> Practise this chapter</Link>
         </div>
-      </div>}
+      </>}
   </div>
 }
 
@@ -121,24 +138,34 @@ function SummaryVisual({ visual, title }: { visual: CardVisual; title: string })
   }
 }
 
-function CheatSheet({ unit, chapter, study, chapterUrl }: { unit: Unit; chapter: Chapter; study: ChapterStudy; chapterUrl: string }) {
-  return <>
+function UnitCheatSheets({ unit, chapters, sourceLink }: { unit: Unit; chapters: Chapter[]; sourceLink: (page: string) => string }) {
+  const sheets = chapters.map(chapter => ({ chapter, study: getChapterStudy(unit.id, chapter.id) }))
+
+  return <section className="unit-cheat-sheets" aria-labelledby="unit-sheets-title">
     <div className="sheet-actions">
-      <a className="button secondary" href={chapterUrl} target="_blank" rel="noreferrer"><ExternalLink size={15} aria-hidden="true" /> Open ICAI PDF</a>
-      <button className="button primary" type="button" onClick={() => window.print()}><Printer size={17} aria-hidden="true" /> Print / Save PDF</button>
+      <h2 id="unit-sheets-title">Unit cheat sheets</h2>
+      <button className="button primary" type="button" disabled={!sheets.some(({ study }) => study)} onClick={() => window.print()}><Printer size={17} aria-hidden="true" /> Print unit / Save PDF</button>
     </div>
-    <article className="cheat-sheet" aria-labelledby="cheat-sheet-title">
-      <header className="sheet-heading">
-        <p>Module {unit.moduleId} · Unit {unit.number} · Chapter {chapter.id}</p>
-        <h2 id="cheat-sheet-title">{chapter.title}</h2>
-      </header>
-      <div className="sheet-grid">{study.sheet.map(box => <section key={box.title} className="sheet-box">
-        <h3>{box.title}</h3>
-        <ul>{box.lines.map((line, index) => <li key={index}>{line}</li>)}</ul>
-      </section>)}</div>
-      <footer><a href={chapterUrl} target="_blank" rel="noreferrer">ICAI Advanced ITT · pp. {chapter.pages}</a></footer>
-    </article>
-  </>
+    <div className="unit-sheet-list">
+      {sheets.map(({ chapter, study }) => study
+        ? <article key={chapter.id} className="cheat-sheet" aria-labelledby={`sheet-chapter-${chapter.id}`}>
+          <header className="sheet-heading">
+            <div>
+              <p><span className="sheet-print-unit">Module {unit.moduleId} · Unit {unit.number} · </span>Chapter {chapter.id} · pp. {chapter.pages}</p>
+              <h3 id={`sheet-chapter-${chapter.id}`}>{chapter.title}</h3>
+            </div>
+            <a className="sheet-source" href={sourceLink(chapter.pages)} target="_blank" rel="noreferrer" aria-label={`Open ICAI PDF for Chapter ${chapter.id}`}>
+              ICAI PDF <ExternalLink size={13} aria-hidden="true" />
+            </a>
+          </header>
+          <div className="sheet-grid">{study.sheet.map(box => <section key={box.title} className="sheet-box">
+            <h4>{box.title}</h4>
+            <ul>{box.lines.map((line, index) => <li key={index}>{line}</li>)}</ul>
+          </section>)}</div>
+        </article>
+        : <section key={chapter.id} className="panel standalone sheet-pending"><h3>{chapter.title}</h3><p className="muted">Cheat sheet pending.</p></section>)}
+    </div>
+  </section>
 }
 
 function Practice({ unitId, chapter }: { unitId: string; chapter: Chapter }) {
