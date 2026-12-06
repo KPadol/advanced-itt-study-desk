@@ -2,8 +2,7 @@ import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { createUserWithEmailAndPassword, GoogleAuthProvider, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth'
 import type { Auth } from 'firebase/auth'
-import { Cloud, LogOut, UserRound } from 'lucide-react'
-import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
+import { Cloud, CodeXml, LogOut, UserRound } from 'lucide-react'
 import googleMark from '../assets/google-g.png'
 import { firebase } from '../data/firebase'
 import { useAuth } from './auth'
@@ -33,13 +32,14 @@ function authError(error: unknown) {
 export function AccessPage({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return <main className="access-page">
     <section className="panel access-card" aria-labelledby="access-title">
+      <p className="access-brand"><span className="brand-mark" aria-hidden="true"><CodeXml size={15} strokeWidth={1.8} /></span>ADV ITT · AICITSS</p>
       <header className="access-header">
-        <img src={wordmark} alt="Advanced ITT Study Desk" />
         <h1 id="access-title">{title}</h1>
         {description && <p className="muted">{description}</p>}
       </header>
       {children}
     </section>
+    <p className="access-foot">A private study desk for the ICAI Advanced ITT programme.</p>
   </main>
 }
 

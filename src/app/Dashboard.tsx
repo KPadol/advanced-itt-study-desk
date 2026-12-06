@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Bookmark, BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FileText, Gamepad2, Layers3, LockKeyhole, NotebookPen, Share2, X } from 'lucide-react'
+import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardList, CodeXml, FileText, Gamepad2, Layers3, LockKeyhole, NotebookPen, Share2, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { chapterKey, liveUnits, modules, unitPath, units } from '../data/syllabus-registry'
@@ -103,15 +103,26 @@ export function Dashboard() {
   const reviewed = liveUnits.reduce((count, item) => count + (item.content?.chapters.filter(ch => progress.chapters.includes(chapterKey(item, ch.id))).length ?? 0), 0)
 
   return <>
-    <motion.section className="hero" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .22 }}>
-      <div className="hero-art" aria-hidden="true" />
-      <div className="hero-copy"><p className="eyebrow hero-kicker"><span /> CA FINAL / ICAI AICITSS</p><h1>Advanced ITT<br /><em>Study Desk</em></h1><p className="hero-description">Study with chapter summaries, try a hands-on lab and practise for the Advanced ITT exam.</p><Link className="button hero-button" to={chapter ? `${path}?chapter=${chapter.id}` : path}><BookOpen size={17} aria-hidden="true" />{chapter ? 'Resume study' : unit ? 'Start studying' : 'Browse syllabus'}</Link></div>
-    </motion.section>
-    <div className="stat-strip" aria-label="Study progress">
-      <div><span className="stat-icon"><BookOpen size={18} aria-hidden="true" /></span><span><strong>{reviewed}<small> / {totalChapters}</small></strong><span>Chapters reviewed</span></span></div>
-      <div><span className="stat-icon"><ClipboardList size={18} aria-hidden="true" /></span><span><strong>{progress.attempts.length}</strong><span>MCQ attempts</span></span></div>
-      <div><span className="stat-icon"><Bookmark size={18} aria-hidden="true" /></span><span><strong>{progress.bookmarks.length + progress.savedItems.length}</strong><span>Saved notes and links</span></span></div>
-    </div>
+    <motion.header className="masthead" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .22 }}>
+      <div className="masthead-grid">
+        <div>
+          <p className="mast-eyebrow">CA Final · ICAI AICITSS · 15-day intensive</p>
+          <h1><span>Advanced ITT</span><em>Study Desk</em></h1>
+          <p className="mast-sub">Chapter summaries, hands-on labs and exam practice for the Advanced Information Technology Training.</p>
+          <div className="mast-actions">
+            <Link className="button primary" to={chapter ? `${path}?chapter=${chapter.id}` : path}><BookOpen size={16} aria-hidden="true" />{chapter ? 'Resume study' : unit ? 'Start studying' : 'Browse syllabus'}</Link>
+            <Link className="button secondary" to="/syllabus"><Layers3 size={16} aria-hidden="true" />Browse syllabus</Link>
+          </div>
+        </div>
+        <div className="mast-spec" aria-label="Study desk at a glance">
+          <div><span>Units</span><b>{String(liveUnits.length).padStart(2, '0')}</b></div>
+          <div><span>Chapters reviewed</span><b>{reviewed}<small> / {totalChapters}</small></b></div>
+          <div><span>MCQ attempts</span><b>{progress.attempts.length}</b></div>
+          <div><span>Saved items</span><b>{progress.bookmarks.length + progress.savedItems.length}</b></div>
+        </div>
+      </div>
+      <p className="mast-credit">Aligned to <strong>ICAI Modules 1 &amp; 2</strong> · Chapter summaries, printable cheat sheets, guided labs and a full-syllabus mock exam.</p>
+    </motion.header>
     <div className="dashboard-grid"><ModuleList /><aside className="dashboard-side" aria-label="Study tools">
       <section className="panel days-panel"><div className="panel-heading"><div><p className="eyebrow"><CalendarDays size={14} aria-hidden="true" /> Training tracker</p><h2>15-day journey</h2></div></div><p className="muted panel-copy">Select a day to mark it complete or open its saved entry.</p><DayGrid /></section>
       <section className="panel shortcuts"><div className="panel-heading"><div><h2>Practice tools</h2></div></div>

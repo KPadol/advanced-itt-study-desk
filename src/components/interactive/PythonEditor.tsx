@@ -8,24 +8,24 @@ import { indentWithTab } from '@codemirror/commands'
 import { tags } from '@lezer/highlight'
 
 const editorTheme = EditorView.theme({
-  '&': { height: '100%', color: '#e5efe9', backgroundColor: '#140f1b', fontSize: '14px' },
+  '&': { height: '100%', color: '#e7eae2', backgroundColor: '#0f1110', fontSize: '14px' },
   '.cm-content, .cm-gutters': { fontFamily: 'var(--mono)', lineHeight: '1.65' },
-  '.cm-content': { padding: '12px 2px 20px', caretColor: '#e5efe9' },
+  '.cm-content': { padding: '12px 2px 20px', caretColor: '#e7eae2' },
   '.cm-line': { paddingInline: '12px' },
-  '.cm-gutters': { backgroundColor: '#191321', borderRight: '1px solid #322840', color: '#a898b4' },
-  '.cm-activeLine': { backgroundColor: '#2d2338' },
-  '.cm-activeLineGutter': { backgroundColor: '#322840', color: '#fff' },
-  '&.cm-focused': { outline: '1px solid #a7c39d', outlineOffset: '-1px' },
-  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { background: '#4a3d61' },
+  '.cm-gutters': { backgroundColor: '#131513', borderRight: '1px solid #2b2f28', color: '#7f8880' },
+  '.cm-activeLine': { backgroundColor: '#1a1e18' },
+  '.cm-activeLineGutter': { backgroundColor: '#23271f', color: '#e7eae2' },
+  '&.cm-focused': { outline: '1px solid #a9d1b5', outlineOffset: '-1px' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { background: '#2f4739' },
 }, { dark: true })
 
 const highlight = syntaxHighlighting(HighlightStyle.define([
-  { tag: [tags.keyword, tags.controlKeyword], color: '#d4a8ff' },
-  { tag: [tags.string, tags.special(tags.string)], color: '#b6dfa2' },
-  { tag: [tags.number, tags.bool, tags.null], color: '#f2c188' },
-  { tag: [tags.comment], color: '#a898b4', fontStyle: 'italic' },
-  { tag: [tags.function(tags.variableName), tags.definition(tags.name)], color: '#9adbe9' },
-  { tag: [tags.operator, tags.punctuation], color: '#ddd1ee' },
+  { tag: [tags.keyword, tags.controlKeyword], color: '#a9d1b5' },
+  { tag: [tags.string, tags.special(tags.string)], color: '#d8b37a' },
+  { tag: [tags.number, tags.bool, tags.null], color: '#e3c08f' },
+  { tag: [tags.comment], color: '#7f8a80', fontStyle: 'italic' },
+  { tag: [tags.function(tags.variableName), tags.definition(tags.name)], color: '#9ec3e6' },
+  { tag: [tags.operator, tags.punctuation], color: '#cfd6cc' },
 ]))
 
 type EditorProps = {

@@ -9,7 +9,7 @@ import { useAuth } from './auth'
 import { Account, AccountGate } from './Account'
 import { StudentProfile } from './StudentProfile'
 import { SharingProvider, useSharing } from './sharing'
-import wordmark from '../../Adv-ITT-Logos/04-terminal-core-logo.svg'
+import { liveUnits } from '../data/syllabus-registry'
 
 const UnitWorkspace = lazy(() => import('./UnitWorkspace').then(module => ({ default: module.UnitWorkspace })))
 const PythonLab = lazy(() => import('../components/interactive/PythonLab'))
@@ -44,6 +44,9 @@ function StudyWorkspace({ username }: { username: string }) {
   const { progress, syncStatus, setTheme } = useProgress()
   const dark = progress.theme === 'dark'
   const current = navigation.find(item => item.to === pathname)?.label ?? (pathname === '/account' ? 'Student account' : 'Unit workspace')
+  const totalChapters = liveUnits.reduce((count, unit) => count + (unit.content?.chapters.length ?? 0), 0)
+  const reviewed = progress.chapters.length
+  const completion = totalChapters ? Math.round((reviewed / totalChapters) * 100) : 0
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -67,25 +70,41 @@ function StudyWorkspace({ username }: { username: string }) {
   return <div className="shell">
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>Skip to content</a>
     <aside className={`sidebar${menu ? ' nav-open' : ''}`} id="app-navigation">
-      <Link className="brand" to="/" onClick={() => setMenu(false)}><img src={wordmark} alt="Adv ITT · ICAI AICITSS" /></Link>
+      <Link className="brand" to="/" onClick={() => setMenu(false)}>
+        <span className="brand-mark" aria-hidden="true"><CodeXml size={17} strokeWidth={1.8} /></span>
+        <span className="brand-text">
+          <span className="brand-kicker">ADV ITT · AICITSS</span>
+          <span className="brand-name">Study Desk</span>
+        </span>
+      </Link>
       <nav aria-label="Main navigation">
-        <p className="eyebrow nav-label">Workspace</p>
-        {navigation.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}><Icon size={18} strokeWidth={1.7} aria-hidden="true" />{label}</NavLink>)}
+        <p className="eyebrow nav-label">Index</p>
+        {navigation.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end onClick={() => setMenu(false)}><Icon size={18} strokeWidth={1.7} aria-hidden="true" /><span>{label}</span></NavLink>)}
       </nav>
       <div className="sidebar-footer">
         <p role="status">{syncStatus}</p>
         <NavLink className="sidebar-control" to="/account" onClick={() => setMenu(false)}>
-          <UserRound size={18} aria-hidden="true" /> Student account
+          <UserRound size={16} aria-hidden="true" /> Student account
         </NavLink>
         <button className="sidebar-control" type="button" role="switch" aria-checked={dark} onClick={() => setTheme(dark ? 'light' : 'dark')}>
-          {dark ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />} Dark mode
+          {dark ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />} Dark mode
           <span className="theme-switch" aria-hidden="true" />
         </button>
       </div>
     </aside>
     {menu && <button className="nav-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <div className="main-shell">
-      <header className="topbar"><div className="topbar-title"><button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button><span>{current}</span></div><div className="topbar-actions"><button type="button" className="search-trigger" onClick={() => setSearch(true)}><SearchIcon size={17} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button><SharePage key={pathname + routeQuery} current={current} canShare={!['/friends', '/account', '/bookmarks', '/training'].includes(pathname) && !new URLSearchParams(routeQuery).has('shared')} /></div></header>
+      <header className="topbar">
+        <div className="topbar-title">
+          <button type="button" className="icon-button menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="app-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
+          <span className="run-mark">ADV ITT</span>
+          <span className="run-sep" aria-hidden="true" />
+          <span className="run-page">{current}</span>
+          <span className="run-progress" title={`${reviewed} of ${totalChapters} chapters reviewed`}>{completion}%</span>
+        </div>
+        <div className="topbar-actions"><button type="button" className="search-trigger" aria-label="Search the syllabus" onClick={() => setSearch(true)}><SearchIcon size={16} aria-hidden="true" /><span>Search the syllabus</span><kbd>{/Mac/.test(navigator.userAgent) ? '⌘' : 'Ctrl'} K</kbd></button><SharePage key={pathname + routeQuery} current={current} canShare={!['/friends', '/account', '/bookmarks', '/training'].includes(pathname) && !new URLSearchParams(routeQuery).has('shared')} /></div>
+        <span className="run-track" aria-hidden="true"><i style={{ width: `${completion}%` }} /></span>
+      </header>
       <main id="main-content" tabIndex={-1} className="content">
         <Suspense fallback={<p role="status">Loading workspace…</p>}><Routes>
           <Route path="/" element={<Dashboard />} />
