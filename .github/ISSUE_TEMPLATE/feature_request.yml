@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new lab, study workflow, or UI improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What study workflow or pain point does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the feature, unit reference, or interactive behavior you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways you currently handle this while studying.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Printed ICAI module/unit/page references or screenshots, if applicable.

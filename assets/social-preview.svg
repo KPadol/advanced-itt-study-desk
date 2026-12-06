@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Advanced ITT Study Desk social preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09281f" />
+      <stop offset="55%" stop-color="#0c3629" />
+      <stop offset="100%" stop-color="#14503c" />
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f4f0" />
+      <stop offset="100%" stop-color="#efede7" />
+    </linearGradient>
+    <linearGradient id="goldRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4a853" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#d4a853" stop-opacity="0.15" />
+    </linearGradient>
+    <pattern id="ledgerGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Base editorial forest canvas -->
+  <rect width="1280" height="640" fill="url(#bg)" />
+  <rect width="1280" height="640" fill="url(#ledgerGrid)" />
+
+  <!-- Subtle architectural border frame -->
+  <rect x="32" y="32" width="1216" height="576" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" />
+
+  <!-- Top brand badge (Terminal Core icon + label) -->
+  <g transform="translate(80, 78)">
+    <rect x="0" y="0" width="56" height="56" rx="14" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+    <rect x="10" y="13" width="36" height="30" rx="5" fill="none" stroke="#475569" stroke-width="1.8" />
+    <polyline points="18,23 25,28 18,33" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="29" y1="33" x2="39" y2="33" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="16" cy="18" r="1.4" fill="#94a3b8" />
+    <circle cx="21" cy="18" r="1.4" fill="#94a3b8" />
+
+    <text x="76" y="23" font-family="Consolas, ui-monospace, monospace" font-size="14" font-weight="600" letter-spacing="2.4" fill="#d4a853">
+      ICAI · AICITSS · JANUARY 2025
+    </text>
+    <text x="76" y="47" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="0.4" fill="#cbd5e1">
+      Open-Source Student Study Workspace
+    </text>
+  </g>
+
+  <!-- Main hero headline & pitch -->
+  <g transform="translate(80, 215)">
+    <text x="0" y="0" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" letter-spacing="-1.2" fill="#f5f4f0">
+      Advanced ITT
+    </text>
+    <text x="0" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-style="italic" font-weight="400" letter-spacing="-0.8" fill="#4ade80">
+      Study Desk
+    </text>
+
+    <rect x="0" y="108" width="520" height="2" fill="url(#goldRule)" />
+
+    <text x="0" y="152" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#e2e8f0">
+      Forensic workpapers, interactive ERP &amp; BI labs,
+    </text>
+    <text x="0" y="185" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#e2e8f0">
+      browser-native Python IDE, and exam practice.
+    </text>
+
+    <!-- Tech pills -->
+    <g transform="translate(0, 224)">
+      <rect x="0" y="0" width="94" height="34" fill="#14503c" stroke="#2d7a5f" stroke-width="1" />
+      <text x="47" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#e7eae6">React 19</text>
+
+      <rect x="106" y="0" width="116" height="34" fill="#14503c" stroke="#2d7a5f" stroke-width="1" />
+      <text x="164" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#e7eae6">TypeScript</text>
+
+      <rect x="234" y="0" width="96" height="34" fill="#14503c" stroke="#2d7a5f" stroke-width="1" />
+      <text x="282" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#e7eae6">Pyodide</text>
+
+      <rect x="342" y="0" width="106" height="34" fill="#14503c" stroke="#2d7a5f" stroke-width="1" />
+      <text x="395" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#e7eae6">Firebase</text>
+    </g>
+  </g>
+
+  <!-- Right editorial ledger specification card -->
+  <g transform="translate(790, 86)">
+    <rect x="12" y="12" width="410" height="428" fill="#071e17" fill-opacity="0.65" />
+    <rect x="0" y="0" width="410" height="428" fill="url(#cardBg)" stroke="#c8c5bc" stroke-width="1.5" />
+
+    <!-- Card header -->
+    <rect x="0" y="0" width="410" height="48" fill="#14503c" />
+    <text x="24" y="30" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.6" fill="#f5f4f0">
+      SYLLABUS &amp; LAB COVERAGE
+    </text>
+    <circle cx="378" cy="24" r="5" fill="#4ade80" />
+
+    <!-- 2x2 stat grid inside ledger card -->
+    <line x1="24" y1="158" x2="386" y2="158" stroke="#c8c5bc" stroke-width="1" />
+    <line x1="205" y1="68" x2="205" y2="254" stroke="#c8c5bc" stroke-width="1" />
+    <line x1="24" y1="254" x2="386" y2="254" stroke="#c8c5bc" stroke-width="1" />
+
+    <text x="28" y="96" font-family="Consolas, monospace" font-size="11.5" letter-spacing="0.8" fill="#74797b">UNITS · CHAPTERS</text>
+    <text x="28" y="140" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#14503c">08 / 40</text>
+
+    <text x="225" y="96" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#74797b">TEXTBOOK MCQS</text>
+    <text x="225" y="140" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#15181a">592</text>
+
+    <text x="28" y="192" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#74797b">PYTHON TASKS</text>
+    <text x="28" y="236" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#15181a">240</text>
+
+    <text x="225" y="192" font-family="Consolas, monospace" font-size="12" letter-spacing="1" fill="#74797b">TIMED MOCK</text>
+    <text x="225" y="236" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#8a5a12">100 Q</text>
+
+    <!-- Checklist items -->
+    <g transform="translate(28, 286)" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" fill="#15181a">
+      <text x="0" y="0" font-weight="600" fill="#14503c">✓</text>
+      <text x="22" y="0">Visual summaries &amp; printable cheat sheets</text>
+
+      <text x="0" y="34" font-weight="600" fill="#14503c">✓</text>
+      <text x="22" y="34">15-day Training Tracker &amp; Buddy rooms</text>
+
+      <text x="0" y="68" font-weight="600" fill="#14503c">✓</text>
+      <text x="22" y="68">In-browser Python IDE + 24-topic handbook</text>
+
+      <text x="0" y="102" font-weight="600" fill="#14503c">✓</text>
+      <text x="22" y="102">Real-time 2-player Study Duel &amp; sharing</text>
+    </g>
+  </g>
+
+  <!-- Footer bar -->
+  <line x1="80" y1="556" x2="1200" y2="556" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" />
+  <text x="80" y="586" font-family="Consolas, ui-monospace, monospace" font-size="15" fill="#cbd5e1">
+    github.com/KPadol/advanced-itt-study-desk
+  </text>
+  <text x="1200" y="586" text-anchor="end" font-family="Consolas, ui-monospace, monospace" font-size="15" fill="#4ade80">
+    advanced-itt-study-desk.pages.dev
+  </text>
+</svg>

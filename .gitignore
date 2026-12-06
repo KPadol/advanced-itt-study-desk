@@ -24,3 +24,36 @@ serviceAccountKey*.json
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
+
+# Coverage, logs & temp
+coverage/
+*.log
+tmp/
+.cache/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local dev & agent notes
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+PROJECT_BRAIN.md
+.cursor/
+.aider*
+.continue/
+.claude/
+.codeium/
+.scratchpad*
+*.local.*
+
+# Unused local logo explorations (keep active favicon)
+Adv-ITT-Logos/*
+!Adv-ITT-Logos/04-terminal-core-icon.svg
+adv-itt-tech-*.svg
