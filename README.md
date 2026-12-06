@@ -11,7 +11,7 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <a href="https://github.com/KPadol/advanced-itt-study-desk/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KPadol/advanced-itt-study-desk/actions/workflows/ci.yml/badge.svg" /></a>
-  <img alt="Node >= 24" src="https://img.shields.io/badge/node-%3E%3D24-brightgreen.svg" />
+  <a href="./.nvmrc"><img alt="Node 24+" src="https://img.shields.io/badge/node-%3E%3D24-brightgreen.svg" /></a>
   <a href="./CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" /></a>
 </p>
 
